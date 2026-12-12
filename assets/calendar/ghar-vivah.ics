@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Rohit weds Bulbul//Wedding//HI
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:घर विवाह – रोहित संग बुल
+ बुल
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:ghar-vivah-20270215@rohitwedsbulbul.badiya.in
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:घर विवाह (Ghar Vivah) – रोहित संग 
+ बुलबुल
+LOCATION:निवास स्थान\, माकड़ोन\, जि
+ ला उज्जैन (म.प्र.)
+DESCRIPTION:घर पर परिवार और समाज के स
+ ाथ पारंपरिक वैवाहिक रस्में 
+ निभाई जाती हैं\, जिनमें बड़ो
+ ं का आशीर्वाद और अपनों का स्
+ नेह शामिल रहता है।\nhttps://rohitwedsbulbul.
+ badiya.in/ghar-vivah.html
+URL:https://rohitwedsbulbul.badiya.in/ghar-vivah.html
+BEGIN:VALARM
+TRIGGER:-PT12H
+ACTION:DISPLAY
+DESCRIPTION:कल: घर विवाह
+END:VALARM
+END:VEVENT
+END:VCALENDAR

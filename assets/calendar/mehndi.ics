@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Rohit weds Bulbul//Wedding//HI
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:मेहंदी – रोहित संग बुलब
+ ुल
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:mehndi-20270213@rohitwedsbulbul.badiya.in
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:मेहंदी (Mehndi) – रोहित संग बुल
+ बुल
+LOCATION:निवास स्थान\, माकड़ोन\, जि
+ ला उज्जैन (म.प्र.)
+DESCRIPTION:हाथों पर रचती मेहंदी और 
+ घर में गूँजते मंगल गीत — मेह
+ ंदी की रंगत के साथ उत्सव का म
+ ाहौल और भी रंगीन हो जाता है।\n
+ https://rohitwedsbulbul.badiya.in/mehndi.html
+URL:https://rohitwedsbulbul.badiya.in/mehndi.html
+BEGIN:VALARM
+TRIGGER:-PT12H
+ACTION:DISPLAY
+DESCRIPTION:कल: मेहंदी
+END:VALARM
+END:VEVENT
+END:VCALENDAR

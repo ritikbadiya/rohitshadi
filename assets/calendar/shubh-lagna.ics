@@ -1,0 +1,33 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Rohit weds Bulbul//Wedding//HI
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:शुभलग्न – रोहित संग बुल
+ बुल
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:shubh-lagna-20270216@rohitwedsbulbul.badiya.in
+DTSTAMP:20261212T000000Z
+DTSTART:20270216T013000Z
+DTEND:20270216T033000Z
+SUMMARY:शुभलग्न (Shubh Lagna) – रोहित संग 
+ बुलबुल
+LOCATION:श्री भागीरथ जी पाटीदार क
+ ा निवास\, लसूड़िया कुलमी (बाँ
+ ध)
+DESCRIPTION:शुभ मुहूर्त में बारात द
+ ुल्हन के घर जाएगी\, जहाँ अग्न
+ ि को साक्षी मानकर सात फेरों 
+ के साथ रोहित और बुलबुल जीवन 
+ भर के पवित्र बंधन में बंधेंग
+ े।\nबारात प्रस्थान: सुबह 07:00 ब
+ जे\nhttps://rohitwedsbulbul.badiya.in/shubh-lagna.html
+URL:https://rohitwedsbulbul.badiya.in/shubh-lagna.html
+BEGIN:VALARM
+TRIGGER:-PT12H
+ACTION:DISPLAY
+DESCRIPTION:कल: शुभलग्न
+END:VALARM
+END:VEVENT
+END:VCALENDAR

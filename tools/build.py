@@ -1,0 +1,1072 @@
+#!/usr/bin/env python3
+"""
+Builds the Rohit weds Bulbul wedding site from the data in this file.
+
+    python tools/build.py            writes index.html, one page per ceremony,
+                                     css/themes.css, js/events-data.js and the calendar files
+    python tools/build.py --images   also re-renders the WhatsApp/link-preview images
+                                     (needs Google Chrome or Microsoft Edge, and Pillow)
+
+Edit the DATA section below (dates, places, text, colours), run the script, then commit and push.
+"""
+import datetime as dt
+import html
+import json
+import math
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import urllib.parse
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# =====================================================================================
+# DATA
+# =====================================================================================
+
+SITE_URL = "https://rohitwedsbulbul.badiya.in/"
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+
+GROOM = {
+    "hi": "रोहित", "en": "Rohit", "title_hi": "आयुष्मान",
+    "lineage": [
+        ("सुपौत्र", "स्व. श्री जालमसिंह जी बढ़िया", "grandson of Late Shri Jalamsingh ji Badiya"),
+        ("सुपुत्र", "प. मनोहरलाल बढ़िया", "son of Shri Manoharlal Badiya"),
+        ("निवासी", "माकड़ोन", "Makdon"),
+    ],
+}
+BRIDE = {
+    "hi": "बुलबुल", "en": "Bulbul", "title_hi": "आयुष्मति",
+    "lineage": [
+        ("सुपौत्री", "स्व. श्री हीरालाल जी पाटीदार", "granddaughter of Late Shri Hiralal ji Patidar"),
+        ("सुपुत्री", "प.सा. श्री भागीरथ जी पाटीदार", "daughter of Shri Bhagirath ji Patidar"),
+        ("निवासी", "लसूड़िया कुलमी (बाँध)", "Lasudiya Kulmi (Bandh)"),
+    ],
+}
+
+# Sender block printed on the patrika (phone numbers intentionally left off the public site)
+SENDERS = [
+    (["प. अनोखीलाल बढ़िया"], "निवासी – मेवासा"),
+    (["प. मनोहरलाल बढ़िया", "प. कमलकिशोर बढ़िया", "प. कैलाशचंद्र बढ़िया"], "निवासी – माकड़ोन, जिला उज्जैन (म.प्र.)"),
+]
+
+PLACES = {
+    "home": {
+        "hi": "निवास स्थान, माकड़ोन", "en": "Family home, Makdon",
+        "sub_hi": "जिला उज्जैन (म.प्र.)", "sub_en": "District Ujjain, Madhya Pradesh",
+    },
+    "bride_home": {
+        "hi": "श्री भागीरथ जी पाटीदार का निवास", "en": "Residence of Shri Bhagirath ji Patidar",
+        "sub_hi": "लसूड़िया कुलमी (बाँध)", "sub_en": "Lasudiya Kulmi (Bandh)",
+    },
+    "garden": {
+        "hi": "श्री वैदेव गार्डन, माकड़ोन", "en": "Shri Vaidev Garden, Makdon",
+        "sub_hi": "जिला उज्जैन (म.प्र.)", "sub_en": "District Ujjain, Madhya Pradesh",
+        # From the QR code printed on the patrika
+        "lat": 23.5050710, "lng": 76.0816637,
+        "link": "https://maps.app.goo.gl/egrfGFivVz89nwz58",
+    },
+}
+
+# Colours for each page. t1/t2/t3 = hero gradient (centre -> edge), ac/ac2 = accents,
+# acink = text on accent buttons, hink = hero text, soft = soft hero text/ornaments,
+# surface = light section background, deep = headings on light sections.
+THEMES = {
+    "home":             dict(t1="#a32739", t2="#5c0f1c", t3="#2a050b", ac="#e9c46a", ac2="#f3d78f", acink="#3a0710", hink="#fff8ee", soft="#f3d78f", surface="#fff8ee", deep="#7b1626"),
+    "mata-poojan":      dict(t1="#b5172a", t2="#7a0c18", t3="#3d050b", ac="#ffb703", ac2="#fb8500", acink="#3d050b", hink="#fff6e6", soft="#ffd58a", surface="#fff4ec", deep="#8f1020"),
+    "ganesh-poojan":    dict(t1="#ef6c1a", t2="#b8420b", t3="#5c1a04", ac="#ffe066", ac2="#ffc93c", acink="#5c1a04", hink="#fff8ec", soft="#ffe3a3", surface="#fff6ec", deep="#9a3412"),
+    "haldi":            dict(t1="#ffe36e", t2="#fbbf24", t3="#ea8a0c", ac="#b9380a", ac2="#e85d04", acink="#fffbea", hink="#4a2300", soft="#7c3a03", surface="#fffbe9", deep="#92400e"),
+    "mehndi":           dict(t1="#5f8a1e", t2="#3c6314", t3="#1c3209", ac="#e9a03b", ac2="#f6d365", acink="#1c3209", hink="#f7fdea", soft="#e3f2b2", surface="#f6faec", deep="#3f6212"),
+    "mandap-chhaya":    dict(t1="#14917a", t2="#0b6152", t3="#03302a", ac="#ffd166", ac2="#f4a261", acink="#03302a", hink="#effffa", soft="#b8efe0", surface="#effaf6", deep="#0f5e4f"),
+    "ghar-vivah":       dict(t1="#d9406f", t2="#a3204f", t3="#4f0a26", ac="#ffd166", ac2="#ff9ebb", acink="#4f0a26", hink="#fff0f5", soft="#ffd0e1", surface="#fff3f7", deep="#9d174d"),
+    "shubh-lagna":      dict(t1="#c8102e", t2="#7d0011", t3="#2b0004", ac="#ffb703", ac2="#ff7b00", acink="#2b0004", hink="#fff4e0", soft="#ffd29d", surface="#fff5ef", deep="#8b0f1f"),
+    "sangeet":          dict(t1="#6a1fb0", t2="#3c096c", t3="#10002b", ac="#ff5fae", ac2="#ffd166", acink="#10002b", hink="#f8f0ff", soft="#e3c8ff", surface="#f7f1ff", deep="#5b21b6"),
+    "ashirwad-samaroh": dict(t1="#a32739", t2="#5c0f1c", t3="#2a050b", ac="#e9c46a", ac2="#f3d78f", acink="#3a0710", hink="#fff8ee", soft="#f3d78f", surface="#fff8ee", deep="#7b1626"),
+}
+
+# The ceremonies, in order. time=None means the patrika gives no time.
+EVENTS = [
+    dict(slug="mata-poojan", hi="माता पूजन", en="Mata Poojan", tag_en="Worship of the Kuldevi",
+         emoji="🪔", date="2027-02-09", tithi="मिती माघ, सुदी 3", place="home",
+         icon="kalash", fx="petals", fx_colors="#ffb703,#fb8500,#ffd166,#e63946", top="toran",
+         about_hi="विवाह के मांगलिक कार्यों का शुभारंभ कुलदेवी एवं माता रानी के पूजन से होता है। "
+                  "परिवार माँ से आशीर्वाद माँगता है कि आगे के सभी कार्य निर्विघ्न और मंगलमय रूप से सम्पन्न हों।",
+         about_en="The wedding rituals begin with worship of the Kuldevi, the family goddess. The family seeks "
+                  "her blessings so that every ceremony ahead is auspicious and goes smoothly."),
+    dict(slug="ganesh-poojan", hi="गणेश पूजन", en="Ganesh Poojan", tag_en="Invoking Lord Ganesha",
+         emoji="🙏", date="2027-02-10", tithi="मिती माघ, सुदी 4", place="home",
+         icon="om", fx="petals", fx_colors="#ffd166,#ff9f1c,#ffe8a3,#f77f00", top="toran",
+         about_hi="प्रथम पूज्य श्री गणेश जी का पूजन कर उन्हें विवाह का प्रथम निमंत्रण दिया जाता है — "
+                  "“प्रथम निमंत्रण आपको” — ताकि विघ्नहर्ता की कृपा से सभी कार्य शुभ हों।",
+         about_en="Lord Ganesha, who is worshipped first at every auspicious beginning, receives the first "
+                  "invitation to the wedding, so that the remover of obstacles blesses every ceremony."),
+    dict(slug="haldi", hi="हल्दी", en="Haldi", tag_en="The turmeric ceremony",
+         emoji="💛", date="2027-02-12", tithi=None, place="home",
+         icon="haldi", fx="petals", fx_colors="#ffd60a,#ffc300,#ff9f1c,#fff3b0", top="toran",
+         about_hi="हल्दी की रस्म में परिवारजन दूल्हे को हल्दी का उबटन लगाते हैं — शुभता, निखार और "
+                  "ढेर सारी हँसी-ठिठोली के साथ। पीले रंग में रंगा आँगन खुशियों से भर उठता है।",
+         about_en="Family members apply turmeric paste to the groom, a bright and joyful ritual for good luck "
+                  "and a radiant glow, full of laughter and colour."),
+    dict(slug="mehndi", hi="मेहंदी", en="Mehndi", tag_en="The henna celebration",
+         emoji="🌿", date="2027-02-13", tithi=None, place="home",
+         icon="hand", fx="leaves", fx_colors="#6a994e,#a7c957,#386641,#90be6d", top="toran",
+         about_hi="हाथों पर रचती मेहंदी और घर में गूँजते मंगल गीत — मेहंदी की रंगत के साथ "
+                  "उत्सव का माहौल और भी रंगीन हो जाता है।",
+         about_en="Hands are adorned with henna while the house fills with wedding songs. As the colour deepens, "
+                  "so does the celebration."),
+    dict(slug="mandap-chhaya", hi="मण्डप छाया", en="Mandap Chhaya", tag_en="Raising the wedding mandap",
+         emoji="🌸", date="2027-02-14", tithi="मिती माघ, सुदी 8", place="home",
+         icon="mandap", fx="leaves", fx_colors="#2d6a4f,#52b788,#95d5b2,#ffd166", top="toran",
+         about_hi="आँगन में विवाह मण्डप की छाया की जाती है — आम के पत्तों और फूलों से सजा मण्डप "
+                  "आगे होने वाले सभी वैवाहिक संस्कारों का साक्षी बनता है।",
+         about_en="The wedding mandap is raised in the courtyard and decorated with mango leaves and flowers. "
+                  "It shelters the sacred rites that follow."),
+    dict(slug="ghar-vivah", hi="घर विवाह", en="Ghar Vivah", tag_en="Wedding rites at home",
+         emoji="🏡", date="2027-02-15", tithi="मिती माघ, सुदी 9", place="home",
+         icon="house", fx="petals", fx_colors="#ff8fab,#ffb3c6,#fb6f92,#ffd166", top="toran",
+         about_hi="घर पर परिवार और समाज के साथ पारंपरिक वैवाहिक रस्में निभाई जाती हैं, "
+                  "जिनमें बड़ों का आशीर्वाद और अपनों का स्नेह शामिल रहता है।",
+         about_en="Traditional wedding rites are performed at home with family and community, surrounded by the "
+                  "blessings of elders and the warmth of loved ones."),
+    dict(slug="shubh-lagna", hi="शुभलग्न", en="Shubh Lagna", tag_en="The wedding · Baraat",
+         emoji="🔥", date="2027-02-16", tithi="मिती माघ, सुदी 10", place="bride_home",
+         time="07:00", time_hi="बारात प्रस्थान: सुबह 07:00 बजे", time_en="Baraat departs at 7:00 AM", og_time="बारात सुबह 7 बजे",
+         icon="havan", fx="sparks", fx_colors="#ffb703,#ff7b00,#ffd29d,#ff4d00", top="toran",
+         about_hi="शुभ मुहूर्त में बारात दुल्हन के घर जाएगी, जहाँ अग्नि को साक्षी मानकर सात फेरों के साथ "
+                  "रोहित और बुलबुल जीवन भर के पवित्र बंधन में बंधेंगे।",
+         about_en="The baraat sets out for the bride's home, where, with the sacred fire as witness, Rohit and "
+                  "Bulbul take the seven pheras and begin their life together.",
+         notes=[("बारात 16 फरवरी मंगलवार को सुबह 07:00 बजे श्री भागीरथ जी पाटीदार, पिता स्व. श्री हीरालाल जी पाटीदार, "
+                 "लसूड़िया कुलमी (बाँध) के यहाँ जाएगी।",
+                 "The baraat will leave at 7:00 AM on Tuesday, 16 February for the home of Shri Bhagirath ji "
+                 "Patidar (son of Late Shri Hiralal ji Patidar), Lasudiya Kulmi (Bandh).")]),
+    dict(slug="sangeet", hi="संगीत संध्या", en="Sangeet", tag_en="An evening of music & dance",
+         emoji="🎶", date="2027-02-17", tithi=None, place="home",
+         icon="dholak", fx="notes", fx_colors="#ff5fae,#ffd166,#c77dff,#7ae7ff", top="lights-color",
+         about_hi="ढोलक की थाप, गीतों की मिठास और नृत्य की उमंग — संगीत संध्या में पूरा परिवार "
+                  "मिलकर इस खुशी को गीत-संगीत के साथ मनाएगा।",
+         about_en="Dholak beats, folk songs and dancing: an evening when the whole family celebrates together."),
+    dict(slug="ashirwad-samaroh", hi="आशीर्वाद समारोह एवं स्वरुचिभोज", hi_short="आशीर्वाद समारोह",
+         en="Ashirwad Samaroh", tag_en="Blessing ceremony & dinner",
+         emoji="🙏", date="2027-02-18", tithi=None, place="garden",
+         time="16:00", cal_end="21:00", time_hi="शाम 04:00 बजे से आपके आगमन तक", time_en="From 4:00 PM onwards", og_time="शाम 4 बजे से",
+         icon="thali", fx="sparkles", fx_colors="#f3d78f,#ffe9a8,#e9c46a,#fff6d8", top="lights",
+         about_hi="नवदम्पति को आशीर्वाद देने हेतु आप सपरिवार सादर आमंत्रित हैं। "
+                  "स्वरुचिभोज के साथ इस मंगल अवसर पर पधारकर हमारी खुशियों को दोगुना करें।",
+         about_en="You and your family are warmly invited to bless the newlyweds, followed by dinner "
+                  "(swaruchi bhoj). Your presence will make the occasion complete.",
+         notes=[("कुँवासी आमंत्रण: जिन्हें कुँवासी आमंत्रण दिया गया है, कृपया 18.02.2027, गुरुवार दोपहर 01:00 बजे "
+                 "कुँवासी को साथ लेकर पधारें।",
+                 "Kunwasi invitation: those invited, please come with the kunwasi at 1:00 PM on Thursday, "
+                 "18 February."),
+                ("मामेरा प्रथा बंद है।", "Note: the mamera custom is discontinued.")]),
+]
+
+MAIN_SLUG = "ashirwad-samaroh"
+WEDDING_SLUG = "shubh-lagna"
+
+# =====================================================================================
+# Helpers
+# =====================================================================================
+
+WEEKDAYS_HI = ["सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार", "रविवार"]
+MONTHS_HI = ["जनवरी", "फरवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"]
+E = html.escape
+
+
+def d_of(ev):
+    return dt.date.fromisoformat(ev["date"])
+
+
+def date_hi(d):
+    return f"{WEEKDAYS_HI[d.weekday()]}, {d.day} {MONTHS_HI[d.month - 1]} {d.year}"
+
+
+def date_en(d):
+    return f"{d.strftime('%A')}, {d.day} {d.strftime('%B')} {d.year}"
+
+
+def ms(d, hhmm="00:00"):
+    h, m = map(int, hhmm.split(":"))
+    return int(dt.datetime(d.year, d.month, d.day, h, m, tzinfo=IST).timestamp() * 1000)
+
+
+def page_of(ev):
+    return f"{ev['slug']}.html"
+
+
+def short_hi(ev):
+    return ev.get("hi_short", ev["hi"])
+
+
+def place_of(ev):
+    return PLACES[ev["place"]]
+
+
+def gcal_link(ev):
+    d = d_of(ev)
+    if ev.get("time"):
+        start = dt.datetime.combine(d, dt.time.fromisoformat(ev["time"]), IST).astimezone(dt.timezone.utc)
+        end_t = ev.get("cal_end") or (dt.datetime.combine(d, dt.time.fromisoformat(ev["time"])) + dt.timedelta(hours=2)).strftime("%H:%M")
+        end = dt.datetime.combine(d, dt.time.fromisoformat(end_t), IST).astimezone(dt.timezone.utc)
+        dates = f"{start:%Y%m%dT%H%M%SZ}/{end:%Y%m%dT%H%M%SZ}"
+    else:
+        dates = f"{d:%Y%m%d}/{d + dt.timedelta(days=1):%Y%m%d}"
+    p = place_of(ev)
+    q = {
+        "action": "TEMPLATE",
+        "text": f"{ev['hi']} ({ev['en']}) – रोहित संग बुलबुल",
+        "dates": dates,
+        "location": f"{p['hi']}, {p['sub_hi']}",
+        "details": f"{ev['about_hi']}\n\n{SITE_URL}{page_of(ev)}",
+    }
+    return "https://calendar.google.com/calendar/render?" + urllib.parse.urlencode(q, quote_via=urllib.parse.quote)
+
+
+def maps_dir(p):
+    return f"https://www.google.com/maps/dir/?api=1&destination={p['lat']},{p['lng']}"
+
+
+def maps_embed(p):
+    return f"https://maps.google.com/maps?q={p['lat']},{p['lng']}&z=16&output=embed"
+
+
+def share_text_event(ev):
+    p = place_of(ev)
+    lines = [f"{ev['emoji']} {ev['hi']} · {ev['en']}", "रोहित संग बुलबुल – मंगल परिणय", f"📅 {date_hi(d_of(ev))}"]
+    if ev.get("time_hi"):
+        lines.append(f"⏰ {ev['time_hi']}")
+    lines.append(f"📍 {p['hi']}")
+    return "\n".join(lines)
+
+
+def share_text_home():
+    main = by_slug(MAIN_SLUG)
+    wed = by_slug(WEDDING_SLUG)
+    return "\n".join([
+        "🙏 मंगल परिणय – रोहित संग बुलबुल",
+        f"🔥 शुभलग्न: {date_hi(d_of(wed))}",
+        f"🌼 आशीर्वाद समारोह एवं स्वरुचिभोज: {date_hi(d_of(main))}, {main['time_hi']}",
+        f"📍 {PLACES['garden']['hi']}",
+        "आप सपरिवार सादर आमंत्रित हैं।",
+    ])
+
+
+def wa_href(text, path):
+    return "https://wa.me/?text=" + urllib.parse.quote(f"{text}\n\n{SITE_URL}{path}")
+
+
+def by_slug(slug):
+    return next(e for e in EVENTS if e["slug"] == slug)
+
+
+# =====================================================================================
+# Icons (inline SVG, coloured by the page theme through CSS classes)
+# =====================================================================================
+
+def _rays(cx, cy, r1, r2, n):
+    out = []
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        out.append(f"M{cx + r1 * math.cos(a):.1f} {cy + r1 * math.sin(a):.1f}L{cx + r2 * math.cos(a):.1f} {cy + r2 * math.sin(a):.1f}")
+    return "".join(out)
+
+
+def _ring_dots(cx, cy, r, n, rad, cls):
+    out = []
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        out.append(f'<circle class="{cls}" cx="{cx + r * math.cos(a):.1f}" cy="{cy + r * math.sin(a):.1f}" r="{rad}"/>')
+    return "".join(out)
+
+
+def _scallops(x0, x1, y, n, depth):
+    w = (x1 - x0) / n
+    d = f"M{x0} {y}"
+    for _ in range(n):
+        d += f" q{w / 2:.2f} {depth} {w:.2f} 0"
+    return d
+
+
+MODAK = 'M0 -14C5 -8 11 0 10 6C8 11 -8 11 -10 6C-11 0 -5 -8 0 -14Z'
+
+ICONS = {
+    "kalash": f'''
+<path class="g" d="M60 44C48 34 36 30 22 32C30 41 44 46 60 46Z"/>
+<path class="g2" d="M60 44C53 31 44 22 32 17C34 30 45 41 60 46Z"/>
+<path class="g" d="M60 44C72 34 84 30 98 32C90 41 76 46 60 46Z"/>
+<path class="g2" d="M60 44C67 31 76 22 88 17C86 30 75 41 60 46Z"/>
+<circle class="br" cx="60" cy="31" r="12"/>
+<path class="kc" d="M54 22L60 14L66 22M60 14V24"/>
+<path class="a" d="M30 78C30 60 44 55 60 55C76 55 90 60 90 78C90 97 76 108 60 108C44 108 30 97 30 78Z"/>
+<rect class="b" x="46" y="47" width="28" height="10"/>
+<rect class="a" x="40" y="40" width="40" height="9" rx="4.5"/>
+<path class="kd" d="M33 74H87M35 86H85"/>
+<circle class="d" cx="42" cy="80" r="2"/><circle class="d" cx="51" cy="80" r="2"/><circle class="d" cx="60" cy="80" r="2"/><circle class="d" cx="69" cy="80" r="2"/><circle class="d" cx="78" cy="80" r="2"/>
+<path class="d" d="M60 92l4 6-4 6-4-6z"/>''',
+
+    "om": f'''
+<circle class="k" cx="60" cy="52" r="36"/>
+<path class="k" d="{_rays(60, 52, 41, 49, 16)}"/>
+<text class="a om" x="60" y="70" text-anchor="middle" font-size="50">ॐ</text>
+<path class="s" d="M26 104Q60 114 94 104L92 109Q60 119 28 109Z"/>
+<g transform="translate(44 100)"><path class="b" d="{MODAK}"/><path class="kd" d="M0 -12V8M-5 -5Q-6 2-6 8M5 -5Q6 2 6 8"/></g>
+<g transform="translate(76 100)"><path class="b" d="{MODAK}"/><path class="kd" d="M0 -12V8M-5 -5Q-6 2-6 8M5 -5Q6 2 6 8"/></g>
+<g transform="translate(60 97) scale(1.15)"><path class="b" d="{MODAK}"/><path class="kd" d="M0 -12V8M-5 -5Q-6 2-6 8M5 -5Q6 2 6 8"/></g>''',
+
+    "haldi": '''
+<path class="g" d="M82 30C90 17 103 14 110 16C106 27 96 34 82 30Z"/>
+<path class="g2" d="M84 31C92 26 100 22 108 18"/>
+<circle class="mg" cx="24" cy="44" r="9"/><circle class="my" cx="40" cy="28" r="7"/><circle class="mg" cx="96" cy="44" r="8"/><circle class="my" cx="72" cy="22" r="5.5"/>
+<path class="tr" d="M10 98C8 92 14 87 20 90L30 92C36 88 42 92 40 98C38 103 32 103 28 101L20 103C15 104 11 102 10 98Z"/>
+<path class="tr" d="M84 102C84 97 90 95 94 98L104 97C109 96 112 101 108 104C104 107 99 105 96 106L90 107C86 107 84 105 84 102Z"/>
+<path class="a" d="M22 62H98C96 87 80 101 60 101C40 101 24 87 22 62Z"/>
+<ellipse class="ty" cx="60" cy="62" rx="38" ry="9"/>
+<path class="kd" d="M28 75C44 82 76 82 92 75"/>
+<rect class="a" x="47" y="99" width="26" height="7" rx="3.5"/>''',
+
+    "hand": f'''
+<g class="sk">
+<rect x="23" y="56" width="11" height="32" rx="5.5" transform="rotate(-32 28 72)"/>
+<rect x="37" y="20" width="11" height="44" rx="5.5"/>
+<rect x="49.5" y="13" width="11" height="50" rx="5.5"/>
+<rect x="62" y="17" width="11" height="46" rx="5.5"/>
+<rect x="74" y="27" width="10" height="38" rx="5"/>
+<rect x="36" y="48" width="48" height="56" rx="18"/>
+<rect x="44" y="96" width="32" height="22" rx="4"/>
+</g>
+<circle class="hn" cx="60" cy="76" r="11"/><circle class="hn" cx="60" cy="76" r="5"/><circle class="hnf" cx="60" cy="76" r="1.8"/>
+{_ring_dots(60, 76, 15.5, 10, 2.1, "hnf")}
+<circle class="hnf" cx="42.5" cy="26" r="3.6"/><circle class="hnf" cx="55" cy="19" r="3.6"/><circle class="hnf" cx="67.5" cy="23" r="3.6"/><circle class="hnf" cx="79" cy="33" r="3.3"/><circle class="hnf" cx="21.5" cy="61" r="3.2"/>
+<path class="hn" d="M39 38H46M39 44H46M51.5 34H58.5M51.5 40H58.5M64 36H71M64 42H71M76 44H82M76 50H82"/>
+<path class="hn" d="M45 58C49 64 46 70 49 76M75 58C71 64 74 70 71 76M48 94C54 98 66 98 72 94"/>
+<path class="hn" d="M46 106H74"/><circle class="hnf" cx="50" cy="111" r="1.5"/><circle class="hnf" cx="56" cy="111" r="1.5"/><circle class="hnf" cx="64" cy="111" r="1.5"/><circle class="hnf" cx="70" cy="111" r="1.5"/>''',
+
+    "mandap": f'''
+<path class="g" d="M26 98C10 86 8 70 14 58C20 70 26 84 26 98Z"/>
+<path class="g2" d="M26 98C14 80 16 64 24 54C28 68 28 84 26 98Z"/>
+<path class="g" d="M94 98C110 86 112 70 106 58C100 70 94 84 94 98Z"/>
+<path class="g2" d="M94 98C106 80 104 64 96 54C92 68 92 84 94 98Z"/>
+<rect class="a" x="22" y="50" width="8" height="49" rx="2"/>
+<rect class="a" x="90" y="50" width="8" height="49" rx="2"/>
+<path class="a" d="M8 54Q60 4 112 54Z"/>
+<path class="kd" d="M22 48Q60 16 98 48"/>
+<circle class="b" cx="60" cy="25" r="5"/><path class="b" d="M57 21L60 11L63 21Z"/>
+<path class="k" d="{_scallops(14, 106, 54, 6, 10)}"/>
+{"".join(f'<circle class="mg" cx="{14 + (106 - 14) / 6 * (i + 0.5):.1f}" cy="59.5" r="3.4"/>' for i in range(6))}
+<rect class="b" x="10" y="98" width="100" height="9" rx="3"/>
+<rect class="a" x="18" y="106" width="84" height="6" rx="2"/>''',
+
+    "house": '''
+<path class="a" d="M14 58L60 20L106 58Z"/>
+<rect class="s" x="24" y="56" width="72" height="48"/>
+<rect class="b" x="18" y="54" width="84" height="6" rx="3"/>
+<circle class="b" cx="60" cy="17" r="5"/><path class="b" d="M57 13L60 5L63 13Z"/>
+<rect class="d" x="31" y="70" width="12" height="13" rx="2"/><rect class="d" x="77" y="70" width="12" height="13" rx="2"/>
+<path class="a" d="M50 104V82A10 10 0 0 1 70 82V104Z"/>
+<path class="kd" d="M45 70Q60 79 75 70"/>
+<path class="g" d="M51 74l2 6 2-5z"/><path class="g" d="M58 76l2 6 2-6z"/><path class="g" d="M65 75l2 5 2-6z"/>
+<rect class="b" x="44" y="104" width="32" height="5" rx="1.5"/>
+<path class="b" d="M6 106Q15 115 24 106Z"/><path class="f2 flame" d="M15 104C12 100 14 96 15 92C16 96 18 100 15 104Z"/>
+<path class="b" d="M96 106Q105 115 114 106Z"/><path class="f2 flame" d="M105 104C102 100 104 96 105 92C106 96 108 100 105 104Z"/>''',
+
+    "havan": '''
+<g class="flame">
+<path class="f1" d="M60 16C75 34 87 50 81 68C77 80 43 80 39 68C33 50 45 34 60 16Z"/>
+<path class="f2" d="M60 33C71 45 77 56 73 68C69 76 51 76 47 68C43 56 49 45 60 33Z"/>
+<path class="f3" d="M60 50C66 58 68 64 65 70C62 74 58 74 55 70C52 64 54 58 60 50Z"/>
+</g>
+<path class="f1 flame flame-slow" d="M36 74C31 66 35 58 40 53C40 62 45 66 43 75Z"/>
+<path class="f1 flame flame-slow" d="M84 74C89 66 85 58 80 53C80 62 75 66 77 75Z"/>
+<path class="br" d="M32 74L88 68L89 73L33 79Z"/><path class="br" d="M31 68L87 74L86 79L30 73Z"/>
+<path class="a" d="M24 78H96L89 92H31Z"/>
+<rect class="b" x="18" y="92" width="84" height="8"/>
+<rect class="a" x="12" y="100" width="96" height="10" rx="1.5"/>
+<circle class="d" cx="40" cy="85" r="2"/><circle class="d" cx="50" cy="85" r="2"/><circle class="d" cx="60" cy="85" r="2"/><circle class="d" cx="70" cy="85" r="2"/><circle class="d" cx="80" cy="85" r="2"/>''',
+
+    "dholak": '''
+<g class="b note bob"><rect x="26" y="12" width="3" height="21"/><path d="M29 12C36 16 38 21 34 27C35 21 32 18 29 18Z"/><ellipse cx="23.5" cy="34" rx="5.5" ry="4" transform="rotate(-20 23.5 34)"/></g>
+<g class="s note bob bob-2"><rect x="84" y="13" width="3" height="22"/><rect x="100" y="9" width="3" height="22"/><path d="M84 13L103 9V14L84 18Z"/><ellipse cx="81" cy="36" rx="5.5" ry="4" transform="rotate(-20 81 36)"/><ellipse cx="97" cy="32" rx="5.5" ry="4" transform="rotate(-20 97 32)"/></g>
+<path class="a" d="M28 50C22 62 22 78 28 90H92C98 78 98 62 92 50Z"/>
+<path class="kd" d="M32 52L40 88L48 52L56 88L64 52L72 88L80 52L88 88"/>
+<path class="kd" d="M30 70H90"/>
+<ellipse class="s" cx="28" cy="70" rx="8" ry="20"/><ellipse class="s" cx="92" cy="70" rx="8" ry="20"/>
+<ellipse class="kd" cx="28" cy="70" rx="5" ry="15"/><ellipse class="kd" cx="92" cy="70" rx="5" ry="15"/>
+<circle class="b" cx="44" cy="100" r="3"/><circle class="b" cx="60" cy="102" r="3"/><circle class="b" cx="76" cy="100" r="3"/>''',
+
+    "thali": '''
+<circle class="s" cx="60" cy="62" r="36" opacity=".1"/><circle class="s" cx="60" cy="62" r="26" opacity=".14"/><circle class="s" cx="60" cy="62" r="16" opacity=".18"/>
+<g class="flame">
+<path class="f1" d="M60 44C69 55 72 64 67 72C64 77 56 77 53 72C48 64 51 55 60 44Z"/>
+<path class="f3" d="M60 56C64 62 64 68 62 72C61 74 59 74 58 72C56 68 56 62 60 56Z"/>
+</g>
+<ellipse class="a" cx="60" cy="88" rx="50" ry="15"/>
+<ellipse class="b" cx="60" cy="86" rx="41" ry="10"/>
+<path class="a" d="M43 78C47 91 73 91 77 78Z"/><path class="a" d="M74 78L88 73L79 85Z"/>
+<circle class="mg" cx="27" cy="86" r="6"/><circle class="my" cx="93" cy="86" r="6"/><circle class="my" cx="38" cy="93" r="4.5"/><circle class="mg" cx="82" cy="93" r="4.5"/>
+<circle class="kum" cx="60" cy="94" r="4"/>''',
+}
+
+
+def icon_svg(name, cls="ico"):
+    return f'<svg class="{cls}" viewBox="0 0 120 120" aria-hidden="true" focusable="false">{ICONS[name]}</svg>'
+
+
+# =====================================================================================
+# Shared page pieces
+# =====================================================================================
+
+FONTS = ("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500"
+         "&family=Great+Vibes&family=Poppins:wght@300;400;500&family=Tiro+Devanagari+Hindi"
+         "&family=Yatra+One&display=swap")
+
+
+def head(title, desc, path, og_image, theme_color):
+    url = SITE_URL + ("" if path == "index.html" else path)
+    return f'''<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{E(title)}</title>
+  <meta name="description" content="{E(desc)}">
+  <meta name="theme-color" content="{theme_color}">
+  <link rel="canonical" href="{url}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="रोहित संग बुलबुल · Rohit weds Bulbul">
+  <meta property="og:url" content="{url}">
+  <meta property="og:title" content="{E(title)}">
+  <meta property="og:description" content="{E(desc)}">
+  <meta property="og:image" content="{SITE_URL}{og_image}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="{FONTS}" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+'''
+
+
+def countdown(target, cls="countdown", extra=""):
+    return f'''<div class="{cls}" data-target="{target}"{extra}>
+          <div class="cd-box"><span class="cd-num" data-unit="days">--</span><span class="cd-label">दिन</span></div>
+          <div class="cd-box"><span class="cd-num" data-unit="hours">--</span><span class="cd-label">घंटे</span></div>
+          <div class="cd-box"><span class="cd-num" data-unit="minutes">--</span><span class="cd-label">मिनट</span></div>
+          <div class="cd-box"><span class="cd-num" data-unit="seconds">--</span><span class="cd-label">सेकंड</span></div>
+        </div>'''
+
+
+def deco_top(kind):
+    return f'<div class="deco-top deco-{kind}" aria-hidden="true"></div>'
+
+
+def fx(kind, colors):
+    return f'<div class="fx" data-fx="{kind}" data-colors="{colors}" aria-hidden="true"></div>'
+
+
+WA_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.07.9.92-2.99-.2-.31a8.22 8.22 0 1 1 6.84 3.73zm4.51-6.15c-.25-.12-1.46-.72-1.68-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06a6.74 6.74 0 0 1-3.36-2.94c-.25-.44.25-.41.72-1.36.08-.16.04-.3-.02-.42-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.41-.56-.42h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.87 4.87 0 0 0 1.02 2.59 11.14 11.14 0 0 0 4.27 3.77c1.59.69 2.22.75 3.01.63.49-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>')
+PIN_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>')
+CAL_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg>')
+LINK_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10.6 13.4a1 1 0 0 1 0-1.4l3.4-3.4a3 3 0 1 1 4.2 4.2l-2 2-1.4-1.4 2-2a1 1 0 0 0-1.4-1.4L12 13.4a1 1 0 0 1-1.4 0zm2.8-2.8a1 1 0 0 1 0 1.4L10 15.4a3 3 0 1 1-4.2-4.2l2-2 1.4 1.4-2 2a1 1 0 0 0 1.4 1.4l3.4-3.4a1 1 0 0 1 1.4 0z"/></svg>')
+
+
+def share_buttons(text, path, ghost_cls="btn-ghost"):
+    return f'''<a class="btn btn-wa" data-share-wa data-text="{E(text)}" data-path="{path}" href="{E(wa_href(text, path))}" target="_blank" rel="noopener">{WA_SVG}WhatsApp पर भेजें</a>
+          <button class="btn {ghost_cls}" type="button" data-copy data-path="{path}">{LINK_SVG}लिंक कॉपी करें</button>'''
+
+
+def footer():
+    return '''
+  <footer class="footer">
+    <div class="footer-mandala" aria-hidden="true"></div>
+    <p class="footer-mangal hd">मंगल परिणय</p>
+    <p class="footer-names">Rohit <span class="amp">&amp;</span> Bulbul</p>
+    <p class="hashtag">#RohitWedsBulbul</p>
+    <p class="hi footer-hi">दर्शनाभिलाषी – समस्त बढ़िया परिवार, मेवासा एवं माकड़ोन</p>
+    <p class="footer-small">09 – 18 फरवरी 2027 &nbsp;·&nbsp; माकड़ोन, जिला उज्जैन (म.प्र.)</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/events-data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
+'''
+
+
+def ceremony_card(ev, i, compact=False):
+    d = d_of(ev)
+    p = place_of(ev)
+    tithi = f'<span class="cc-tithi hi">{E(ev["tithi"])}</span>' if ev.get("tithi") else ""
+    time = f'<span class="cc-time hi">{E(ev["time_hi"])}</span>' if ev.get("time_hi") else ""
+    if compact:
+        return f'''<a class="mini theme-{ev['slug']}" href="{page_of(ev)}" data-ev="{ev['slug']}">
+            {icon_svg(ev['icon'], 'ico mini-ico')}
+            <span class="mini-name hd">{E(short_hi(ev))}</span>
+            <span class="mini-date">{d.day} फरवरी</span>
+            <span class="badge" data-badge></span>
+          </a>'''
+    return f'''<a class="cc theme-{ev['slug']} reveal" href="{page_of(ev)}" data-ev="{ev['slug']}">
+          <span class="cc-num">{i:02d}</span>
+          <span class="badge" data-badge></span>
+          {icon_svg(ev['icon'], 'ico cc-ico')}
+          <span class="cc-hi hd">{E(ev['hi'])}</span>
+          <span class="cc-en">{E(ev['en'])}</span>
+          <span class="cc-meta">
+            <span class="cc-date hi">{E(date_hi(d))}</span>
+            {tithi}{time}
+            <span class="cc-place hi">{PIN_SVG}{E(p['hi'])}</span>
+          </span>
+          <span class="cc-more">देखें <span aria-hidden="true">→</span></span>
+        </a>'''
+
+
+# =====================================================================================
+# Home page
+# =====================================================================================
+
+def lineage_html(person):
+    rows = "".join(
+        f'<li><span class="ln-k">{E(k)}</span> – <span class="ln-v">{E(v)}</span></li>' for k, v, _ in person["lineage"])
+    return f'<ul class="lineage hi">{rows}</ul>'
+
+
+def build_home():
+    main = by_slug(MAIN_SLUG)
+    wed = by_slug(WEDDING_SLUG)
+    garden = PLACES["garden"]
+    first = EVENTS[0]
+    track = "".join(
+        f'<li data-ev="{e["slug"]}" class="theme-{e["slug"]}"><a href="{page_of(e)}" title="{E(e["hi"])} – {E(date_hi(d_of(e)))}">'
+        f'<span class="tr-dot"></span><span class="tr-day">{d_of(e).day}</span><span class="tr-name hi">{E(short_hi(e))}</span></a></li>'
+        for e in EVENTS)
+    cards = "\n        ".join(ceremony_card(e, i + 1) for i, e in enumerate(EVENTS))
+    senders = "".join(
+        f'<div class="sender"><p class="hi">{"<br>".join(E(n) for n in names)}</p><p class="sender-place hi">{E(place)}</p></div>'
+        for names, place in SENDERS)
+    en_story = (
+        f"By the boundless grace of God, a joyous occasion has come to our family: the wedding of our beloved "
+        f"<strong>Rohit</strong> ({', '.join(E(x[2]) for x in GROOM['lineage'])}) "
+        f"with <strong>Bulbul</strong> ({', '.join(E(x[2]) for x in BRIDE['lineage'])}). "
+        f"Please accept our invitation to the wedding ceremonies and bless the couple with your presence."
+    )
+
+    out = head(
+        "रोहित संग बुलबुल · Rohit weds Bulbul · मंगल परिणय 2027",
+        f"मंगल परिणय: रोहित संग बुलबुल। शुभलग्न {date_hi(d_of(wed))}; आशीर्वाद समारोह एवं स्वरुचिभोज "
+        f"{date_hi(d_of(main))}, शाम 4 बजे से, {garden['hi']}।",
+        "index.html", "assets/og-image.jpg", THEMES["home"]["t2"])
+    out += f'''<body class="home theme-home">
+
+  <header class="hero" id="home">
+    {deco_top("toran")}
+    <div class="hero-pattern" aria-hidden="true"></div>
+    {fx("petals", "#f59e0b,#f97316,#fbbf24,#ea580c,#f43f5e")}
+
+    <div class="hero-inner">
+      <p class="ganesh hi">ॐ श्री गणेशाय नमः</p>
+      <p class="mangal hd">मंगल परिणय</p>
+      <h1 class="names">
+        <span class="name">Rohit</span>
+        <span class="weds">weds</span>
+        <span class="name">Bulbul</span>
+      </h1>
+      <p class="names-hi hd">रोहित <span>संग</span> बुलबुल</p>
+
+      <img class="divider" src="assets/flourish.svg" alt="" aria-hidden="true">
+
+      <div class="key-dates">
+        <a class="kd theme-{wed['slug']}" href="{page_of(wed)}">
+          <span class="kd-label hd">शुभलग्न</span>
+          <span class="kd-date">{d_of(wed).day} फरवरी 2027</span>
+          <span class="kd-sub hi">{WEEKDAYS_HI[d_of(wed).weekday()]} · बारात सुबह 7 बजे</span>
+        </a>
+        <a class="kd theme-{main['slug']}" href="{page_of(main)}">
+          <span class="kd-label hd">आशीर्वाद समारोह</span>
+          <span class="kd-date">{d_of(main).day} फरवरी 2027</span>
+          <span class="kd-sub hi">{WEEKDAYS_HI[d_of(main).weekday()]} · शाम 4 बजे से</span>
+        </a>
+      </div>
+
+      <div class="next" id="next-event">
+        <p class="next-label"><span class="hi">अगला कार्यक्रम</span> · Next ceremony</p>
+        <a class="next-name hd" href="{page_of(first)}" data-next-link>{E(first['hi'])}</a>
+        <p class="next-date hi" data-next-date>{E(date_hi(d_of(first)))}</p>
+        {countdown(ms(d_of(first), first.get('time') or '00:00'), extra=' data-next-countdown')}
+        <p class="next-msg" data-next-msg hidden></p>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="#ceremonies">सभी कार्यक्रम देखें</a>
+        <a class="btn btn-ghost" href="#venue">स्थल · Venue</a>
+      </div>
+    </div>
+
+    <a class="scroll-cue" href="#invitation" aria-label="नीचे देखें"><span></span></a>
+  </header>
+
+  <main>
+    <!-- ============ INVITATION (from the patrika) ============ -->
+    <section class="section invitation" id="invitation">
+      <div class="container narrow">
+        <div class="invite-card reveal">
+          <p class="small-ganesh hi">श्री गणेशाय नमः</p>
+          <p class="shloka hi">विघ्न हरण मंगल करण, गौरी पुत्र गणेश।<br>प्रथम निमंत्रण आपको, ब्रह्मा विष्णु महेश॥</p>
+
+          <h2 class="section-title"><span class="hi">सादर आमंत्रण</span>आत्मीय स्वजन</h2>
+
+          <p class="lead hi">परम पिता परमेश्वर की असीम कृपा से हमारे परिवार में खुशियों का शुभ अवसर आया है,
+            प्रसंग है हमारे लाडले</p>
+
+          <div class="couple-grid">
+            <article class="person">
+              <div class="portrait"><span aria-hidden="true">R</span></div>
+              <p class="person-title hi">{E(GROOM['title_hi'])}</p>
+              <h3 class="hd">{E(GROOM['hi'])}</h3>
+              {lineage_html(GROOM)}
+            </article>
+            <div class="sang">
+              <svg viewBox="0 0 120 80" width="96" height="64" aria-hidden="true">
+                <circle cx="44" cy="44" r="24" fill="none" stroke="#c99a45" stroke-width="5"/>
+                <circle cx="76" cy="44" r="24" fill="none" stroke="#e2b862" stroke-width="5"/>
+                <path d="M76,14 l6,-8 l6,8 l-6,6z" fill="#f3d78f" stroke="#c99a45" stroke-width="1.5"/>
+              </svg>
+              <span class="hd">संग</span>
+            </div>
+            <article class="person">
+              <div class="portrait"><span aria-hidden="true">B</span></div>
+              <p class="person-title hi">{E(BRIDE['title_hi'])}</p>
+              <h3 class="hd">{E(BRIDE['hi'])}</h3>
+              {lineage_html(BRIDE)}
+            </article>
+          </div>
+
+          <p class="lead hi">के मंगल परिणयोत्सव पर आयोजित मांगलिक कार्यक्रम के निमंत्रण को स्वीकार कर
+            अपना आशीर्वाद वर – वधु को प्रदान करें।</p>
+
+          <details class="english">
+            <summary>Read in English</summary>
+            <p>{en_story}</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CEREMONIES ============ -->
+    <section class="section ceremonies" id="ceremonies">
+      <div class="container">
+        <p class="shloka hi reveal">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</p>
+        <h2 class="section-title reveal"><span class="hi">वैवाहिक मांगलिक कार्यक्रम</span>The Ceremonies</h2>
+
+        <ol class="track reveal" aria-label="उत्सव यात्रा">
+          <li class="track-line" aria-hidden="true"><span></span></li>
+          {track}
+        </ol>
+
+        <div class="cc-grid">
+        {cards}
+        </div>
+        <p class="mamera hi reveal">( मामेरा प्रथा बंद है )</p>
+      </div>
+    </section>
+
+    <!-- ============ MAIN EVENT + VENUE ============ -->
+    <section class="section venue theme-{main['slug']}" id="venue">
+      {deco_top("lights")}
+      <div class="container">
+        <h2 class="section-title light reveal"><span class="hi">कार्यक्रम स्थल</span>{E(main['hi'])}</h2>
+
+        <div class="venue-grid">
+          <div class="venue-info reveal">
+            <p class="vi-date hd">{E(date_hi(d_of(main)))}</p>
+            <p class="vi-time hi">{E(main['time_hi'])}</p>
+            <h3 class="hd">{E(garden['hi'])}</h3>
+            <p class="vi-sub hi">{E(garden['sub_hi'])}</p>
+            <p class="vi-en">{E(garden['en'])}, {E(garden['sub_en'])}</p>
+            <div class="vi-actions">
+              <a class="btn btn-accent" href="{maps_dir(garden)}" target="_blank" rel="noopener">{PIN_SVG}रास्ता देखें</a>
+              <a class="btn btn-ghost" href="{garden['link']}" target="_blank" rel="noopener">Google Maps में खोलें</a>
+            </div>
+            <p class="vi-note hi">{E(main['notes'][0][0])}</p>
+          </div>
+          <div class="map-frame reveal">
+            <iframe title="श्री वैदेव गार्डन, माकड़ोन – मानचित्र" src="{maps_embed(garden)}"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAMILY ============ -->
+    <section class="section family" id="family">
+      <div class="container narrow">
+        <h2 class="section-title reveal"><span class="hi">स्नेह निमंत्रण</span>With love from the family</h2>
+        <div class="family-grid">
+          <div class="fam-card reveal">
+            <h3 class="hd">प्रेषक</h3>
+            {senders}
+          </div>
+          <div class="fam-card manuhar reveal">
+            <h3 class="hd">बाल मनुहार</h3>
+            <p class="couplet hi">शिकायतें हमें मंजूर नहीं, ना कोई बहाना होगा,<br>
+              हमारी खुशियों के अवसर पर जरूर – जरूर आना होगा।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SAVE THE DATE ============ -->
+    <section class="section save" id="save-the-date">
+      <div class="container narrow">
+        <h2 class="section-title light reveal"><span class="hi">तारीख याद रखें</span>Save the Dates</h2>
+        <p class="save-text reveal">पूरा कार्यक्रम अपने कैलेंडर में जोड़ें और निमंत्रण परिवार व मित्रों के साथ साझा करें।<br>
+          <span class="en-sub">Add every ceremony to your calendar and share the invitation.</span></p>
+        <div class="save-actions reveal">
+          <a class="btn btn-accent" href="assets/calendar/rohit-weds-bulbul.ics" download>{CAL_SVG}पूरा कार्यक्रम कैलेंडर में जोड़ें</a>
+          <a class="btn btn-ghost" href="{E(gcal_link(main))}" target="_blank" rel="noopener">{CAL_SVG}Google Calendar · आशीर्वाद समारोह</a>
+          {share_buttons(share_text_home(), "")}
+        </div>
+      </div>
+    </section>
+  </main>
+'''
+    out += footer()
+    return out
+
+
+# =====================================================================================
+# Ceremony pages
+# =====================================================================================
+
+def build_event(ev, idx):
+    d = d_of(ev)
+    p = place_of(ev)
+    n = len(EVENTS)
+    prev_ev = EVENTS[idx - 1] if idx > 0 else None
+    next_ev = EVENTS[idx + 1] if idx < n - 1 else None
+    start = ms(d, ev.get("time") or "00:00")
+    path = page_of(ev)
+
+    tithi = f'<p class="ev-tithi hi">{E(ev["tithi"])}</p>' if ev.get("tithi") else ""
+    time_line = f'<p class="ev-time hi">{E(ev["time_hi"])}</p>' if ev.get("time_hi") else ""
+
+    detail_cards = [f'''<div class="dcard reveal">
+            <span class="dc-ico">{CAL_SVG}</span>
+            <p class="dc-k hi">दिनांक <span>· Date</span></p>
+            <p class="dc-v hi">{E(date_hi(d))}</p>
+            <p class="dc-en">{E(date_en(d))}</p>
+            {f'<p class="dc-en hi">{E(ev["tithi"])}</p>' if ev.get("tithi") else ""}
+          </div>''']
+    if ev.get("time_hi"):
+        detail_cards.append(f'''<div class="dcard reveal">
+            <span class="dc-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5v5.4l4 2.3-1 1.7-5-2.9V7z"/></svg></span>
+            <p class="dc-k hi">समय <span>· Time</span></p>
+            <p class="dc-v hi">{E(ev["time_hi"])}</p>
+            <p class="dc-en">{E(ev["time_en"])}</p>
+          </div>''')
+    detail_cards.append(f'''<div class="dcard reveal">
+            <span class="dc-ico">{PIN_SVG}</span>
+            <p class="dc-k hi">स्थान <span>· Venue</span></p>
+            <p class="dc-v hi">{E(p["hi"])}</p>
+            <p class="dc-en hi">{E(p["sub_hi"])}</p>
+            <p class="dc-en">{E(p["en"])}, {E(p["sub_en"])}</p>
+          </div>''')
+
+    notes = "".join(
+        f'<div class="note reveal"><p class="hi">{E(hi)}</p><p class="note-en">{E(en)}</p></div>'
+        for hi, en in ev.get("notes", []))
+
+    map_block = ""
+    venue_btns = ""
+    if "lat" in p:
+        venue_btns = (f'<a class="btn btn-deep" href="{maps_dir(p)}" target="_blank" rel="noopener">{PIN_SVG}रास्ता देखें</a>'
+                      f'<a class="btn btn-line" href="{p["link"]}" target="_blank" rel="noopener">Google Maps में खोलें</a>')
+        map_block = f'''
+        <div class="map-frame reveal">
+          <iframe title="{E(p['hi'])} – मानचित्र" src="{maps_embed(p)}" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>'''
+
+    strip = "\n          ".join(ceremony_card(e, i + 1, compact=True) for i, e in enumerate(EVENTS))
+    prev_link = (f'<a class="pn pn-prev theme-{prev_ev["slug"]}" href="{page_of(prev_ev)}"><span class="pn-k">‹ पिछला</span>'
+                 f'<span class="pn-v hd">{E(short_hi(prev_ev))}</span></a>') if prev_ev else '<span></span>'
+    next_link = (f'<a class="pn pn-next theme-{next_ev["slug"]}" href="{page_of(next_ev)}"><span class="pn-k">अगला ›</span>'
+                 f'<span class="pn-v hd">{E(short_hi(next_ev))}</span></a>') if next_ev else '<span></span>'
+    tb_prev = f'<a class="tb-arrow" href="{page_of(prev_ev)}" aria-label="पिछला कार्यक्रम: {E(short_hi(prev_ev))}">‹</a>' if prev_ev else '<span class="tb-arrow is-off">‹</span>'
+    tb_next = f'<a class="tb-arrow" href="{page_of(next_ev)}" aria-label="अगला कार्यक्रम: {E(short_hi(next_ev))}">›</a>' if next_ev else '<span class="tb-arrow is-off">›</span>'
+
+    desc = f"{ev['hi']} ({ev['en']}) – रोहित संग बुलबुल। {date_hi(d)}" + (f", {ev['time_hi']}" if ev.get("time_hi") else "") + f"। {p['hi']}।"
+    out = head(f"{short_hi(ev)} · {ev['en']} – रोहित संग बुलबुल", desc, path, f"assets/og/{ev['slug']}.jpg", THEMES[ev["slug"]]["t2"])
+    out += f'''<body class="event-page theme-{ev['slug']}" data-event="{ev['slug']}">
+
+  <nav class="topbar" aria-label="कार्यक्रम">
+    <a class="tb-back" href="index.html#ceremonies"><span aria-hidden="true">‹</span> <span class="hi">सभी कार्यक्रम</span></a>
+    <a class="tb-title hd" href="index.html">रोहित संग बुलबुल</a>
+    <span class="tb-arrows">{tb_prev}{tb_next}</span>
+  </nav>
+
+  <header class="hero ev-hero">
+    {deco_top(ev['top'])}
+    <div class="hero-pattern" aria-hidden="true"></div>
+    {fx(ev['fx'], ev['fx_colors'])}
+
+    <div class="hero-inner">
+      <p class="ev-step">मांगलिक कार्यक्रम {idx + 1} / {n} &nbsp;·&nbsp; Ceremony {idx + 1} of {n}</p>
+      <div class="ev-icon">{icon_svg(ev['icon'])}</div>
+      <h1 class="ev-title"><span class="ev-hi hd">{E(ev['hi'])}</span><span class="ev-en">{E(ev['en'])}</span></h1>
+      <p class="ev-tag">{E(ev['tag_en'])}</p>
+      <div class="divider divider-mask" aria-hidden="true"></div>
+      <p class="ev-date hd">{E(date_hi(d))}</p>
+      <p class="ev-date-en">{E(date_en(d))}</p>
+      {tithi}
+      {time_line}
+      <p class="ev-place hi">{PIN_SVG}{E(p['hi'])}</p>
+
+      <div class="ev-status" data-status="{ev['slug']}">
+        <p class="st-label hi" data-st-label>कार्यक्रम में शेष समय</p>
+        {countdown(start)}
+        <p class="st-msg" data-st-msg hidden></p>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#about" aria-label="नीचे देखें"><span></span></a>
+  </header>
+
+  <main>
+    <section class="section ev-about" id="about">
+      <div class="container narrow">
+        <h2 class="section-title reveal"><span class="hi">रस्म</span>{E(ev['en'])}</h2>
+        <p class="about-hi hi reveal">{E(ev['about_hi'])}</p>
+        <p class="about-en reveal">{E(ev['about_en'])}</p>
+      </div>
+    </section>
+
+    <section class="section ev-details">
+      <div class="container">
+        <div class="dgrid dgrid-{len(detail_cards)}">
+          {"".join(detail_cards)}
+        </div>
+        {notes}
+        {map_block}
+        <div class="ev-actions reveal">
+          {venue_btns}
+          <a class="btn btn-deep" href="{E(gcal_link(ev))}" target="_blank" rel="noopener">{CAL_SVG}Google Calendar</a>
+          <a class="btn btn-line" href="assets/calendar/{ev['slug']}.ics" download>{CAL_SVG}Apple / Outlook</a>
+          {share_buttons(share_text_event(ev), path, "btn-line")}
+        </div>
+      </div>
+    </section>
+
+    <section class="section ev-more">
+      <div class="container">
+        <h2 class="section-title reveal"><span class="hi">सभी मांगलिक कार्यक्रम</span>All Ceremonies</h2>
+        <div class="pn-row reveal">{prev_link}{next_link}</div>
+        <div class="strip reveal">
+          {strip}
+        </div>
+      </div>
+    </section>
+  </main>
+'''
+    out += footer()
+    return out
+
+
+# =====================================================================================
+# Theme CSS, JS data, calendar files
+# =====================================================================================
+
+def build_themes_css():
+    lines = ["/* Generated by tools/build.py – edit THEMES there, not here. */"]
+    for slug, t in THEMES.items():
+        lines.append(
+            f".theme-{slug}{{--t1:{t['t1']};--t2:{t['t2']};--t3:{t['t3']};--ac:{t['ac']};--ac2:{t['ac2']};"
+            f"--acink:{t['acink']};--hink:{t['hink']};--soft:{t['soft']};--surface:{t['surface']};--deep:{t['deep']}}}")
+    return "\n".join(lines) + "\n"
+
+
+def build_events_js():
+    data = []
+    for ev in EVENTS:
+        d = d_of(ev)
+        data.append({
+            "slug": ev["slug"], "hi": ev["hi"], "short": short_hi(ev), "en": ev["en"], "page": page_of(ev),
+            "dateHi": date_hi(d), "timeHi": ev.get("time_hi"),
+            "start": ms(d, ev.get("time") or "00:00"), "dayStart": ms(d), "dayEnd": ms(d + dt.timedelta(days=1)),
+            "hasTime": bool(ev.get("time")),
+        })
+    return ("/* Generated by tools/build.py – edit EVENTS there, not here. */\n"
+            f"window.SITE_URL = {json.dumps(SITE_URL)};\n"
+            f"window.WEDDING_EVENTS = {json.dumps(data, ensure_ascii=False, indent=2)};\n")
+
+
+def ics_escape(s):
+    return s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+
+def ics_fold(line):
+    out, cur = [], b""
+    for ch in line:
+        b = ch.encode("utf-8")
+        if len(cur) + len(b) > (75 if not out else 74):
+            out.append(cur)
+            cur = b""
+        cur += b
+    out.append(cur)
+    return "\r\n ".join(x.decode("utf-8") for x in out)
+
+
+def vevent(ev):
+    d = d_of(ev)
+    p = place_of(ev)
+    lines = ["BEGIN:VEVENT", f"UID:{ev['slug']}-{d:%Y%m%d}@rohitwedsbulbul.badiya.in", "DTSTAMP:20261212T000000Z"]
+    if ev.get("time"):
+        start = dt.datetime.combine(d, dt.time.fromisoformat(ev["time"]), IST).astimezone(dt.timezone.utc)
+        end_t = ev.get("cal_end") or (dt.datetime.combine(d, dt.time.fromisoformat(ev["time"])) + dt.timedelta(hours=2)).strftime("%H:%M")
+        end = dt.datetime.combine(d, dt.time.fromisoformat(end_t), IST).astimezone(dt.timezone.utc)
+        lines += [f"DTSTART:{start:%Y%m%dT%H%M%SZ}", f"DTEND:{end:%Y%m%dT%H%M%SZ}"]
+    else:
+        lines += [f"DTSTART;VALUE=DATE:{d:%Y%m%d}", f"DTEND;VALUE=DATE:{d + dt.timedelta(days=1):%Y%m%d}"]
+    desc = ev["about_hi"] + (f"\n{ev['time_hi']}" if ev.get("time_hi") else "") + f"\n{SITE_URL}{page_of(ev)}"
+    lines += [
+        f"SUMMARY:{ics_escape(ev['hi'] + ' (' + ev['en'] + ') – रोहित संग बुलबुल')}",
+        f"LOCATION:{ics_escape(p['hi'] + ', ' + p['sub_hi'])}",
+        f"DESCRIPTION:{ics_escape(desc)}",
+        f"URL:{SITE_URL}{page_of(ev)}",
+    ]
+    if "lat" in p:
+        lines.append(f"GEO:{p['lat']};{p['lng']}")
+    lines += [
+        "BEGIN:VALARM", "TRIGGER:-PT12H", "ACTION:DISPLAY",
+        f"DESCRIPTION:{ics_escape('कल: ' + ev['hi'])}", "END:VALARM",
+        "END:VEVENT",
+    ]
+    return lines
+
+
+def ics(events, name):
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Rohit weds Bulbul//Wedding//HI", "CALSCALE:GREGORIAN",
+             "METHOD:PUBLISH", f"X-WR-CALNAME:{ics_escape(name)}", "X-WR-TIMEZONE:Asia/Kolkata"]
+    for ev in events:
+        lines += vevent(ev)
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(ics_fold(l) for l in lines) + "\r\n"
+
+
+def write(rel, text, newline="\n"):
+    path = os.path.join(ROOT, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline=newline) as f:
+        f.write(text)
+    print("  wrote", rel)
+
+
+# =====================================================================================
+# Link-preview images (optional, needs Chrome/Edge + Pillow)
+# =====================================================================================
+
+def find_browser():
+    for c in [
+        shutil.which("chrome"), shutil.which("google-chrome"), shutil.which("chromium"), shutil.which("msedge"),
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    ]:
+        if c and os.path.exists(c):
+            return c
+    return None
+
+
+def og_html(slug, top, icon, kicker, title_html, line1, line2):
+    root_url = "file:///" + ROOT.replace("\\", "/").replace(" ", "%20") + "/"
+    return f'''<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8">
+<link href="{FONTS.replace('display=swap', 'display=block')}" rel="stylesheet">
+<link rel="stylesheet" href="{root_url}css/style.css"><link rel="stylesheet" href="{root_url}css/themes.css">
+<style>
+html,body{{margin:0;width:1200px;height:630px;overflow:hidden}}
+.og{{position:relative;width:1200px;height:630px;display:grid;grid-template-columns:{'360px 1fr' if icon else '1fr'};align-items:center;
+  gap:10px;padding:90px 70px 40px;box-sizing:border-box;color:var(--hink);overflow:hidden;isolation:isolate;
+  background:radial-gradient(ellipse at 40% 45%,var(--t1) 0%,var(--t2) 58%,var(--t3) 100%);text-align:{'left' if icon else 'center'}}}
+.og .hero-pattern{{width:900px;animation:none}}
+.og-icon .ico{{width:330px;height:330px;filter:drop-shadow(0 12px 30px rgba(0,0,0,.35))}}
+.og-k{{font-family:var(--font-hi-display);font-size:34px;color:var(--soft);margin:0}}
+.og-t{{margin:6px 0 4px;line-height:1.05}}
+.og-l1{{font-family:var(--font-hi);font-size:38px;margin:14px 0 0}}
+.og-l2{{font-family:var(--font-hi);font-size:28px;margin:6px 0 0;color:var(--soft)}}
+</style></head><body class="theme-{slug}">
+<div class="og">
+<div class="deco-top deco-{top}"></div>
+<div class="hero-pattern"></div>
+{f'<div class="og-icon">{icon_svg(icon)}</div>' if icon else ''}
+<div><p class="og-k">{kicker}</p><div class="og-t">{title_html}</div><p class="og-l1">{line1}</p><p class="og-l2">{line2}</p></div>
+</div></body></html>'''
+
+
+def render_images():
+    browser = find_browser()
+    if not browser:
+        sys.exit("Chrome/Edge not found: cannot render preview images.")
+    try:
+        from PIL import Image
+    except ImportError:
+        sys.exit("Pillow is needed for preview images: pip install pillow")
+    tmp = tempfile.mkdtemp()
+    jobs = []
+    main = by_slug(MAIN_SLUG)
+    wed = by_slug(WEDDING_SLUG)
+    home_title = ('<span style="font-family:var(--font-script);font-size:132px;background:linear-gradient(180deg,#fff6d8 10%,#ecc66d 55%,#b9862c 95%);'
+                  '-webkit-background-clip:text;color:transparent;padding:0 20px">Rohit <span style="font-family:var(--font-serif);font-style:italic;'
+                  'font-size:42px;letter-spacing:.25em;-webkit-text-fill-color:#f3d78f;vertical-align:30px">weds</span> Bulbul</span>')
+    jobs.append(("og-image.jpg", og_html("home", "toran", None, "ॐ श्री गणेशाय नमः &nbsp;·&nbsp; मंगल परिणय", home_title,
+                                          f"शुभलग्न {d_of(wed).day} फरवरी &nbsp;·&nbsp; आशीर्वाद समारोह {d_of(main).day} फरवरी 2027",
+                                          PLACES["garden"]["hi"] + ", जिला उज्जैन (म.प्र.)")))
+    for ev in EVENTS:
+        d = d_of(ev)
+        size = 96 if len(ev["hi"]) < 14 else 62
+        title = (f'<span style="display:block;font-family:var(--font-hi-display);font-size:{size}px;line-height:1.15">{E(ev["hi"])}</span>'
+                 f'<span style="display:block;font-family:var(--font-script);font-size:64px;color:var(--soft)">{E(ev["en"])}</span>')
+        line1 = E(date_hi(d)) + (f" &nbsp;·&nbsp; {E(ev['og_time'])}" if ev.get("og_time") else "")
+        jobs.append((f"og/{ev['slug']}.jpg", og_html(ev["slug"], ev["top"], ev["icon"], "रोहित संग बुलबुल · मंगल परिणय", title,
+                                                     line1, E(place_of(ev)["hi"]))))
+    os.makedirs(os.path.join(ROOT, "assets", "og"), exist_ok=True)
+    for name, page in jobs:
+        src = os.path.join(tmp, name.replace("/", "_") + ".html")
+        png = os.path.join(tmp, name.replace("/", "_") + ".png")
+        with open(src, "w", encoding="utf-8") as f:
+            f.write(page)
+        subprocess.run([browser, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files",
+                        "--window-size=1200,630", "--virtual-time-budget=8000", f"--screenshot={png}",
+                        "file:///" + src.replace("\\", "/")], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
+        Image.open(png).convert("RGB").crop((0, 0, 1200, 630)).save(
+            os.path.join(ROOT, "assets", name), quality=86, optimize=True, progressive=True)
+        print("  rendered assets/" + name)
+    shutil.rmtree(tmp, ignore_errors=True)
+
+
+# =====================================================================================
+
+def main():
+    print("Building site in", ROOT)
+    write("css/themes.css", build_themes_css())
+    write("js/events-data.js", build_events_js())
+    write("index.html", build_home())
+    for i, ev in enumerate(EVENTS):
+        write(page_of(ev), build_event(ev, i))
+    write("assets/calendar/rohit-weds-bulbul.ics", ics(EVENTS, "रोहित संग बुलबुल – मंगल परिणय"), newline="")
+    for ev in EVENTS:
+        write(f"assets/calendar/{ev['slug']}.ics", ics([ev], f"{ev['hi']} – रोहित संग बुलबुल"), newline="")
+    if "--images" in sys.argv:
+        render_images()
+    print("Done.")
+
+
+if __name__ == "__main__":
+    main()

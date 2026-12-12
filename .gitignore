@@ -1,0 +1,4 @@
+# The printed patrika has phone numbers and full family lists: keep it off the public site
+PATRIKA.pdf
+*.pdf
+__pycache__/

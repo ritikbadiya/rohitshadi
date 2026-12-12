@@ -1,0 +1,32 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Rohit weds Bulbul//Wedding//HI
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:माता पूजन – रोहित संग बु
+ लबुल
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:mata-poojan-20270209@rohitwedsbulbul.badiya.in
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20270209
+DTEND;VALUE=DATE:20270210
+SUMMARY:माता पूजन (Mata Poojan) – रोहित सं
+ ग बुलबुल
+LOCATION:निवास स्थान\, माकड़ोन\, जि
+ ला उज्जैन (म.प्र.)
+DESCRIPTION:विवाह के मांगलिक कार्यो
+ ं का शुभारंभ कुलदेवी एवं मात
+ ा रानी के पूजन से होता है। पर
+ िवार माँ से आशीर्वाद माँगता 
+ है कि आगे के सभी कार्य निर्व
+ िघ्न और मंगलमय रूप से सम्पन्
+ न हों।\nhttps://rohitwedsbulbul.badiya.in/mata-poojan.html
+URL:https://rohitwedsbulbul.badiya.in/mata-poojan.html
+BEGIN:VALARM
+TRIGGER:-PT12H
+ACTION:DISPLAY
+DESCRIPTION:कल: माता पूजन
+END:VALARM
+END:VEVENT
+END:VCALENDAR

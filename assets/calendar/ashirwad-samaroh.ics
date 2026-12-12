@@ -1,0 +1,35 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Rohit weds Bulbul//Wedding//HI
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:आशीर्वाद समारोह एवं स्
+ वरुचिभोज – रोहित संग बुलबुल
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:ashirwad-samaroh-20270218@rohitwedsbulbul.badiya.in
+DTSTAMP:20261212T000000Z
+DTSTART:20270218T103000Z
+DTEND:20270218T153000Z
+SUMMARY:आशीर्वाद समारोह एवं स्वर
+ ुचिभोज (Ashirwad Samaroh) – रोहित संग बु
+ लबुल
+LOCATION:श्री वैदेव गार्डन\, माकड़
+ ोन\, जिला उज्जैन (म.प्र.)
+DESCRIPTION:नवदम्पति को आशीर्वाद दे
+ ने हेतु आप सपरिवार सादर आमंत
+ ्रित हैं। स्वरुचिभोज के साथ 
+ इस मंगल अवसर पर पधारकर हमारी
+  खुशियों को दोगुना करें।\nशा
+ म 04:00 बजे से आपके आगमन तक\nhttps://rohit
+ wedsbulbul.badiya.in/ashirwad-samaroh.html
+URL:https://rohitwedsbulbul.badiya.in/ashirwad-samaroh.html
+GEO:23.505071;76.0816637
+BEGIN:VALARM
+TRIGGER:-PT12H
+ACTION:DISPLAY
+DESCRIPTION:कल: आशीर्वाद समारोह एवं 
+ स्वरुचिभोज
+END:VALARM
+END:VEVENT
+END:VCALENDAR

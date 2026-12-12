@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Rohit weds Bulbul//Wedding//HI
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:मण्डप छाया – रोहित संग ब
+ ुलबुल
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:mandap-chhaya-20270214@rohitwedsbulbul.badiya.in
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:मण्डप छाया (Mandap Chhaya) – रोहित 
+ संग बुलबुल
+LOCATION:निवास स्थान\, माकड़ोन\, जि
+ ला उज्जैन (म.प्र.)
+DESCRIPTION:आँगन में विवाह मण्डप की 
+ छाया की जाती है — आम के पत्तो
+ ं और फूलों से सजा मण्डप आगे ह
+ ोने वाले सभी वैवाहिक संस्का
+ रों का साक्षी बनता है।\nhttps://rohitw
+ edsbulbul.badiya.in/mandap-chhaya.html
+URL:https://rohitwedsbulbul.badiya.in/mandap-chhaya.html
+BEGIN:VALARM
+TRIGGER:-PT12H
+ACTION:DISPLAY
+DESCRIPTION:कल: मण्डप छाया
+END:VALARM
+END:VEVENT
+END:VCALENDAR

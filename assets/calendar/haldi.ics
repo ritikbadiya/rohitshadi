@@ -1,0 +1,32 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Rohit weds Bulbul//Wedding//HI
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:हल्दी – रोहित संग बुलबु
+ ल
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:haldi-20270212@rohitwedsbulbul.badiya.in
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:हल्दी (Haldi) – रोहित संग बुलब
+ ुल
+LOCATION:निवास स्थान\, माकड़ोन\, जि
+ ला उज्जैन (म.प्र.)
+DESCRIPTION:हल्दी की रस्म में परिवा
+ रजन दूल्हे को हल्दी का उबटन 
+ लगाते हैं — शुभता\, निखार और ढ
+ ेर सारी हँसी-ठिठोली के साथ। 
+ पीले रंग में रंगा आँगन खुशिय
+ ों से भर उठता है।\nhttps://rohitwedsbulbul.badiy
+ a.in/haldi.html
+URL:https://rohitwedsbulbul.badiya.in/haldi.html
+BEGIN:VALARM
+TRIGGER:-PT12H
+ACTION:DISPLAY
+DESCRIPTION:कल: हल्दी
+END:VALARM
+END:VEVENT
+END:VCALENDAR

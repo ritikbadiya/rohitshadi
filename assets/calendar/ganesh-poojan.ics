@@ -1,0 +1,32 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Rohit weds Bulbul//Wedding//HI
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:गणेश पूजन – रोहित संग बु
+ लबुल
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:ganesh-poojan-20270210@rohitwedsbulbul.badiya.in
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
+SUMMARY:गणेश पूजन (Ganesh Poojan) – रोहित स
+ ंग बुलबुल
+LOCATION:निवास स्थान\, माकड़ोन\, जि
+ ला उज्जैन (म.प्र.)
+DESCRIPTION:प्रथम पूज्य श्री गणेश ज
+ ी का पूजन कर उन्हें विवाह का 
+ प्रथम निमंत्रण दिया जाता है 
+ — “प्रथम निमंत्रण आपको” — ता
+ कि विघ्नहर्ता की कृपा से सभी
+  कार्य शुभ हों।\nhttps://rohitwedsbulbul.badiya.in
+ /ganesh-poojan.html
+URL:https://rohitwedsbulbul.badiya.in/ganesh-poojan.html
+BEGIN:VALARM
+TRIGGER:-PT12H
+ACTION:DISPLAY
+DESCRIPTION:कल: गणेश पूजन
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Rohit weds Bulbul//Wedding//HI
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:संगीत संध्या – रोहित सं
+ ग बुलबुल
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:sangeet-20270217@rohitwedsbulbul.badiya.in
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20270217
+DTEND;VALUE=DATE:20270218
+SUMMARY:संगीत संध्या (Sangeet) – रोहित 
+ संग बुलबुल
+LOCATION:निवास स्थान\, माकड़ोन\, जि
+ ला उज्जैन (म.प्र.)
+DESCRIPTION:ढोलक की थाप\, गीतों की मि
+ ठास और नृत्य की उमंग — संगीत 
+ संध्या में पूरा परिवार मिलक
+ र इस खुशी को गीत-संगीत के साथ 
+ मनाएगा।\nhttps://rohitwedsbulbul.badiya.in/sangeet.html
+URL:https://rohitwedsbulbul.badiya.in/sangeet.html
+BEGIN:VALARM
+TRIGGER:-PT12H
+ACTION:DISPLAY
+DESCRIPTION:कल: संगीत संध्या
+END:VALARM
+END:VEVENT
+END:VCALENDAR

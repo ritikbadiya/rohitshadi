@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 70" width="140" height="70">
+<style>
+.glow{opacity:.35;animation:tw 1.6s ease-in-out infinite alternate}
+.bulb{animation:bt 1.6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.08}to{opacity:.5}}
+@keyframes bt{from{opacity:.55}to{opacity:1}}
+</style>
+<path d="M0 6 Q70.0 54 140 6" fill="none" stroke="#2b2015" stroke-width="1.6"/>
+
+<g transform="translate(14 14.6)">
+  <circle class="glow" cx="0" cy="13" r="11" fill="#ffd36b" style="animation-delay:0.00s"/>
+  <rect x="-2.6" y="0" width="5.2" height="5" rx="1" fill="#3a2a18"/>
+  <path class="bulb" d="M0 4 C5 6 6 13 4 18 C3 21 -3 21 -4 18 C-6 13 -5 6 0 4Z" fill="#ffd36b" style="animation-delay:0.00s"/>
+  <ellipse cx="-1.4" cy="10" rx="1.2" ry="2.6" fill="#fff" opacity=".7"/>
+</g>
+<g transform="translate(42 26.2)">
+  <circle class="glow" cx="0" cy="13" r="11" fill="#ffe9a8" style="animation-delay:0.37s"/>
+  <rect x="-2.6" y="0" width="5.2" height="5" rx="1" fill="#3a2a18"/>
+  <path class="bulb" d="M0 4 C5 6 6 13 4 18 C3 21 -3 21 -4 18 C-6 13 -5 6 0 4Z" fill="#ffe9a8" style="animation-delay:0.37s"/>
+  <ellipse cx="-1.4" cy="10" rx="1.2" ry="2.6" fill="#fff" opacity=".7"/>
+</g>
+<g transform="translate(70 30.0)">
+  <circle class="glow" cx="0" cy="13" r="11" fill="#ffb347" style="animation-delay:0.74s"/>
+  <rect x="-2.6" y="0" width="5.2" height="5" rx="1" fill="#3a2a18"/>
+  <path class="bulb" d="M0 4 C5 6 6 13 4 18 C3 21 -3 21 -4 18 C-6 13 -5 6 0 4Z" fill="#ffb347" style="animation-delay:0.74s"/>
+  <ellipse cx="-1.4" cy="10" rx="1.2" ry="2.6" fill="#fff" opacity=".7"/>
+</g>
+<g transform="translate(98 26.2)">
+  <circle class="glow" cx="0" cy="13" r="11" fill="#fff1c1" style="animation-delay:1.11s"/>
+  <rect x="-2.6" y="0" width="5.2" height="5" rx="1" fill="#3a2a18"/>
+  <path class="bulb" d="M0 4 C5 6 6 13 4 18 C3 21 -3 21 -4 18 C-6 13 -5 6 0 4Z" fill="#fff1c1" style="animation-delay:1.11s"/>
+  <ellipse cx="-1.4" cy="10" rx="1.2" ry="2.6" fill="#fff" opacity=".7"/>
+</g>
+<g transform="translate(126 14.6)">
+  <circle class="glow" cx="0" cy="13" r="11" fill="#ffc857" style="animation-delay:1.48s"/>
+  <rect x="-2.6" y="0" width="5.2" height="5" rx="1" fill="#3a2a18"/>
+  <path class="bulb" d="M0 4 C5 6 6 13 4 18 C3 21 -3 21 -4 18 C-6 13 -5 6 0 4Z" fill="#ffc857" style="animation-delay:1.48s"/>
+  <ellipse cx="-1.4" cy="10" rx="1.2" ry="2.6" fill="#fff" opacity=".7"/>
+</g>
+</svg>

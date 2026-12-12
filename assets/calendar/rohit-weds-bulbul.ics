@@ -1,0 +1,214 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Rohit weds Bulbul//Wedding//HI
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:रोहित संग बुलबुल – मंगल 
+ परिणय
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:mata-poojan-20270209@rohitwedsbulbul.badiya.in
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20270209
+DTEND;VALUE=DATE:20270210
+SUMMARY:माता पूजन (Mata Poojan) – रोहित सं
+ ग बुलबुल
+LOCATION:निवास स्थान\, माकड़ोन\, जि
+ ला उज्जैन (म.प्र.)
+DESCRIPTION:विवाह के मांगलिक कार्यो
+ ं का शुभारंभ कुलदेवी एवं मात
+ ा रानी के पूजन से होता है। पर
+ िवार माँ से आशीर्वाद माँगता 
+ है कि आगे के सभी कार्य निर्व
+ िघ्न और मंगलमय रूप से सम्पन्
+ न हों।\nhttps://rohitwedsbulbul.badiya.in/mata-poojan.html
+URL:https://rohitwedsbulbul.badiya.in/mata-poojan.html
+BEGIN:VALARM
+TRIGGER:-PT12H
+ACTION:DISPLAY
+DESCRIPTION:कल: माता पूजन
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ganesh-poojan-20270210@rohitwedsbulbul.badiya.in
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
+SUMMARY:गणेश पूजन (Ganesh Poojan) – रोहित स
+ ंग बुलबुल
+LOCATION:निवास स्थान\, माकड़ोन\, जि
+ ला उज्जैन (म.प्र.)
+DESCRIPTION:प्रथम पूज्य श्री गणेश ज
+ ी का पूजन कर उन्हें विवाह का 
+ प्रथम निमंत्रण दिया जाता है 
+ — “प्रथम निमंत्रण आपको” — ता
+ कि विघ्नहर्ता की कृपा से सभी
+  कार्य शुभ हों।\nhttps://rohitwedsbulbul.badiya.in
+ /ganesh-poojan.html
+URL:https://rohitwedsbulbul.badiya.in/ganesh-poojan.html
+BEGIN:VALARM
+TRIGGER:-PT12H
+ACTION:DISPLAY
+DESCRIPTION:कल: गणेश पूजन
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:haldi-20270212@rohitwedsbulbul.badiya.in
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:हल्दी (Haldi) – रोहित संग बुलब
+ ुल
+LOCATION:निवास स्थान\, माकड़ोन\, जि
+ ला उज्जैन (म.प्र.)
+DESCRIPTION:हल्दी की रस्म में परिवा
+ रजन दूल्हे को हल्दी का उबटन 
+ लगाते हैं — शुभता\, निखार और ढ
+ ेर सारी हँसी-ठिठोली के साथ। 
+ पीले रंग में रंगा आँगन खुशिय
+ ों से भर उठता है।\nhttps://rohitwedsbulbul.badiy
+ a.in/haldi.html
+URL:https://rohitwedsbulbul.badiya.in/haldi.html
+BEGIN:VALARM
+TRIGGER:-PT12H
+ACTION:DISPLAY
+DESCRIPTION:कल: हल्दी
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mehndi-20270213@rohitwedsbulbul.badiya.in
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:मेहंदी (Mehndi) – रोहित संग बुल
+ बुल
+LOCATION:निवास स्थान\, माकड़ोन\, जि
+ ला उज्जैन (म.प्र.)
+DESCRIPTION:हाथों पर रचती मेहंदी और 
+ घर में गूँजते मंगल गीत — मेह
+ ंदी की रंगत के साथ उत्सव का म
+ ाहौल और भी रंगीन हो जाता है।\n
+ https://rohitwedsbulbul.badiya.in/mehndi.html
+URL:https://rohitwedsbulbul.badiya.in/mehndi.html
+BEGIN:VALARM
+TRIGGER:-PT12H
+ACTION:DISPLAY
+DESCRIPTION:कल: मेहंदी
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mandap-chhaya-20270214@rohitwedsbulbul.badiya.in
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:मण्डप छाया (Mandap Chhaya) – रोहित 
+ संग बुलबुल
+LOCATION:निवास स्थान\, माकड़ोन\, जि
+ ला उज्जैन (म.प्र.)
+DESCRIPTION:आँगन में विवाह मण्डप की 
+ छाया की जाती है — आम के पत्तो
+ ं और फूलों से सजा मण्डप आगे ह
+ ोने वाले सभी वैवाहिक संस्का
+ रों का साक्षी बनता है।\nhttps://rohitw
+ edsbulbul.badiya.in/mandap-chhaya.html
+URL:https://rohitwedsbulbul.badiya.in/mandap-chhaya.html
+BEGIN:VALARM
+TRIGGER:-PT12H
+ACTION:DISPLAY
+DESCRIPTION:कल: मण्डप छाया
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ghar-vivah-20270215@rohitwedsbulbul.badiya.in
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:घर विवाह (Ghar Vivah) – रोहित संग 
+ बुलबुल
+LOCATION:निवास स्थान\, माकड़ोन\, जि
+ ला उज्जैन (म.प्र.)
+DESCRIPTION:घर पर परिवार और समाज के स
+ ाथ पारंपरिक वैवाहिक रस्में 
+ निभाई जाती हैं\, जिनमें बड़ो
+ ं का आशीर्वाद और अपनों का स्
+ नेह शामिल रहता है।\nhttps://rohitwedsbulbul.
+ badiya.in/ghar-vivah.html
+URL:https://rohitwedsbulbul.badiya.in/ghar-vivah.html
+BEGIN:VALARM
+TRIGGER:-PT12H
+ACTION:DISPLAY
+DESCRIPTION:कल: घर विवाह
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:shubh-lagna-20270216@rohitwedsbulbul.badiya.in
+DTSTAMP:20261212T000000Z
+DTSTART:20270216T013000Z
+DTEND:20270216T033000Z
+SUMMARY:शुभलग्न (Shubh Lagna) – रोहित संग 
+ बुलबुल
+LOCATION:श्री भागीरथ जी पाटीदार क
+ ा निवास\, लसूड़िया कुलमी (बाँ
+ ध)
+DESCRIPTION:शुभ मुहूर्त में बारात द
+ ुल्हन के घर जाएगी\, जहाँ अग्न
+ ि को साक्षी मानकर सात फेरों 
+ के साथ रोहित और बुलबुल जीवन 
+ भर के पवित्र बंधन में बंधेंग
+ े।\nबारात प्रस्थान: सुबह 07:00 ब
+ जे\nhttps://rohitwedsbulbul.badiya.in/shubh-lagna.html
+URL:https://rohitwedsbulbul.badiya.in/shubh-lagna.html
+BEGIN:VALARM
+TRIGGER:-PT12H
+ACTION:DISPLAY
+DESCRIPTION:कल: शुभलग्न
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sangeet-20270217@rohitwedsbulbul.badiya.in
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20270217
+DTEND;VALUE=DATE:20270218
+SUMMARY:संगीत संध्या (Sangeet) – रोहित 
+ संग बुलबुल
+LOCATION:निवास स्थान\, माकड़ोन\, जि
+ ला उज्जैन (म.प्र.)
+DESCRIPTION:ढोलक की थाप\, गीतों की मि
+ ठास और नृत्य की उमंग — संगीत 
+ संध्या में पूरा परिवार मिलक
+ र इस खुशी को गीत-संगीत के साथ 
+ मनाएगा।\nhttps://rohitwedsbulbul.badiya.in/sangeet.html
+URL:https://rohitwedsbulbul.badiya.in/sangeet.html
+BEGIN:VALARM
+TRIGGER:-PT12H
+ACTION:DISPLAY
+DESCRIPTION:कल: संगीत संध्या
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ashirwad-samaroh-20270218@rohitwedsbulbul.badiya.in
+DTSTAMP:20261212T000000Z
+DTSTART:20270218T103000Z
+DTEND:20270218T153000Z
+SUMMARY:आशीर्वाद समारोह एवं स्वर
+ ुचिभोज (Ashirwad Samaroh) – रोहित संग बु
+ लबुल
+LOCATION:श्री वैदेव गार्डन\, माकड़
+ ोन\, जिला उज्जैन (म.प्र.)
+DESCRIPTION:नवदम्पति को आशीर्वाद दे
+ ने हेतु आप सपरिवार सादर आमंत
+ ्रित हैं। स्वरुचिभोज के साथ 
+ इस मंगल अवसर पर पधारकर हमारी
+  खुशियों को दोगुना करें।\nशा
+ म 04:00 बजे से आपके आगमन तक\nhttps://rohit
+ wedsbulbul.badiya.in/ashirwad-samaroh.html
+URL:https://rohitwedsbulbul.badiya.in/ashirwad-samaroh.html
+GEO:23.505071;76.0816637
+BEGIN:VALARM
+TRIGGER:-PT12H
+ACTION:DISPLAY
+DESCRIPTION:कल: आशीर्वाद समारोह एवं 
+ स्वरुचिभोज
+END:VALARM
+END:VEVENT
+END:VCALENDAR
