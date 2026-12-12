@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Rohit weds Bulbul//Wedding Invite//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rohit-weds-bulbul-20270218@badiya.in
+DTSTAMP:20261212T000000Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+SUMMARY:Rohit weds Bulbul - Wedding
+LOCATION:Vaidai Garden\, Makdon\, Ujjain\, Madhya Pradesh
+DESCRIPTION:You are warmly invited to the wedding of Rohit & Bulbul.\nhttps://rohitwedsbulbul.badiya.in
+URL:https://rohitwedsbulbul.badiya.in/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Reminder: Rohit weds Bulbul tomorrow
+END:VALARM
+END:VEVENT
+END:VCALENDAR
