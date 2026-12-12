@@ -56,6 +56,9 @@ PLACES = {
     "home": {
         "hi": "निवास स्थान, माकड़ोन", "en": "Family home, Makdon",
         "sub_hi": "जिला उज्जैन (म.प्र.)", "sub_en": "District Ujjain, Madhya Pradesh",
+        # Location shared by the family for all ceremonies at home. Add "lat"/"lng" here to also
+        # show an embedded map (like the garden has).
+        "link": "https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7",
     },
     "bride_home": {
         "hi": "श्री भागीरथ जी पाटीदार का निवास", "en": "Residence of Shri Bhagirath ji Patidar",
@@ -220,7 +223,7 @@ def gcal_link(ev):
         "text": f"{ev['hi']} ({ev['en']}) – रोहित संग बुलबुल",
         "dates": dates,
         "location": f"{p['hi']}, {p['sub_hi']}",
-        "details": f"{ev['about_hi']}\n\n{SITE_URL}{page_of(ev)}",
+        "details": f"{ev['about_hi']}\n\n" + (f"लोकेशन: {p['link']}\n" if p.get("link") else "") + f"{SITE_URL}{page_of(ev)}",
     }
     return "https://calendar.google.com/calendar/render?" + urllib.parse.urlencode(q, quote_via=urllib.parse.quote)
 
@@ -239,6 +242,8 @@ def share_text_event(ev):
     if ev.get("time_hi"):
         lines.append(f"⏰ {ev['time_hi']}")
     lines.append(f"📍 {p['hi']}")
+    if p.get("link"):
+        lines.append(f"🗺️ लोकेशन: {p['link']}")
     return "\n".join(lines)
 
 
@@ -549,6 +554,19 @@ def build_home():
         f'<span class="tr-dot"></span><span class="tr-day">{d_of(e).day}</span><span class="tr-name hi">{E(short_hi(e))}</span></a></li>'
         for e in EVENTS)
     cards = "\n        ".join(ceremony_card(e, i + 1) for i, e in enumerate(EVENTS))
+    home = PLACES["home"]
+    home_loc = ""
+    if home.get("link"):
+        at_home = " · ".join(E(short_hi(e)) for e in EVENTS if e["place"] == "home")
+        home_loc = f'''<div class="home-loc reveal">
+          <span class="hl-ico">{PIN_SVG}</span>
+          <div class="hl-text">
+            <p class="hl-k hi">घर के सभी मांगलिक कार्यक्रमों का स्थान</p>
+            <p class="hl-v hd">{E(home['hi'])}</p>
+            <p class="hl-list hi">{at_home}</p>
+          </div>
+          <a class="btn btn-deep" href="{home['link']}" target="_blank" rel="noopener">{PIN_SVG}लोकेशन देखें</a>
+        </div>'''
     senders = "".join(
         f'<div class="sender"><p class="hi">{"<br>".join(E(n) for n in names)}</p><p class="sender-place hi">{E(place)}</p></div>'
         for names, place in SENDERS)
@@ -674,6 +692,7 @@ def build_home():
         <div class="cc-grid">
         {cards}
         </div>
+        {home_loc}
         <p class="mamera hi reveal">( मामेरा प्रथा बंद है )</p>
       </div>
     </section>
@@ -789,6 +808,9 @@ def build_event(ev, idx):
     if "lat" in p:
         venue_btns = (f'<a class="btn btn-deep" href="{maps_dir(p)}" target="_blank" rel="noopener">{PIN_SVG}रास्ता देखें</a>'
                       f'<a class="btn btn-line" href="{p["link"]}" target="_blank" rel="noopener">Google Maps में खोलें</a>')
+    elif p.get("link"):
+        venue_btns = f'<a class="btn btn-deep" href="{p["link"]}" target="_blank" rel="noopener">{PIN_SVG}लोकेशन / रास्ता देखें</a>'
+    if "lat" in p:
         map_block = f'''
         <div class="map-frame reveal">
           <iframe title="{E(p['hi'])} – मानचित्र" src="{maps_embed(p)}" loading="lazy"
@@ -828,7 +850,7 @@ def build_event(ev, idx):
       <p class="ev-date-en">{E(date_en(d))}</p>
       {tithi}
       {time_line}
-      <p class="ev-place hi">{PIN_SVG}{E(p['hi'])}</p>
+      {f'<a class="ev-place hi" href="{p["link"]}" target="_blank" rel="noopener">{PIN_SVG}{E(p["hi"])} <span class="ev-map">· मैप</span></a>' if p.get("link") else f'<p class="ev-place hi">{PIN_SVG}{E(p["hi"])}</p>'}
 
       <div class="ev-status" data-status="{ev['slug']}">
         <p class="st-label hi" data-st-label>कार्यक्रम में शेष समय</p>
@@ -934,7 +956,8 @@ def vevent(ev):
         lines += [f"DTSTART:{start:%Y%m%dT%H%M%SZ}", f"DTEND:{end:%Y%m%dT%H%M%SZ}"]
     else:
         lines += [f"DTSTART;VALUE=DATE:{d:%Y%m%d}", f"DTEND;VALUE=DATE:{d + dt.timedelta(days=1):%Y%m%d}"]
-    desc = ev["about_hi"] + (f"\n{ev['time_hi']}" if ev.get("time_hi") else "") + f"\n{SITE_URL}{page_of(ev)}"
+    desc = (ev["about_hi"] + (f"\n{ev['time_hi']}" if ev.get("time_hi") else "")
+            + (f"\nलोकेशन: {p['link']}" if p.get("link") else "") + f"\n{SITE_URL}{page_of(ev)}")
     lines += [
         f"SUMMARY:{ics_escape(ev['hi'] + ' (' + ev['en'] + ') – रोहित संग बुलबुल')}",
         f"LOCATION:{ics_escape(p['hi'] + ', ' + p['sub_hi'])}",
