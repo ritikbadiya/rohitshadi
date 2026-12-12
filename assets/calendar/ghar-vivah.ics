@@ -7,7 +7,7 @@ X-WR-CALNAME:घर विवाह – रोहित संग बुल
  बुल
 X-WR-TIMEZONE:Asia/Kolkata
 BEGIN:VEVENT
-UID:ghar-vivah-20270215@rohitwedsbulbul.badiya.in
+UID:ghar-vivah-20270215@rohitshadi.badiya.in
 DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270215
 DTEND;VALUE=DATE:20270216
@@ -20,9 +20,9 @@ DESCRIPTION:घर पर परिवार और समाज के स
  निभाई जाती हैं\, जिनमें बड़ो
  ं का आशीर्वाद और अपनों का स्
  नेह शामिल रहता है।\nलोकेशन: http
- s://maps.app.goo.gl/Mqtom5b8pBmG8JNH7\nhttps://rohitwedsbulbul.badiya.in/g
- har-vivah.html
-URL:https://rohitwedsbulbul.badiya.in/ghar-vivah.html
+ s://maps.app.goo.gl/Mqtom5b8pBmG8JNH7\nhttps://rohitshadi.badiya.in/ghar-v
+ ivah.html
+URL:https://rohitshadi.badiya.in/ghar-vivah.html
 BEGIN:VALARM
 TRIGGER:-PT12H
 ACTION:DISPLAY

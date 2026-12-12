@@ -26,7 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # DATA
 # =====================================================================================
 
-SITE_URL = "https://rohitwedsbulbul.badiya.in/"
+SITE_URL = "https://rohitshadi.badiya.in/"
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
 GROOM = {
@@ -948,7 +948,7 @@ def ics_fold(line):
 def vevent(ev):
     d = d_of(ev)
     p = place_of(ev)
-    lines = ["BEGIN:VEVENT", f"UID:{ev['slug']}-{d:%Y%m%d}@rohitwedsbulbul.badiya.in", "DTSTAMP:20261212T000000Z"]
+    lines = ["BEGIN:VEVENT", f"UID:{ev['slug']}-{d:%Y%m%d}@rohitshadi.badiya.in", "DTSTAMP:20261212T000000Z"]
     if ev.get("time"):
         start = dt.datetime.combine(d, dt.time.fromisoformat(ev["time"]), IST).astimezone(dt.timezone.utc)
         end_t = ev.get("cal_end") or (dt.datetime.combine(d, dt.time.fromisoformat(ev["time"])) + dt.timedelta(hours=2)).strftime("%H:%M")

@@ -7,7 +7,7 @@ X-WR-CALNAME:शुभलग्न – रोहित संग बुल
  बुल
 X-WR-TIMEZONE:Asia/Kolkata
 BEGIN:VEVENT
-UID:shubh-lagna-20270216@rohitwedsbulbul.badiya.in
+UID:shubh-lagna-20270216@rohitshadi.badiya.in
 DTSTAMP:20261212T000000Z
 DTSTART:20270216T013000Z
 DTEND:20270216T033000Z
@@ -22,8 +22,8 @@ DESCRIPTION:शुभ मुहूर्त में बारात द
  के साथ रोहित और बुलबुल जीवन 
  भर के पवित्र बंधन में बंधेंग
  े।\nबारात प्रस्थान: सुबह 07:00 ब
- जे\nhttps://rohitwedsbulbul.badiya.in/shubh-lagna.html
-URL:https://rohitwedsbulbul.badiya.in/shubh-lagna.html
+ जे\nhttps://rohitshadi.badiya.in/shubh-lagna.html
+URL:https://rohitshadi.badiya.in/shubh-lagna.html
 BEGIN:VALARM
 TRIGGER:-PT12H
 ACTION:DISPLAY

@@ -7,7 +7,7 @@ X-WR-CALNAME:माता पूजन – रोहित संग बु
  लबुल
 X-WR-TIMEZONE:Asia/Kolkata
 BEGIN:VEVENT
-UID:mata-poojan-20270209@rohitwedsbulbul.badiya.in
+UID:mata-poojan-20270209@rohitshadi.badiya.in
 DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270209
 DTEND;VALUE=DATE:20270210
@@ -22,8 +22,8 @@ DESCRIPTION:विवाह के मांगलिक कार्यो
  है कि आगे के सभी कार्य निर्व
  िघ्न और मंगलमय रूप से सम्पन्
  न हों।\nलोकेशन: https://maps.app.goo.gl/Mqtom5b8pBmG
- 8JNH7\nhttps://rohitwedsbulbul.badiya.in/mata-poojan.html
-URL:https://rohitwedsbulbul.badiya.in/mata-poojan.html
+ 8JNH7\nhttps://rohitshadi.badiya.in/mata-poojan.html
+URL:https://rohitshadi.badiya.in/mata-poojan.html
 BEGIN:VALARM
 TRIGGER:-PT12H
 ACTION:DISPLAY

@@ -7,7 +7,7 @@ X-WR-CALNAME:गणेश पूजन – रोहित संग बु
  लबुल
 X-WR-TIMEZONE:Asia/Kolkata
 BEGIN:VEVENT
-UID:ganesh-poojan-20270210@rohitwedsbulbul.badiya.in
+UID:ganesh-poojan-20270210@rohitshadi.badiya.in
 DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270210
 DTEND;VALUE=DATE:20270211
@@ -21,9 +21,9 @@ DESCRIPTION:प्रथम पूज्य श्री गणेश ज
  — “प्रथम निमंत्रण आपको” — ता
  कि विघ्नहर्ता की कृपा से सभी
   कार्य शुभ हों।\nलोकेशन: https://maps.
- app.goo.gl/Mqtom5b8pBmG8JNH7\nhttps://rohitwedsbulbul.badiya.in/ganesh-poo
- jan.html
-URL:https://rohitwedsbulbul.badiya.in/ganesh-poojan.html
+ app.goo.gl/Mqtom5b8pBmG8JNH7\nhttps://rohitshadi.badiya.in/ganesh-poojan.h
+ tml
+URL:https://rohitshadi.badiya.in/ganesh-poojan.html
 BEGIN:VALARM
 TRIGGER:-PT12H
 ACTION:DISPLAY

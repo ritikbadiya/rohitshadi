@@ -7,7 +7,7 @@ X-WR-CALNAME:रोहित संग बुलबुल – मंगल
  परिणय
 X-WR-TIMEZONE:Asia/Kolkata
 BEGIN:VEVENT
-UID:mata-poojan-20270209@rohitwedsbulbul.badiya.in
+UID:mata-poojan-20270209@rohitshadi.badiya.in
 DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270209
 DTEND;VALUE=DATE:20270210
@@ -22,8 +22,8 @@ DESCRIPTION:विवाह के मांगलिक कार्यो
  है कि आगे के सभी कार्य निर्व
  िघ्न और मंगलमय रूप से सम्पन्
  न हों।\nलोकेशन: https://maps.app.goo.gl/Mqtom5b8pBmG
- 8JNH7\nhttps://rohitwedsbulbul.badiya.in/mata-poojan.html
-URL:https://rohitwedsbulbul.badiya.in/mata-poojan.html
+ 8JNH7\nhttps://rohitshadi.badiya.in/mata-poojan.html
+URL:https://rohitshadi.badiya.in/mata-poojan.html
 BEGIN:VALARM
 TRIGGER:-PT12H
 ACTION:DISPLAY
@@ -31,7 +31,7 @@ DESCRIPTION:कल: माता पूजन
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ganesh-poojan-20270210@rohitwedsbulbul.badiya.in
+UID:ganesh-poojan-20270210@rohitshadi.badiya.in
 DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270210
 DTEND;VALUE=DATE:20270211
@@ -45,9 +45,9 @@ DESCRIPTION:प्रथम पूज्य श्री गणेश ज
  — “प्रथम निमंत्रण आपको” — ता
  कि विघ्नहर्ता की कृपा से सभी
   कार्य शुभ हों।\nलोकेशन: https://maps.
- app.goo.gl/Mqtom5b8pBmG8JNH7\nhttps://rohitwedsbulbul.badiya.in/ganesh-poo
- jan.html
-URL:https://rohitwedsbulbul.badiya.in/ganesh-poojan.html
+ app.goo.gl/Mqtom5b8pBmG8JNH7\nhttps://rohitshadi.badiya.in/ganesh-poojan.h
+ tml
+URL:https://rohitshadi.badiya.in/ganesh-poojan.html
 BEGIN:VALARM
 TRIGGER:-PT12H
 ACTION:DISPLAY
@@ -55,7 +55,7 @@ DESCRIPTION:कल: गणेश पूजन
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:haldi-20270212@rohitwedsbulbul.badiya.in
+UID:haldi-20270212@rohitshadi.badiya.in
 DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270213
@@ -69,9 +69,8 @@ DESCRIPTION:हल्दी की रस्म में परिवा
  ेर सारी हँसी-ठिठोली के साथ। 
  पीले रंग में रंगा आँगन खुशिय
  ों से भर उठता है।\nलोकेशन: https://m
- aps.app.goo.gl/Mqtom5b8pBmG8JNH7\nhttps://rohitwedsbulbul.badiya.in/haldi.
- html
-URL:https://rohitwedsbulbul.badiya.in/haldi.html
+ aps.app.goo.gl/Mqtom5b8pBmG8JNH7\nhttps://rohitshadi.badiya.in/haldi.html
+URL:https://rohitshadi.badiya.in/haldi.html
 BEGIN:VALARM
 TRIGGER:-PT12H
 ACTION:DISPLAY
@@ -79,7 +78,7 @@ DESCRIPTION:कल: हल्दी
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:mehndi-20270213@rohitwedsbulbul.badiya.in
+UID:mehndi-20270213@rohitshadi.badiya.in
 DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
@@ -92,8 +91,8 @@ DESCRIPTION:हाथों पर रचती मेहंदी और
  ंदी की रंगत के साथ उत्सव का म
  ाहौल और भी रंगीन हो जाता है।\n
  लोकेशन: https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7\nhttps://roh
- itwedsbulbul.badiya.in/mehndi.html
-URL:https://rohitwedsbulbul.badiya.in/mehndi.html
+ itshadi.badiya.in/mehndi.html
+URL:https://rohitshadi.badiya.in/mehndi.html
 BEGIN:VALARM
 TRIGGER:-PT12H
 ACTION:DISPLAY
@@ -101,7 +100,7 @@ DESCRIPTION:कल: मेहंदी
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:mandap-chhaya-20270214@rohitwedsbulbul.badiya.in
+UID:mandap-chhaya-20270214@rohitshadi.badiya.in
 DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
@@ -114,9 +113,9 @@ DESCRIPTION:आँगन में विवाह मण्डप की
  ं और फूलों से सजा मण्डप आगे ह
  ोने वाले सभी वैवाहिक संस्का
  रों का साक्षी बनता है।\nलोके
- शन: https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7\nhttps://rohitwedsbulbul
- .badiya.in/mandap-chhaya.html
-URL:https://rohitwedsbulbul.badiya.in/mandap-chhaya.html
+ शन: https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7\nhttps://rohitshadi.badi
+ ya.in/mandap-chhaya.html
+URL:https://rohitshadi.badiya.in/mandap-chhaya.html
 BEGIN:VALARM
 TRIGGER:-PT12H
 ACTION:DISPLAY
@@ -124,7 +123,7 @@ DESCRIPTION:कल: मण्डप छाया
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ghar-vivah-20270215@rohitwedsbulbul.badiya.in
+UID:ghar-vivah-20270215@rohitshadi.badiya.in
 DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270215
 DTEND;VALUE=DATE:20270216
@@ -137,9 +136,9 @@ DESCRIPTION:घर पर परिवार और समाज के स
  निभाई जाती हैं\, जिनमें बड़ो
  ं का आशीर्वाद और अपनों का स्
  नेह शामिल रहता है।\nलोकेशन: http
- s://maps.app.goo.gl/Mqtom5b8pBmG8JNH7\nhttps://rohitwedsbulbul.badiya.in/g
- har-vivah.html
-URL:https://rohitwedsbulbul.badiya.in/ghar-vivah.html
+ s://maps.app.goo.gl/Mqtom5b8pBmG8JNH7\nhttps://rohitshadi.badiya.in/ghar-v
+ ivah.html
+URL:https://rohitshadi.badiya.in/ghar-vivah.html
 BEGIN:VALARM
 TRIGGER:-PT12H
 ACTION:DISPLAY
@@ -147,7 +146,7 @@ DESCRIPTION:कल: घर विवाह
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:shubh-lagna-20270216@rohitwedsbulbul.badiya.in
+UID:shubh-lagna-20270216@rohitshadi.badiya.in
 DTSTAMP:20261212T000000Z
 DTSTART:20270216T013000Z
 DTEND:20270216T033000Z
@@ -162,8 +161,8 @@ DESCRIPTION:शुभ मुहूर्त में बारात द
  के साथ रोहित और बुलबुल जीवन 
  भर के पवित्र बंधन में बंधेंग
  े।\nबारात प्रस्थान: सुबह 07:00 ब
- जे\nhttps://rohitwedsbulbul.badiya.in/shubh-lagna.html
-URL:https://rohitwedsbulbul.badiya.in/shubh-lagna.html
+ जे\nhttps://rohitshadi.badiya.in/shubh-lagna.html
+URL:https://rohitshadi.badiya.in/shubh-lagna.html
 BEGIN:VALARM
 TRIGGER:-PT12H
 ACTION:DISPLAY
@@ -171,7 +170,7 @@ DESCRIPTION:कल: शुभलग्न
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:sangeet-20270217@rohitwedsbulbul.badiya.in
+UID:sangeet-20270217@rohitshadi.badiya.in
 DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270217
 DTEND;VALUE=DATE:20270218
@@ -184,8 +183,8 @@ DESCRIPTION:ढोलक की थाप\, गीतों की मि
  संध्या में पूरा परिवार मिलक
  र इस खुशी को गीत-संगीत के साथ 
  मनाएगा।\nलोकेशन: https://maps.app.goo.gl/Mqtom5b
- 8pBmG8JNH7\nhttps://rohitwedsbulbul.badiya.in/sangeet.html
-URL:https://rohitwedsbulbul.badiya.in/sangeet.html
+ 8pBmG8JNH7\nhttps://rohitshadi.badiya.in/sangeet.html
+URL:https://rohitshadi.badiya.in/sangeet.html
 BEGIN:VALARM
 TRIGGER:-PT12H
 ACTION:DISPLAY
@@ -193,7 +192,7 @@ DESCRIPTION:कल: संगीत संध्या
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ashirwad-samaroh-20270218@rohitwedsbulbul.badiya.in
+UID:ashirwad-samaroh-20270218@rohitshadi.badiya.in
 DTSTAMP:20261212T000000Z
 DTSTART:20270218T103000Z
 DTEND:20270218T153000Z
@@ -208,9 +207,9 @@ DESCRIPTION:नवदम्पति को आशीर्वाद दे
  इस मंगल अवसर पर पधारकर हमारी
   खुशियों को दोगुना करें।\nशा
  म 04:00 बजे से आपके आगमन तक\nलोके
- शन: https://maps.app.goo.gl/egrfGFivVz89nwz58\nhttps://rohitwedsbulbul
- .badiya.in/ashirwad-samaroh.html
-URL:https://rohitwedsbulbul.badiya.in/ashirwad-samaroh.html
+ शन: https://maps.app.goo.gl/egrfGFivVz89nwz58\nhttps://rohitshadi.badi
+ ya.in/ashirwad-samaroh.html
+URL:https://rohitshadi.badiya.in/ashirwad-samaroh.html
 GEO:23.505071;76.0816637
 BEGIN:VALARM
 TRIGGER:-PT12H

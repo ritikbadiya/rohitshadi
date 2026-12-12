@@ -4,7 +4,7 @@
   'use strict';
 
   var EVENTS = window.WEDDING_EVENTS || [];
-  var SITE_URL = window.SITE_URL || 'https://rohitwedsbulbul.badiya.in/';
+  var SITE_URL = window.SITE_URL || 'https://rohitshadi.badiya.in/';
   var DAY = 86400000;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var currentSlug = document.body.getAttribute('data-event');

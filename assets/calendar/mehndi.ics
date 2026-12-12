@@ -7,7 +7,7 @@ X-WR-CALNAME:मेहंदी – रोहित संग बुलब
  ुल
 X-WR-TIMEZONE:Asia/Kolkata
 BEGIN:VEVENT
-UID:mehndi-20270213@rohitwedsbulbul.badiya.in
+UID:mehndi-20270213@rohitshadi.badiya.in
 DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
@@ -20,8 +20,8 @@ DESCRIPTION:हाथों पर रचती मेहंदी और
  ंदी की रंगत के साथ उत्सव का म
  ाहौल और भी रंगीन हो जाता है।\n
  लोकेशन: https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7\nhttps://roh
- itwedsbulbul.badiya.in/mehndi.html
-URL:https://rohitwedsbulbul.badiya.in/mehndi.html
+ itshadi.badiya.in/mehndi.html
+URL:https://rohitshadi.badiya.in/mehndi.html
 BEGIN:VALARM
 TRIGGER:-PT12H
 ACTION:DISPLAY
