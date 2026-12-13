@@ -47,10 +47,10 @@ BRIDE = {
     ],
 }
 
-# Sender block printed on the patrika (phone numbers intentionally left off the public site)
+# Sender block (प्रेषक) from the patrika, shown as one group of equals
 SENDERS = [
-    (["प. अनोखीलाल बढ़िया"], "निवासी – मेवासा"),
-    (["प. मनोहरलाल बढ़िया", "प. कमलकिशोर बढ़िया", "प. कैलाशचंद्र बढ़िया"], "निवासी – माकड़ोन, जिला उज्जैन (म.प्र.)"),
+    (["प. अनोखीलाल बढ़िया", "प. मनोहरलाल बढ़िया", "प. कमलकिशोर बढ़िया", "प. कैलाशचंद्र बढ़िया"],
+     "निवासी – माकड़ोन, जिला उज्जैन (म.प्र.)"),
 ]
 
 PLACES = {
@@ -188,9 +188,13 @@ ALBUM_URL = ""
 # --- Background music (made by tools/make_music.py; any .mp3 works too) --------------------
 MUSIC = "assets/music/shehnai.wav"
 
-# --- Helpline: tap-to-call + WhatsApp buttons. Placeholder cards show until this is filled. --
-# Example: dict(name="नाम", role="वर के भाई", phone="98XXXXXXXX"),
-CONTACTS = []
+# --- Helpline: tap-to-call + WhatsApp icons. Placeholder cards show while this is empty. ------
+# These numbers are public on the site. Optional: role="वर के भाई".
+CONTACTS = [
+    dict(name="प्रकाश बढ़िया", en="Prakash Badiya", phone="7999360391"),
+    dict(name="राहुल बढ़िया", en="Rahul Badiya", phone="9752848898"),
+    dict(name="रोहित बढ़िया", en="Rohit Badiya", phone="9589271324"),
+]
 
 TRAVEL = [
     dict(icon="plane", title_hi="हवाई मार्ग", text_hi="नज़दीकी हवाई अड्डा: देवी अहिल्याबाई होलकर एयरपोर्ट, इंदौर",
@@ -543,11 +547,11 @@ def footer():
     return '''
   <footer class="footer">
     <div class="footer-mandala" aria-hidden="true"></div>
-    <p class="footer-mangal hd">मंगल परिणय</p>
-    <p class="footer-names">Rohit <span class="amp">&amp;</span> Bulbul</p>
-    <p class="hashtag">#RohitWedsBulbul</p>
-    <p class="hi footer-hi">दर्शनाभिलाषी – समस्त बढ़िया परिवार, मेवासा एवं माकड़ोन</p>
-    <p class="footer-small">09 – 18 फरवरी 2027 &nbsp;·&nbsp; माकड़ोन, जिला उज्जैन (म.प्र.)</p>
+    <p class="footer-mangal hd reveal">मंगल परिणय</p>
+    <p class="footer-names reveal rv-zoom">Rohit <span class="amp">&amp;</span> Bulbul</p>
+    <p class="hashtag reveal">#RohitWedsBulbul</p>
+    <p class="hi footer-hi reveal">दर्शनाभिलाषी – समस्त बढ़िया परिवार, मेवासा एवं माकड़ोन</p>
+    <p class="footer-small reveal">09 – 18 फरवरी 2027 &nbsp;·&nbsp; माकड़ोन, जिला उज्जैन (म.प्र.)</p>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -600,10 +604,6 @@ CAMERA_SVG = ('<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true
 NOTE_SVG = ('<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>')
 TRAVEL_ICONS = {"plane": PLANE_SVG, "bus": BUS_SVG, "car": CAR_SVG, "bed": BED_SVG}
 
-SECTIONS = [("invitation", "निमंत्रण"), ("gallery", "तस्वीरें"), ("ceremonies", "कार्यक्रम"), ("venue", "स्थल"),
-            ("travel", "यात्रा"), ("contact", "संपर्क"), ("album", "एल्बम")]
-
-
 def link_of(ev):
     return page_of(ev) if MULTI_PAGE else f"#c-{ev['slug']}"
 
@@ -611,7 +611,15 @@ def link_of(ev):
 def lineage_html(person):
     rows = "".join(
         f'<li><span class="ln-k">{E(k)}</span> – <span class="ln-v">{E(v)}</span></li>' for k, v, _ in person["lineage"])
-    return f'<ul class="lineage hi">{rows}</ul>'
+    return f'<ul class="lineage hi l-hi">{rows}</ul>'
+
+
+def lineage_en_html(person):
+    """English version of the lineage, swapped in by the हिंदी / English toggle."""
+    def line(k, en):
+        return f"From {en}" if k == "निवासी" else en[:1].upper() + en[1:]
+    rows = "".join(f'<li>{E(line(k, en))}</li>' for k, _, en in person["lineage"])
+    return f'<ul class="lineage l-en" lang="en">{rows}</ul>'
 
 
 def place_link_html(p):
@@ -671,7 +679,7 @@ def ceremony_panel(ev, i):
     if MULTI_PAGE:
         actions.append(f'<a class="btn btn-sm btn-ghost" href="{page_of(ev)}">पूरा पेज देखें →</a>')
 
-    return f'''<article class="cp theme-{slug}" id="c-{slug}" data-ev="{slug}">
+    return f'''<article class="cp reveal theme-{slug}" id="c-{slug}" data-ev="{slug}">
           {f'<div class="fx" data-fx="{ev["fx"]}" data-colors="{ev["fx_colors"]}" data-lazy aria-hidden="true"></div>'}
           <button class="cp-head" type="button" aria-expanded="false" aria-controls="cpb-{slug}">
             <span class="cp-num">{i:02d}</span>
@@ -722,20 +730,11 @@ def cover_html():
   </div>'''
 
 
-def secnav_html():
-    links = "".join(f'<a href="#{sid}" data-sec="{sid}">{E(label)}</a>' for sid, label in SECTIONS)
-    return f'''
-  <nav class="secnav" id="secnav" aria-label="विभाग">
-    <a class="sn-home hd" href="#home">रोहित संग बुलबुल</a>
-    <div class="sn-links hi">{links}</div>
-  </nav>'''
-
-
 def gallery_html():
     items = [(COUPLE_PHOTO, "रोहित संग बुलबुल")] + list(GALLERY)
     tiles = []
     for i, (src, cap) in enumerate(items):
-        cls = "g-item g-main" if i == 0 else "g-item"
+        cls = "g-item g-main rv-zoom" if i == 0 else "g-item rv-zoom"
         tiles.append(f'''<button class="{cls} reveal" type="button" data-lb="{i}" data-src="{src}" data-cap="{E(cap)}">
             <img src="{src}" alt="{E(cap) or 'तस्वीर'}" loading="lazy">
             {f'<span class="g-cap hi">{E(cap)}</span>' if cap else ''}
@@ -743,7 +742,7 @@ def gallery_html():
     return f'''
     <section class="section gallery xp" id="gallery">
       <div class="container">
-        <h2 class="section-title reveal"><span class="hi">हमारी तस्वीरें</span>Rohit &amp; Bulbul</h2>
+        <h2 class="section-title reveal rv-blur"><span class="kick-en">Album</span>Rohit &amp; Bulbul</h2>
         <div class="g-grid">
           {"".join(tiles)}
         </div>
@@ -759,46 +758,44 @@ def travel_html():
     return f'''
     <section class="section travel xp" id="travel">
       <div class="container">
-        <h2 class="section-title reveal"><span class="hi">यात्रा जानकारी</span>Getting There</h2>
+        <h2 class="section-title reveal rv-blur"><span class="hi">यात्रा जानकारी</span>Getting There</h2>
         <div class="tv-grid">{cards}</div>
         <div class="tv-maps reveal">
           <a class="btn btn-deep" href="{home['link']}" target="_blank" rel="noopener">{PIN_SVG}घर का लोकेशन (माकड़ोन)</a>
           <a class="btn btn-deep" href="{maps_dir(garden)}" target="_blank" rel="noopener">{PIN_SVG}श्री वैदेव गार्डन का रास्ता</a>
-          <a class="btn btn-line" href="#contact">{PHONE_SVG}मदद चाहिए? संपर्क करें</a>
         </div>
       </div>
     </section>'''
 
 
 def contact_html():
-    people = CONTACTS or [dict(name="नाम जल्द जोड़ा जाएगा", role="परिवार संपर्क", phone=None)] * 3
+    people = CONTACTS or [dict(name="नाम जल्द जोड़ा जाएगा", phone=None)] * 3
+    msg = urllib.parse.quote("नमस्ते 🙏 रोहित संग बुलबुल के विवाह के संबंध में जानकारी चाहिए।")
     cards = []
-    for c in people:
+    for i, c in enumerate(people):
+        name = E(c["name"])
+        role = f'<span class="ct-role hi">{E(c["role"])}</span>' if c.get("role") else ""
         if c.get("phone"):
             digits = "".join(ch for ch in c["phone"] if ch.isdigit())
             if len(digits) == 10:
                 digits = "91" + digits
             pretty = f"+{digits[:2]} {digits[2:7]} {digits[7:]}"
-            msg = urllib.parse.quote("नमस्ते 🙏 रोहित संग बुलबुल के विवाह के संबंध में जानकारी चाहिए।")
-            btns = (f'<a class="btn btn-sm btn-deep" href="tel:+{digits}">{PHONE_SVG}कॉल करें</a>'
-                    f'<a class="btn btn-sm btn-wa" href="https://wa.me/{digits}?text={msg}" target="_blank" rel="noopener">{WA_SVG}WhatsApp</a>')
-            ph = f'<p class="ct-phone">{pretty}</p>'
-            cls = "ct"
+            btns = (f'<a class="ct-ic ct-call" href="tel:+{digits}" aria-label="{name} को कॉल करें" title="कॉल करें">{PHONE_SVG}</a>'
+                    f'<a class="ct-ic ct-wa" href="https://wa.me/{digits}?text={msg}" target="_blank" rel="noopener" '
+                    f'aria-label="{name} को WhatsApp करें" title="WhatsApp">{WA_SVG}</a>')
+            cls, initial = "ct", (c.get("en") or c["name"]).strip()[0]
         else:
-            btns = (f'<span class="btn btn-sm btn-deep is-disabled" aria-disabled="true">{PHONE_SVG}कॉल करें</span>'
-                    f'<span class="btn btn-sm btn-wa is-disabled" aria-disabled="true">{WA_SVG}WhatsApp</span>')
-            ph = '<p class="ct-phone">+91 XXXXX XXXXX</p>'
-            cls = "ct ct-placeholder"
-        initial = c["name"].strip()[0] if c.get("phone") else "?"
-        cards.append(f'''<div class="{cls} reveal"><span class="ct-avatar hd">{E(initial)}</span>
-            <p class="ct-name hd">{E(c["name"])}</p><p class="ct-role hi">{E(c.get("role", ""))}</p>{ph}
+            btns = (f'<span class="ct-ic ct-call is-disabled" aria-hidden="true">{PHONE_SVG}</span>'
+                    f'<span class="ct-ic ct-wa is-disabled" aria-hidden="true">{WA_SVG}</span>')
+            cls, initial, pretty = "ct ct-placeholder", "?", "+91 XXXXX XXXXX"
+        side = ("rv-left", "", "rv-right")[i % 3]
+        cards.append(f'''<div class="{cls} reveal {side}"><span class="ct-avatar">{E(initial)}</span>
+            <div class="ct-text"><p class="ct-name hd">{name}</p>{role}<p class="ct-phone">{pretty}</p></div>
             <div class="ct-btns">{btns}</div></div>''')
     return f'''
     <section class="section contact xp" id="contact">
       <div class="container">
-        <h2 class="section-title reveal"><span class="hi">संपर्क / हेल्पलाइन</span>Need Help?</h2>
-        <p class="sec-lead hi reveal">रास्ता पूछना हो या आगमन की जानकारी देनी हो — एक टैप में कॉल या WhatsApp करें।<br>
-          <span class="en-sub">Directions, arrival or anything else: call or WhatsApp in one tap.</span></p>
+        <h2 class="section-title sm reveal rv-blur"><span class="hi">संपर्क / हेल्पलाइन</span>Need Help?</h2>
         <div class="ct-grid">{"".join(cards)}</div>
       </div>
     </section>'''
@@ -815,7 +812,7 @@ def album_html():
     return f'''
     <section class="section album xp" id="album">
       <div class="container narrow">
-        <div class="al-card reveal">
+        <div class="al-card reveal rv-zoom">
           <div class="al-film" aria-hidden="true"></div>
           <span class="al-ico">{CAMERA_SVG}</span>
           <h2 class="al-title"><span class="hd">फ़ोटो और वीडियो</span>Photos &amp; Videos</h2>
@@ -854,12 +851,6 @@ def build_home():
         f'<div class="sender"><p class="hi">{"<br>".join(E(n) for n in names)}</p><p class="sender-place hi">{E(place)}</p></div>'
         for names, place in SENDERS)
     at_home = " · ".join(E(short_hi(e)) for e in EVENTS if e["place"] == "home")
-    en_story = (
-        f"By the boundless grace of God, a joyous occasion has come to our family: the wedding of our beloved "
-        f"<strong>Rohit</strong> ({', '.join(E(x[2]) for x in GROOM['lineage'])}) "
-        f"with <strong>Bulbul</strong> ({', '.join(E(x[2]) for x in BRIDE['lineage'])}). "
-        f"Please accept our invitation to the wedding ceremonies and bless the couple with your presence."
-    )
 
     out = head(
         "रोहित संग बुलबुल · Rohit weds Bulbul · मंगल परिणय 2027",
@@ -915,51 +906,65 @@ def build_home():
 
     <a class="scroll-cue" href="#invitation" aria-label="नीचे देखें"><span></span></a>
   </header>
-{secnav_html()}
 
   <main>
     <!-- ============ INVITATION (from the patrika) ============ -->
     <section class="section invitation xp" id="invitation">
       <div class="container narrow">
-        <div class="invite-card reveal">
-          <p class="small-ganesh hi">श्री गणेशाय नमः</p>
-          <p class="shloka hi">विघ्न हरण मंगल करण, गौरी पुत्र गणेश।<br>प्रथम निमंत्रण आपको, ब्रह्मा विष्णु महेश॥</p>
+        <div class="invite-card reveal rv-zoom">
+          <p class="small-ganesh hi reveal">श्री गणेशाय नमः</p>
+          <p class="shloka hi reveal">विघ्न हरण मंगल करण, गौरी पुत्र गणेश।<br>प्रथम निमंत्रण आपको, ब्रह्मा विष्णु महेश॥</p>
 
-          <h2 class="section-title"><span class="hi">सादर आमंत्रण</span>आत्मीय स्वजन</h2>
+          <input class="lang-input" type="checkbox" id="lang-en" role="switch" aria-label="Read in English">
+          <label class="lang-toggle reveal" for="lang-en">
+            <span class="lt-opt lt-hi hi">हिंदी</span><span class="lt-opt lt-en">English</span>
+          </label>
 
-          <p class="lead hi">परम पिता परमेश्वर की असीम कृपा से हमारे परिवार में खुशियों का शुभ अवसर आया है,
-            प्रसंग है हमारे लाडले</p>
+          <div class="ic-body">
+            <h2 class="section-title reveal rv-blur">
+              <span class="l-hi"><span class="hi">सादर आमंत्रण</span>आत्मीय स्वजन</span>
+              <span class="l-en" lang="en"><span class="kick-en">A heartfelt invitation</span>Dear Loved Ones</span>
+            </h2>
 
-          <div class="couple-grid">
-            <article class="person">
-              <div class="portrait"><img src="{PHOTOS['groom']}" alt="{E(GROOM['hi'])}" loading="lazy"></div>
-              <p class="person-title hi">{E(GROOM['title_hi'])}</p>
-              <h3 class="hd">{E(GROOM['hi'])}</h3>
-              {lineage_html(GROOM)}
-            </article>
-            <div class="sang">
-              <svg viewBox="0 0 120 80" width="96" height="64" aria-hidden="true">
-                <circle cx="44" cy="44" r="24" fill="none" stroke="#c99a45" stroke-width="5"/>
-                <circle cx="76" cy="44" r="24" fill="none" stroke="#e2b862" stroke-width="5"/>
-                <path d="M76,14 l6,-8 l6,8 l-6,6z" fill="#f3d78f" stroke="#c99a45" stroke-width="1.5"/>
-              </svg>
-              <span class="hd">संग</span>
+            <p class="lead reveal">
+              <span class="l-hi hi">परम पिता परमेश्वर की असीम कृपा से हमारे परिवार में खुशियों का शुभ अवसर आया है,
+                प्रसंग है हमारे लाडले</span>
+              <span class="l-en" lang="en">By the boundless grace of God, a joyous occasion has come to our family:
+                the wedding of our beloved</span>
+            </p>
+
+            <div class="couple-grid">
+              <article class="person reveal rv-left">
+                <div class="portrait"><img src="{PHOTOS['groom']}" alt="{E(GROOM['hi'])}" loading="lazy"></div>
+                <p class="person-title"><span class="l-hi hi">{E(GROOM['title_hi'])}</span><span class="l-en" lang="en">The Groom</span></p>
+                <h3 class="hd"><span class="l-hi">{E(GROOM['hi'])}</span><span class="l-en en-name" lang="en">{E(GROOM['en'])}</span></h3>
+                {lineage_html(GROOM)}
+                {lineage_en_html(GROOM)}
+              </article>
+              <div class="sang reveal rv-zoom">
+                <svg viewBox="0 0 120 80" width="96" height="64" aria-hidden="true">
+                  <circle cx="44" cy="44" r="24" fill="none" stroke="#c99a45" stroke-width="5"/>
+                  <circle cx="76" cy="44" r="24" fill="none" stroke="#e2b862" stroke-width="5"/>
+                  <path d="M76,14 l6,-8 l6,8 l-6,6z" fill="#f3d78f" stroke="#c99a45" stroke-width="1.5"/>
+                </svg>
+                <span class="hd l-hi">संग</span><span class="l-en en-sang" lang="en">with</span>
+              </div>
+              <article class="person reveal rv-right">
+                <div class="portrait"><img src="{PHOTOS['bride']}" alt="{E(BRIDE['hi'])}" loading="lazy"></div>
+                <p class="person-title"><span class="l-hi hi">{E(BRIDE['title_hi'])}</span><span class="l-en" lang="en">The Bride</span></p>
+                <h3 class="hd"><span class="l-hi">{E(BRIDE['hi'])}</span><span class="l-en en-name" lang="en">{E(BRIDE['en'])}</span></h3>
+                {lineage_html(BRIDE)}
+                {lineage_en_html(BRIDE)}
+              </article>
             </div>
-            <article class="person">
-              <div class="portrait"><img src="{PHOTOS['bride']}" alt="{E(BRIDE['hi'])}" loading="lazy"></div>
-              <p class="person-title hi">{E(BRIDE['title_hi'])}</p>
-              <h3 class="hd">{E(BRIDE['hi'])}</h3>
-              {lineage_html(BRIDE)}
-            </article>
+
+            <p class="lead reveal">
+              <span class="l-hi hi">के मंगल परिणयोत्सव पर आयोजित मांगलिक कार्यक्रम के निमंत्रण को स्वीकार कर
+                अपना आशीर्वाद वर – वधु को प्रदान करें।</span>
+              <span class="l-en" lang="en">Please accept our invitation to the wedding ceremonies and bless
+                the bride and groom with your presence.</span>
+            </p>
           </div>
-
-          <p class="lead hi">के मंगल परिणयोत्सव पर आयोजित मांगलिक कार्यक्रम के निमंत्रण को स्वीकार कर
-            अपना आशीर्वाद वर – वधु को प्रदान करें।</p>
-
-          <details class="english">
-            <summary>Read in English</summary>
-            <p>{en_story}</p>
-          </details>
         </div>
       </div>
     </section>
@@ -969,7 +974,7 @@ def build_home():
     <section class="section ceremonies xp" id="ceremonies">
       <div class="container">
         <p class="shloka hi reveal">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</p>
-        <h2 class="section-title reveal"><span class="hi">वैवाहिक मांगलिक कार्यक्रम</span>The Ceremonies</h2>
+        <h2 class="section-title reveal rv-blur"><span class="hi">वैवाहिक मांगलिक कार्यक्रम</span>The Ceremonies</h2>
 
         <ol class="track reveal" aria-label="उत्सव यात्रा">
           <li class="track-line" aria-hidden="true"><span></span></li>
@@ -998,10 +1003,10 @@ def build_home():
     <section class="section venue xp theme-{main['slug']}" id="venue">
       {deco_top("lights")}
       <div class="container">
-        <h2 class="section-title light reveal"><span class="hi">कार्यक्रम स्थल</span>{E(main['hi'])}</h2>
+        <h2 class="section-title light reveal rv-blur"><span class="hi">कार्यक्रम स्थल</span>{E(main['hi'])}</h2>
 
         <div class="venue-grid">
-          <div class="venue-info reveal">
+          <div class="venue-info reveal rv-left">
             <p class="vi-date hd">{E(date_hi(d_of(main)))}</p>
             <p class="vi-time hi">{E(main['time_hi'])}</p>
             <h3 class="hd">{E(garden['hi'])}</h3>
@@ -1013,7 +1018,7 @@ def build_home():
             </div>
             <p class="vi-note hi">{E(main['notes'][0][0])}</p>
           </div>
-          <div class="map-frame reveal">
+          <div class="map-frame reveal rv-right">
             <iframe title="श्री वैदेव गार्डन, माकड़ोन – मानचित्र" src="{maps_embed(garden)}"
               loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           </div>
@@ -1026,13 +1031,13 @@ def build_home():
     <!-- ============ FAMILY ============ -->
     <section class="section family xp" id="family">
       <div class="container narrow">
-        <h2 class="section-title reveal"><span class="hi">स्नेह निमंत्रण</span>With love from the family</h2>
+        <h2 class="section-title reveal rv-blur"><span class="hi">स्नेह निमंत्रण</span>With love from the family</h2>
         <div class="family-grid">
-          <div class="fam-card reveal">
+          <div class="fam-card reveal rv-left">
             <h3 class="hd">प्रेषक</h3>
             {senders}
           </div>
-          <div class="fam-card manuhar reveal">
+          <div class="fam-card manuhar reveal rv-right">
             <h3 class="hd">बाल मनुहार</h3>
             <p class="couplet hi">शिकायतें हमें मंजूर नहीं, ना कोई बहाना होगा,<br>
               हमारी खुशियों के अवसर पर जरूर – जरूर आना होगा।</p>
@@ -1045,7 +1050,7 @@ def build_home():
     <!-- ============ SAVE THE DATE ============ -->
     <section class="section save xp" id="save-the-date">
       <div class="container narrow">
-        <h2 class="section-title light reveal"><span class="hi">तारीख याद रखें</span>Save the Dates</h2>
+        <h2 class="section-title light reveal rv-blur"><span class="hi">तारीख याद रखें</span>Save the Dates</h2>
         <p class="save-text reveal">पूरा कार्यक्रम अपने कैलेंडर में जोड़ें और निमंत्रण परिवार व मित्रों के साथ साझा करें।<br>
           <span class="en-sub">Add every ceremony to your calendar and share the invitation.</span></p>
         <div class="save-actions reveal">
@@ -1113,7 +1118,7 @@ def build_event(ev, idx):
         venue_btns = f'<a class="btn btn-deep" href="{p["link"]}" target="_blank" rel="noopener">{PIN_SVG}लोकेशन / रास्ता देखें</a>'
     if "lat" in p:
         map_block = f'''
-        <div class="map-frame reveal">
+        <div class="map-frame reveal rv-right">
           <iframe title="{E(p['hi'])} – मानचित्र" src="{maps_embed(p)}" loading="lazy"
             referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>'''
@@ -1165,7 +1170,7 @@ def build_event(ev, idx):
   <main>
     <section class="section ev-about" id="about">
       <div class="container narrow">
-        <h2 class="section-title reveal"><span class="hi">रस्म</span>{E(ev['en'])}</h2>
+        <h2 class="section-title reveal rv-blur"><span class="hi">रस्म</span>{E(ev['en'])}</h2>
         <p class="about-hi hi reveal">{E(ev['about_hi'])}</p>
         <p class="about-en reveal">{E(ev['about_en'])}</p>
       </div>
@@ -1189,7 +1194,7 @@ def build_event(ev, idx):
 
     <section class="section ev-more">
       <div class="container">
-        <h2 class="section-title reveal"><span class="hi">सभी मांगलिक कार्यक्रम</span>All Ceremonies</h2>
+        <h2 class="section-title reveal rv-blur"><span class="hi">सभी मांगलिक कार्यक्रम</span>All Ceremonies</h2>
         <div class="pn-row reveal">{prev_link}{next_link}</div>
         <div class="strip reveal">
           {strip}

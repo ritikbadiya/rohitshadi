@@ -9,18 +9,20 @@ What a guest sees, top to bottom:
    the shehnai music. It shows once per visit. The 🎵 button at the bottom right turns the music on or
    off, and the site remembers the choice.
 2. **Hero:** names, the two main dates, and a live countdown to the next ceremony.
-3. **निमंत्रण:** the patrika text, with photos and both families' lineage.
-4. **तस्वीरें:** a photo gallery (tap a photo to enlarge it). It shows dummy photos for now.
-5. **कार्यक्रम:** all nine ceremonies. **Each panel opens up by itself as you scroll to it** and shows
+3. **निमंत्रण:** the patrika text, with photos and both families' lineage. A **हिंदी / English** switch
+   swaps the text in place.
+4. **Album:** a photo gallery (tap a photo to enlarge it). It shows dummy photos for now.
+5. **कार्यक्रम:** all nine ceremonies. **Each panel opens by itself as you scroll to it, and the others
+   close, so only one is open at a time.** It shows
    the date, tithi, place with map link, dress code, and calendar and share buttons. शुभलग्न also has
    the baraat plan.
 6. **स्थल:** आशीर्वाद समारोह at श्री वैदेव गार्डन, with a map.
 7. **यात्रा:** airport, bus from Ujjain, the baraat's bus/car, and help with stay.
-8. **संपर्क:** tap-to-call and WhatsApp helpline. It shows placeholder cards until numbers are added.
+8. **संपर्क:** helpline for प्रकाश, राहुल and रोहित बढ़िया, with call and WhatsApp icons.
 9. **प्रेषक / बाल मनुहार**, the **फ़ोटो और वीडियो** album (coming soon), and **save the date**.
 
-A sticky menu at the top highlights the section you're in. Each section expands from a card to full
-width as you reach it. The badges change by themselves as the dates pass: "X दिन शेष" (days left),
+Each section expands from a card to full width as you reach it, and its content (titles, photos, cards)
+fades, zooms or slides in as it scrolls into view. The badges change by themselves as the dates pass: "X दिन शेष" (days left),
 "आज" (today) and "सम्पन्न ✓" (done). All times are in Indian Standard Time.
 
 | Ceremony | Date | Place |
@@ -49,8 +51,8 @@ Don't edit `index.html`, `css/themes.css` or `js/events-data.js` by hand. The ne
 them. Shared styles are in `css/style.css`, and the live behaviour is in `js/main.js`.
 
 Common edits in `tools/build.py`:
-- **Helpline numbers:** fill `CONTACTS`, e.g. `dict(name="नाम", role="वर के भाई", phone="98XXXXXXXX")`. Each
-  entry gets a call button and a WhatsApp button. Note that the numbers become public.
+- **Helpline numbers:** edit `CONTACTS`, e.g. `dict(name="नाम", en="Name", phone="98XXXXXXXX")` (`role` is
+  optional). Each entry gets a call icon and a WhatsApp icon. Note that the numbers are public.
 - **Real photos:** overwrite the files in `assets/photos/` and keep the same names: `rohit.jpg` and
   `bulbul.jpg` (square), `couple.jpg`, and `gallery-1.jpg` … `gallery-6.jpg`. Captions go in `GALLERY`.
   Then rebuild. Phone photos are large, so resize them to about 1200 px wide first.
@@ -71,7 +73,7 @@ To preview, double-click `index.html`. The map and fonts need an internet connec
 ## Privacy
 - The long family lists from the patrika (दर्शनाभिलाषी, मामा पक्ष, ननिहाल पक्ष …) are **left off** the site on
   purpose. Only the couple's grandparents, parents and the प्रेषक names are shown.
-- Phone numbers appear only if you add them to `CONTACTS`, and then they are public.
+- The only phone numbers on the site are the three helpline numbers in `CONTACTS`, and they are public.
 - `PATRIKA.pdf` is listed in `.gitignore`, so it is never uploaded or published.
 
 ---

@@ -101,81 +101,91 @@
     <a class="scroll-cue" href="#invitation" aria-label="नीचे देखें"><span></span></a>
   </header>
 
-  <nav class="secnav" id="secnav" aria-label="विभाग">
-    <a class="sn-home hd" href="#home">रोहित संग बुलबुल</a>
-    <div class="sn-links hi"><a href="#invitation" data-sec="invitation">निमंत्रण</a><a href="#gallery" data-sec="gallery">तस्वीरें</a><a href="#ceremonies" data-sec="ceremonies">कार्यक्रम</a><a href="#venue" data-sec="venue">स्थल</a><a href="#travel" data-sec="travel">यात्रा</a><a href="#contact" data-sec="contact">संपर्क</a><a href="#album" data-sec="album">एल्बम</a></div>
-  </nav>
-
   <main>
     <!-- ============ INVITATION (from the patrika) ============ -->
     <section class="section invitation xp" id="invitation">
       <div class="container narrow">
-        <div class="invite-card reveal">
-          <p class="small-ganesh hi">श्री गणेशाय नमः</p>
-          <p class="shloka hi">विघ्न हरण मंगल करण, गौरी पुत्र गणेश।<br>प्रथम निमंत्रण आपको, ब्रह्मा विष्णु महेश॥</p>
+        <div class="invite-card reveal rv-zoom">
+          <p class="small-ganesh hi reveal">श्री गणेशाय नमः</p>
+          <p class="shloka hi reveal">विघ्न हरण मंगल करण, गौरी पुत्र गणेश।<br>प्रथम निमंत्रण आपको, ब्रह्मा विष्णु महेश॥</p>
 
-          <h2 class="section-title"><span class="hi">सादर आमंत्रण</span>आत्मीय स्वजन</h2>
+          <input class="lang-input" type="checkbox" id="lang-en" role="switch" aria-label="Read in English">
+          <label class="lang-toggle reveal" for="lang-en">
+            <span class="lt-opt lt-hi hi">हिंदी</span><span class="lt-opt lt-en">English</span>
+          </label>
 
-          <p class="lead hi">परम पिता परमेश्वर की असीम कृपा से हमारे परिवार में खुशियों का शुभ अवसर आया है,
-            प्रसंग है हमारे लाडले</p>
+          <div class="ic-body">
+            <h2 class="section-title reveal rv-blur">
+              <span class="l-hi"><span class="hi">सादर आमंत्रण</span>आत्मीय स्वजन</span>
+              <span class="l-en" lang="en"><span class="kick-en">A heartfelt invitation</span>Dear Loved Ones</span>
+            </h2>
 
-          <div class="couple-grid">
-            <article class="person">
-              <div class="portrait"><img src="assets/photos/rohit.jpg" alt="रोहित" loading="lazy"></div>
-              <p class="person-title hi">आयुष्मान</p>
-              <h3 class="hd">रोहित</h3>
-              <ul class="lineage hi"><li><span class="ln-k">सुपौत्र</span> – <span class="ln-v">स्व. श्री जालमसिंह जी बढ़िया</span></li><li><span class="ln-k">सुपुत्र</span> – <span class="ln-v">प. मनोहरलाल बढ़िया</span></li><li><span class="ln-k">निवासी</span> – <span class="ln-v">माकड़ोन</span></li></ul>
-            </article>
-            <div class="sang">
-              <svg viewBox="0 0 120 80" width="96" height="64" aria-hidden="true">
-                <circle cx="44" cy="44" r="24" fill="none" stroke="#c99a45" stroke-width="5"/>
-                <circle cx="76" cy="44" r="24" fill="none" stroke="#e2b862" stroke-width="5"/>
-                <path d="M76,14 l6,-8 l6,8 l-6,6z" fill="#f3d78f" stroke="#c99a45" stroke-width="1.5"/>
-              </svg>
-              <span class="hd">संग</span>
+            <p class="lead reveal">
+              <span class="l-hi hi">परम पिता परमेश्वर की असीम कृपा से हमारे परिवार में खुशियों का शुभ अवसर आया है,
+                प्रसंग है हमारे लाडले</span>
+              <span class="l-en" lang="en">By the boundless grace of God, a joyous occasion has come to our family:
+                the wedding of our beloved</span>
+            </p>
+
+            <div class="couple-grid">
+              <article class="person reveal rv-left">
+                <div class="portrait"><img src="assets/photos/rohit.jpg" alt="रोहित" loading="lazy"></div>
+                <p class="person-title"><span class="l-hi hi">आयुष्मान</span><span class="l-en" lang="en">The Groom</span></p>
+                <h3 class="hd"><span class="l-hi">रोहित</span><span class="l-en en-name" lang="en">Rohit</span></h3>
+                <ul class="lineage hi l-hi"><li><span class="ln-k">सुपौत्र</span> – <span class="ln-v">स्व. श्री जालमसिंह जी बढ़िया</span></li><li><span class="ln-k">सुपुत्र</span> – <span class="ln-v">प. मनोहरलाल बढ़िया</span></li><li><span class="ln-k">निवासी</span> – <span class="ln-v">माकड़ोन</span></li></ul>
+                <ul class="lineage l-en" lang="en"><li>Grandson of Late Shri Jalamsingh ji Badiya</li><li>Son of Shri Manoharlal Badiya</li><li>From Makdon</li></ul>
+              </article>
+              <div class="sang reveal rv-zoom">
+                <svg viewBox="0 0 120 80" width="96" height="64" aria-hidden="true">
+                  <circle cx="44" cy="44" r="24" fill="none" stroke="#c99a45" stroke-width="5"/>
+                  <circle cx="76" cy="44" r="24" fill="none" stroke="#e2b862" stroke-width="5"/>
+                  <path d="M76,14 l6,-8 l6,8 l-6,6z" fill="#f3d78f" stroke="#c99a45" stroke-width="1.5"/>
+                </svg>
+                <span class="hd l-hi">संग</span><span class="l-en en-sang" lang="en">with</span>
+              </div>
+              <article class="person reveal rv-right">
+                <div class="portrait"><img src="assets/photos/bulbul.jpg" alt="बुलबुल" loading="lazy"></div>
+                <p class="person-title"><span class="l-hi hi">आयुष्मति</span><span class="l-en" lang="en">The Bride</span></p>
+                <h3 class="hd"><span class="l-hi">बुलबुल</span><span class="l-en en-name" lang="en">Bulbul</span></h3>
+                <ul class="lineage hi l-hi"><li><span class="ln-k">सुपौत्री</span> – <span class="ln-v">स्व. श्री हीरालाल जी पाटीदार</span></li><li><span class="ln-k">सुपुत्री</span> – <span class="ln-v">प.सा. श्री भागीरथ जी पाटीदार</span></li><li><span class="ln-k">निवासी</span> – <span class="ln-v">लसूड़िया कुलमी (बाँध)</span></li></ul>
+                <ul class="lineage l-en" lang="en"><li>Granddaughter of Late Shri Hiralal ji Patidar</li><li>Daughter of Shri Bhagirath ji Patidar</li><li>From Lasudiya Kulmi (Bandh)</li></ul>
+              </article>
             </div>
-            <article class="person">
-              <div class="portrait"><img src="assets/photos/bulbul.jpg" alt="बुलबुल" loading="lazy"></div>
-              <p class="person-title hi">आयुष्मति</p>
-              <h3 class="hd">बुलबुल</h3>
-              <ul class="lineage hi"><li><span class="ln-k">सुपौत्री</span> – <span class="ln-v">स्व. श्री हीरालाल जी पाटीदार</span></li><li><span class="ln-k">सुपुत्री</span> – <span class="ln-v">प.सा. श्री भागीरथ जी पाटीदार</span></li><li><span class="ln-k">निवासी</span> – <span class="ln-v">लसूड़िया कुलमी (बाँध)</span></li></ul>
-            </article>
+
+            <p class="lead reveal">
+              <span class="l-hi hi">के मंगल परिणयोत्सव पर आयोजित मांगलिक कार्यक्रम के निमंत्रण को स्वीकार कर
+                अपना आशीर्वाद वर – वधु को प्रदान करें।</span>
+              <span class="l-en" lang="en">Please accept our invitation to the wedding ceremonies and bless
+                the bride and groom with your presence.</span>
+            </p>
           </div>
-
-          <p class="lead hi">के मंगल परिणयोत्सव पर आयोजित मांगलिक कार्यक्रम के निमंत्रण को स्वीकार कर
-            अपना आशीर्वाद वर – वधु को प्रदान करें।</p>
-
-          <details class="english">
-            <summary>Read in English</summary>
-            <p>By the boundless grace of God, a joyous occasion has come to our family: the wedding of our beloved <strong>Rohit</strong> (grandson of Late Shri Jalamsingh ji Badiya, son of Shri Manoharlal Badiya, Makdon) with <strong>Bulbul</strong> (granddaughter of Late Shri Hiralal ji Patidar, daughter of Shri Bhagirath ji Patidar, Lasudiya Kulmi (Bandh)). Please accept our invitation to the wedding ceremonies and bless the couple with your presence.</p>
-          </details>
         </div>
       </div>
     </section>
 
     <section class="section gallery xp" id="gallery">
       <div class="container">
-        <h2 class="section-title reveal"><span class="hi">हमारी तस्वीरें</span>Rohit &amp; Bulbul</h2>
+        <h2 class="section-title reveal rv-blur"><span class="kick-en">Album</span>Rohit &amp; Bulbul</h2>
         <div class="g-grid">
-          <button class="g-item g-main reveal" type="button" data-lb="0" data-src="assets/photos/couple.jpg" data-cap="रोहित संग बुलबुल">
+          <button class="g-item g-main rv-zoom reveal" type="button" data-lb="0" data-src="assets/photos/couple.jpg" data-cap="रोहित संग बुलबुल">
             <img src="assets/photos/couple.jpg" alt="रोहित संग बुलबुल" loading="lazy">
             <span class="g-cap hi">रोहित संग बुलबुल</span>
-          </button><button class="g-item reveal" type="button" data-lb="1" data-src="assets/photos/gallery-1.jpg" data-cap="">
+          </button><button class="g-item rv-zoom reveal" type="button" data-lb="1" data-src="assets/photos/gallery-1.jpg" data-cap="">
             <img src="assets/photos/gallery-1.jpg" alt="तस्वीर" loading="lazy">
             
-          </button><button class="g-item reveal" type="button" data-lb="2" data-src="assets/photos/gallery-2.jpg" data-cap="">
+          </button><button class="g-item rv-zoom reveal" type="button" data-lb="2" data-src="assets/photos/gallery-2.jpg" data-cap="">
             <img src="assets/photos/gallery-2.jpg" alt="तस्वीर" loading="lazy">
             
-          </button><button class="g-item reveal" type="button" data-lb="3" data-src="assets/photos/gallery-3.jpg" data-cap="">
+          </button><button class="g-item rv-zoom reveal" type="button" data-lb="3" data-src="assets/photos/gallery-3.jpg" data-cap="">
             <img src="assets/photos/gallery-3.jpg" alt="तस्वीर" loading="lazy">
             
-          </button><button class="g-item reveal" type="button" data-lb="4" data-src="assets/photos/gallery-4.jpg" data-cap="">
+          </button><button class="g-item rv-zoom reveal" type="button" data-lb="4" data-src="assets/photos/gallery-4.jpg" data-cap="">
             <img src="assets/photos/gallery-4.jpg" alt="तस्वीर" loading="lazy">
             
-          </button><button class="g-item reveal" type="button" data-lb="5" data-src="assets/photos/gallery-5.jpg" data-cap="">
+          </button><button class="g-item rv-zoom reveal" type="button" data-lb="5" data-src="assets/photos/gallery-5.jpg" data-cap="">
             <img src="assets/photos/gallery-5.jpg" alt="तस्वीर" loading="lazy">
             
-          </button><button class="g-item reveal" type="button" data-lb="6" data-src="assets/photos/gallery-6.jpg" data-cap="">
+          </button><button class="g-item rv-zoom reveal" type="button" data-lb="6" data-src="assets/photos/gallery-6.jpg" data-cap="">
             <img src="assets/photos/gallery-6.jpg" alt="तस्वीर" loading="lazy">
             
           </button>
@@ -187,7 +197,7 @@
     <section class="section ceremonies xp" id="ceremonies">
       <div class="container">
         <p class="shloka hi reveal">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</p>
-        <h2 class="section-title reveal"><span class="hi">वैवाहिक मांगलिक कार्यक्रम</span>The Ceremonies</h2>
+        <h2 class="section-title reveal rv-blur"><span class="hi">वैवाहिक मांगलिक कार्यक्रम</span>The Ceremonies</h2>
 
         <ol class="track reveal" aria-label="उत्सव यात्रा">
           <li class="track-line" aria-hidden="true"><span></span></li>
@@ -196,7 +206,7 @@
         <p class="cp-hint hi reveal">हर कार्यक्रम पर पहुँचते ही उसकी पूरी जानकारी खुल जाएगी · Scroll — each ceremony opens as you reach it</p>
 
         <div class="cp-list">
-        <article class="cp theme-mata-poojan" id="c-mata-poojan" data-ev="mata-poojan">
+        <article class="cp reveal theme-mata-poojan" id="c-mata-poojan" data-ev="mata-poojan">
           <div class="fx" data-fx="petals" data-colors="#ffb703,#fb8500,#ffd166,#e63946" data-lazy aria-hidden="true"></div>
           <button class="cp-head" type="button" aria-expanded="false" aria-controls="cpb-mata-poojan">
             <span class="cp-num">01</span>
@@ -239,7 +249,7 @@
             </div>
           </div>
         </article>
-        <article class="cp theme-ganesh-poojan" id="c-ganesh-poojan" data-ev="ganesh-poojan">
+        <article class="cp reveal theme-ganesh-poojan" id="c-ganesh-poojan" data-ev="ganesh-poojan">
           <div class="fx" data-fx="petals" data-colors="#ffd166,#ff9f1c,#ffe8a3,#f77f00" data-lazy aria-hidden="true"></div>
           <button class="cp-head" type="button" aria-expanded="false" aria-controls="cpb-ganesh-poojan">
             <span class="cp-num">02</span>
@@ -277,7 +287,7 @@
             </div>
           </div>
         </article>
-        <article class="cp theme-haldi" id="c-haldi" data-ev="haldi">
+        <article class="cp reveal theme-haldi" id="c-haldi" data-ev="haldi">
           <div class="fx" data-fx="petals" data-colors="#ffd60a,#ffc300,#ff9f1c,#fff3b0" data-lazy aria-hidden="true"></div>
           <button class="cp-head" type="button" aria-expanded="false" aria-controls="cpb-haldi">
             <span class="cp-num">03</span>
@@ -317,7 +327,7 @@
             </div>
           </div>
         </article>
-        <article class="cp theme-mehndi" id="c-mehndi" data-ev="mehndi">
+        <article class="cp reveal theme-mehndi" id="c-mehndi" data-ev="mehndi">
           <div class="fx" data-fx="leaves" data-colors="#6a994e,#a7c957,#386641,#90be6d" data-lazy aria-hidden="true"></div>
           <button class="cp-head" type="button" aria-expanded="false" aria-controls="cpb-mehndi">
             <span class="cp-num">04</span>
@@ -363,7 +373,7 @@
             </div>
           </div>
         </article>
-        <article class="cp theme-mandap-chhaya" id="c-mandap-chhaya" data-ev="mandap-chhaya">
+        <article class="cp reveal theme-mandap-chhaya" id="c-mandap-chhaya" data-ev="mandap-chhaya">
           <div class="fx" data-fx="leaves" data-colors="#2d6a4f,#52b788,#95d5b2,#ffd166" data-lazy aria-hidden="true"></div>
           <button class="cp-head" type="button" aria-expanded="false" aria-controls="cpb-mandap-chhaya">
             <span class="cp-num">05</span>
@@ -407,7 +417,7 @@
             </div>
           </div>
         </article>
-        <article class="cp theme-ghar-vivah" id="c-ghar-vivah" data-ev="ghar-vivah">
+        <article class="cp reveal theme-ghar-vivah" id="c-ghar-vivah" data-ev="ghar-vivah">
           <div class="fx" data-fx="petals" data-colors="#ff8fab,#ffb3c6,#fb6f92,#ffd166" data-lazy aria-hidden="true"></div>
           <button class="cp-head" type="button" aria-expanded="false" aria-controls="cpb-ghar-vivah">
             <span class="cp-num">06</span>
@@ -449,7 +459,7 @@
             </div>
           </div>
         </article>
-        <article class="cp theme-shubh-lagna" id="c-shubh-lagna" data-ev="shubh-lagna">
+        <article class="cp reveal theme-shubh-lagna" id="c-shubh-lagna" data-ev="shubh-lagna">
           <div class="fx" data-fx="sparks" data-colors="#ffb703,#ff7b00,#ffd29d,#ff4d00" data-lazy aria-hidden="true"></div>
           <button class="cp-head" type="button" aria-expanded="false" aria-controls="cpb-shubh-lagna">
             <span class="cp-num">07</span>
@@ -505,7 +515,7 @@
             </div>
           </div>
         </article>
-        <article class="cp theme-sangeet" id="c-sangeet" data-ev="sangeet">
+        <article class="cp reveal theme-sangeet" id="c-sangeet" data-ev="sangeet">
           <div class="fx" data-fx="notes" data-colors="#ff5fae,#ffd166,#c77dff,#7ae7ff" data-lazy aria-hidden="true"></div>
           <button class="cp-head" type="button" aria-expanded="false" aria-controls="cpb-sangeet">
             <span class="cp-num">08</span>
@@ -544,7 +554,7 @@
             </div>
           </div>
         </article>
-        <article class="cp theme-ashirwad-samaroh" id="c-ashirwad-samaroh" data-ev="ashirwad-samaroh">
+        <article class="cp reveal theme-ashirwad-samaroh" id="c-ashirwad-samaroh" data-ev="ashirwad-samaroh">
           <div class="fx" data-fx="sparkles" data-colors="#f3d78f,#ffe9a8,#e9c46a,#fff6d8" data-lazy aria-hidden="true"></div>
           <button class="cp-head" type="button" aria-expanded="false" aria-controls="cpb-ashirwad-samaroh">
             <span class="cp-num">09</span>
@@ -606,10 +616,10 @@
     <section class="section venue xp theme-ashirwad-samaroh" id="venue">
       <div class="deco-top deco-lights" aria-hidden="true"></div>
       <div class="container">
-        <h2 class="section-title light reveal"><span class="hi">कार्यक्रम स्थल</span>आशीर्वाद समारोह एवं स्वरुचिभोज</h2>
+        <h2 class="section-title light reveal rv-blur"><span class="hi">कार्यक्रम स्थल</span>आशीर्वाद समारोह एवं स्वरुचिभोज</h2>
 
         <div class="venue-grid">
-          <div class="venue-info reveal">
+          <div class="venue-info reveal rv-left">
             <p class="vi-date hd">गुरुवार, 18 फरवरी 2027</p>
             <p class="vi-time hi">शाम 04:00 बजे से आपके आगमन तक</p>
             <h3 class="hd">श्री वैदेव गार्डन, माकड़ोन</h3>
@@ -621,7 +631,7 @@
             </div>
             <p class="vi-note hi">कुँवासी आमंत्रण: जिन्हें कुँवासी आमंत्रण दिया गया है, कृपया 18.02.2027, गुरुवार दोपहर 01:00 बजे कुँवासी को साथ लेकर पधारें।</p>
           </div>
-          <div class="map-frame reveal">
+          <div class="map-frame reveal rv-right">
             <iframe title="श्री वैदेव गार्डन, माकड़ोन – मानचित्र" src="https://maps.google.com/maps?q=23.505071,76.0816637&z=16&output=embed"
               loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           </div>
@@ -631,7 +641,7 @@
 
     <section class="section travel xp" id="travel">
       <div class="container">
-        <h2 class="section-title reveal"><span class="hi">यात्रा जानकारी</span>Getting There</h2>
+        <h2 class="section-title reveal rv-blur"><span class="hi">यात्रा जानकारी</span>Getting There</h2>
         <div class="tv-grid"><div class="tv reveal"><span class="tv-ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>
             <p class="tv-k hd">हवाई मार्ग</p><p class="tv-v hi">नज़दीकी हवाई अड्डा: देवी अहिल्याबाई होलकर एयरपोर्ट, इंदौर</p><p class="tv-en">Nearest airport: Devi Ahilya Bai Holkar Airport, Indore</p></div><div class="tv reveal"><span class="tv-ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 16c0 .88.39 1.67 1 2.22V20a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h8v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm9 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm1.5-6H6V6h12v5z"/></svg></span>
             <p class="tv-k hd">सड़क मार्ग</p><p class="tv-v hi">उज्जैन से माकड़ोन बस द्वारा लगभग 2 घंटे में पहुँचा जा सकता है</p><p class="tv-en">From Ujjain, Makdon is about 2 hours by bus</p></div><div class="tv reveal"><span class="tv-ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h12v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-8l-2.08-5.99zM6.5 16a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM5 11l1.5-4.5h11L19 11H5z"/></svg></span>
@@ -640,36 +650,33 @@
         <div class="tv-maps reveal">
           <a class="btn btn-deep" href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>घर का लोकेशन (माकड़ोन)</a>
           <a class="btn btn-deep" href="https://www.google.com/maps/dir/?api=1&destination=23.505071,76.0816637" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>श्री वैदेव गार्डन का रास्ता</a>
-          <a class="btn btn-line" href="#contact"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>मदद चाहिए? संपर्क करें</a>
         </div>
       </div>
     </section>
 
     <section class="section contact xp" id="contact">
       <div class="container">
-        <h2 class="section-title reveal"><span class="hi">संपर्क / हेल्पलाइन</span>Need Help?</h2>
-        <p class="sec-lead hi reveal">रास्ता पूछना हो या आगमन की जानकारी देनी हो — एक टैप में कॉल या WhatsApp करें।<br>
-          <span class="en-sub">Directions, arrival or anything else: call or WhatsApp in one tap.</span></p>
-        <div class="ct-grid"><div class="ct ct-placeholder reveal"><span class="ct-avatar hd">?</span>
-            <p class="ct-name hd">नाम जल्द जोड़ा जाएगा</p><p class="ct-role hi">परिवार संपर्क</p><p class="ct-phone">+91 XXXXX XXXXX</p>
-            <div class="ct-btns"><span class="btn btn-sm btn-deep is-disabled" aria-disabled="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>कॉल करें</span><span class="btn btn-sm btn-wa is-disabled" aria-disabled="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.07.9.92-2.99-.2-.31a8.22 8.22 0 1 1 6.84 3.73zm4.51-6.15c-.25-.12-1.46-.72-1.68-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06a6.74 6.74 0 0 1-3.36-2.94c-.25-.44.25-.41.72-1.36.08-.16.04-.3-.02-.42-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.41-.56-.42h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.87 4.87 0 0 0 1.02 2.59 11.14 11.14 0 0 0 4.27 3.77c1.59.69 2.22.75 3.01.63.49-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>WhatsApp</span></div></div><div class="ct ct-placeholder reveal"><span class="ct-avatar hd">?</span>
-            <p class="ct-name hd">नाम जल्द जोड़ा जाएगा</p><p class="ct-role hi">परिवार संपर्क</p><p class="ct-phone">+91 XXXXX XXXXX</p>
-            <div class="ct-btns"><span class="btn btn-sm btn-deep is-disabled" aria-disabled="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>कॉल करें</span><span class="btn btn-sm btn-wa is-disabled" aria-disabled="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.07.9.92-2.99-.2-.31a8.22 8.22 0 1 1 6.84 3.73zm4.51-6.15c-.25-.12-1.46-.72-1.68-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06a6.74 6.74 0 0 1-3.36-2.94c-.25-.44.25-.41.72-1.36.08-.16.04-.3-.02-.42-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.41-.56-.42h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.87 4.87 0 0 0 1.02 2.59 11.14 11.14 0 0 0 4.27 3.77c1.59.69 2.22.75 3.01.63.49-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>WhatsApp</span></div></div><div class="ct ct-placeholder reveal"><span class="ct-avatar hd">?</span>
-            <p class="ct-name hd">नाम जल्द जोड़ा जाएगा</p><p class="ct-role hi">परिवार संपर्क</p><p class="ct-phone">+91 XXXXX XXXXX</p>
-            <div class="ct-btns"><span class="btn btn-sm btn-deep is-disabled" aria-disabled="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>कॉल करें</span><span class="btn btn-sm btn-wa is-disabled" aria-disabled="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.07.9.92-2.99-.2-.31a8.22 8.22 0 1 1 6.84 3.73zm4.51-6.15c-.25-.12-1.46-.72-1.68-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06a6.74 6.74 0 0 1-3.36-2.94c-.25-.44.25-.41.72-1.36.08-.16.04-.3-.02-.42-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.41-.56-.42h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.87 4.87 0 0 0 1.02 2.59 11.14 11.14 0 0 0 4.27 3.77c1.59.69 2.22.75 3.01.63.49-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>WhatsApp</span></div></div></div>
+        <h2 class="section-title sm reveal rv-blur"><span class="hi">संपर्क / हेल्पलाइन</span>Need Help?</h2>
+        <div class="ct-grid"><div class="ct reveal rv-left"><span class="ct-avatar">P</span>
+            <div class="ct-text"><p class="ct-name hd">प्रकाश बढ़िया</p><p class="ct-phone">+91 79993 60391</p></div>
+            <div class="ct-btns"><a class="ct-ic ct-call" href="tel:+917999360391" aria-label="प्रकाश बढ़िया को कॉल करें" title="कॉल करें"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg></a><a class="ct-ic ct-wa" href="https://wa.me/917999360391?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%F0%9F%99%8F%20%E0%A4%B0%E0%A5%8B%E0%A4%B9%E0%A4%BF%E0%A4%A4%20%E0%A4%B8%E0%A4%82%E0%A4%97%20%E0%A4%AC%E0%A5%81%E0%A4%B2%E0%A4%AC%E0%A5%81%E0%A4%B2%20%E0%A4%95%E0%A5%87%20%E0%A4%B5%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B9%20%E0%A4%95%E0%A5%87%20%E0%A4%B8%E0%A4%82%E0%A4%AC%E0%A4%82%E0%A4%A7%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener" aria-label="प्रकाश बढ़िया को WhatsApp करें" title="WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.07.9.92-2.99-.2-.31a8.22 8.22 0 1 1 6.84 3.73zm4.51-6.15c-.25-.12-1.46-.72-1.68-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06a6.74 6.74 0 0 1-3.36-2.94c-.25-.44.25-.41.72-1.36.08-.16.04-.3-.02-.42-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.41-.56-.42h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.87 4.87 0 0 0 1.02 2.59 11.14 11.14 0 0 0 4.27 3.77c1.59.69 2.22.75 3.01.63.49-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg></a></div></div><div class="ct reveal "><span class="ct-avatar">R</span>
+            <div class="ct-text"><p class="ct-name hd">राहुल बढ़िया</p><p class="ct-phone">+91 97528 48898</p></div>
+            <div class="ct-btns"><a class="ct-ic ct-call" href="tel:+919752848898" aria-label="राहुल बढ़िया को कॉल करें" title="कॉल करें"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg></a><a class="ct-ic ct-wa" href="https://wa.me/919752848898?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%F0%9F%99%8F%20%E0%A4%B0%E0%A5%8B%E0%A4%B9%E0%A4%BF%E0%A4%A4%20%E0%A4%B8%E0%A4%82%E0%A4%97%20%E0%A4%AC%E0%A5%81%E0%A4%B2%E0%A4%AC%E0%A5%81%E0%A4%B2%20%E0%A4%95%E0%A5%87%20%E0%A4%B5%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B9%20%E0%A4%95%E0%A5%87%20%E0%A4%B8%E0%A4%82%E0%A4%AC%E0%A4%82%E0%A4%A7%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener" aria-label="राहुल बढ़िया को WhatsApp करें" title="WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.07.9.92-2.99-.2-.31a8.22 8.22 0 1 1 6.84 3.73zm4.51-6.15c-.25-.12-1.46-.72-1.68-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06a6.74 6.74 0 0 1-3.36-2.94c-.25-.44.25-.41.72-1.36.08-.16.04-.3-.02-.42-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.41-.56-.42h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.87 4.87 0 0 0 1.02 2.59 11.14 11.14 0 0 0 4.27 3.77c1.59.69 2.22.75 3.01.63.49-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg></a></div></div><div class="ct reveal rv-right"><span class="ct-avatar">R</span>
+            <div class="ct-text"><p class="ct-name hd">रोहित बढ़िया</p><p class="ct-phone">+91 95892 71324</p></div>
+            <div class="ct-btns"><a class="ct-ic ct-call" href="tel:+919589271324" aria-label="रोहित बढ़िया को कॉल करें" title="कॉल करें"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg></a><a class="ct-ic ct-wa" href="https://wa.me/919589271324?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%F0%9F%99%8F%20%E0%A4%B0%E0%A5%8B%E0%A4%B9%E0%A4%BF%E0%A4%A4%20%E0%A4%B8%E0%A4%82%E0%A4%97%20%E0%A4%AC%E0%A5%81%E0%A4%B2%E0%A4%AC%E0%A5%81%E0%A4%B2%20%E0%A4%95%E0%A5%87%20%E0%A4%B5%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B9%20%E0%A4%95%E0%A5%87%20%E0%A4%B8%E0%A4%82%E0%A4%AC%E0%A4%82%E0%A4%A7%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener" aria-label="रोहित बढ़िया को WhatsApp करें" title="WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.07.9.92-2.99-.2-.31a8.22 8.22 0 1 1 6.84 3.73zm4.51-6.15c-.25-.12-1.46-.72-1.68-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06a6.74 6.74 0 0 1-3.36-2.94c-.25-.44.25-.41.72-1.36.08-.16.04-.3-.02-.42-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.41-.56-.42h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.87 4.87 0 0 0 1.02 2.59 11.14 11.14 0 0 0 4.27 3.77c1.59.69 2.22.75 3.01.63.49-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg></a></div></div></div>
       </div>
     </section>
 
     <!-- ============ FAMILY ============ -->
     <section class="section family xp" id="family">
       <div class="container narrow">
-        <h2 class="section-title reveal"><span class="hi">स्नेह निमंत्रण</span>With love from the family</h2>
+        <h2 class="section-title reveal rv-blur"><span class="hi">स्नेह निमंत्रण</span>With love from the family</h2>
         <div class="family-grid">
-          <div class="fam-card reveal">
+          <div class="fam-card reveal rv-left">
             <h3 class="hd">प्रेषक</h3>
-            <div class="sender"><p class="hi">प. अनोखीलाल बढ़िया</p><p class="sender-place hi">निवासी – मेवासा</p></div><div class="sender"><p class="hi">प. मनोहरलाल बढ़िया<br>प. कमलकिशोर बढ़िया<br>प. कैलाशचंद्र बढ़िया</p><p class="sender-place hi">निवासी – माकड़ोन, जिला उज्जैन (म.प्र.)</p></div>
+            <div class="sender"><p class="hi">प. अनोखीलाल बढ़िया<br>प. मनोहरलाल बढ़िया<br>प. कमलकिशोर बढ़िया<br>प. कैलाशचंद्र बढ़िया</p><p class="sender-place hi">निवासी – माकड़ोन, जिला उज्जैन (म.प्र.)</p></div>
           </div>
-          <div class="fam-card manuhar reveal">
+          <div class="fam-card manuhar reveal rv-right">
             <h3 class="hd">बाल मनुहार</h3>
             <p class="couplet hi">शिकायतें हमें मंजूर नहीं, ना कोई बहाना होगा,<br>
               हमारी खुशियों के अवसर पर जरूर – जरूर आना होगा।</p>
@@ -680,7 +687,7 @@
 
     <section class="section album xp" id="album">
       <div class="container narrow">
-        <div class="al-card reveal">
+        <div class="al-card reveal rv-zoom">
           <div class="al-film" aria-hidden="true"></div>
           <span class="al-ico"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 3 7.17 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.17L15 3H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span>
           <h2 class="al-title"><span class="hd">फ़ोटो और वीडियो</span>Photos &amp; Videos</h2>
@@ -692,7 +699,7 @@
     <!-- ============ SAVE THE DATE ============ -->
     <section class="section save xp" id="save-the-date">
       <div class="container narrow">
-        <h2 class="section-title light reveal"><span class="hi">तारीख याद रखें</span>Save the Dates</h2>
+        <h2 class="section-title light reveal rv-blur"><span class="hi">तारीख याद रखें</span>Save the Dates</h2>
         <p class="save-text reveal">पूरा कार्यक्रम अपने कैलेंडर में जोड़ें और निमंत्रण परिवार व मित्रों के साथ साझा करें।<br>
           <span class="en-sub">Add every ceremony to your calendar and share the invitation.</span></p>
         <div class="save-actions reveal">
@@ -722,11 +729,11 @@
 
   <footer class="footer">
     <div class="footer-mandala" aria-hidden="true"></div>
-    <p class="footer-mangal hd">मंगल परिणय</p>
-    <p class="footer-names">Rohit <span class="amp">&amp;</span> Bulbul</p>
-    <p class="hashtag">#RohitWedsBulbul</p>
-    <p class="hi footer-hi">दर्शनाभिलाषी – समस्त बढ़िया परिवार, मेवासा एवं माकड़ोन</p>
-    <p class="footer-small">09 – 18 फरवरी 2027 &nbsp;·&nbsp; माकड़ोन, जिला उज्जैन (म.प्र.)</p>
+    <p class="footer-mangal hd reveal">मंगल परिणय</p>
+    <p class="footer-names reveal rv-zoom">Rohit <span class="amp">&amp;</span> Bulbul</p>
+    <p class="hashtag reveal">#RohitWedsBulbul</p>
+    <p class="hi footer-hi reveal">दर्शनाभिलाषी – समस्त बढ़िया परिवार, मेवासा एवं माकड़ोन</p>
+    <p class="footer-small reveal">09 – 18 फरवरी 2027 &nbsp;·&nbsp; माकड़ोन, जिला उज्जैन (म.प्र.)</p>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
