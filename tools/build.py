@@ -2,10 +2,11 @@
 """
 Builds the Rohit weds Bulbul wedding site from the data in this file.
 
-    python tools/build.py            writes index.html, one page per ceremony,
-                                     css/themes.css, js/events-data.js and the calendar files
-    python tools/build.py --images   also re-renders the WhatsApp/link-preview images
-                                     (needs Google Chrome or Microsoft Edge, and Pillow)
+    python tools/build.py                 writes index.html (+ one page per ceremony if MULTI_PAGE),
+                                          css/themes.css, js/events-data.js and the calendar files
+    python tools/build.py --placeholders  creates dummy photos for any photo file that is missing
+    python tools/build.py --images        also re-renders the WhatsApp/link-preview images
+                                          (--placeholders and --images need Chrome/Edge + Pillow)
 
 Edit the DATA section below (dates, places, text, colours), run the script, then commit and push.
 """
@@ -169,6 +170,56 @@ EVENTS = [
 
 MAIN_SLUG = "ashirwad-samaroh"
 WEDDING_SLUG = "shubh-lagna"
+
+# --- Single page vs. one page per ceremony ------------------------------------------------
+# False: everything on index.html; each ceremony opens up as you scroll to it.
+# True:  ALSO generate one themed page per ceremony (the earlier design, git tag v1-multi-page).
+MULTI_PAGE = False
+
+# --- Photos: replace these files with real photos (keep the same names) ---------------------
+# Groom/bride work best square; `python tools/build.py --placeholders` only creates missing files.
+PHOTOS = {"groom": "assets/photos/rohit.jpg", "bride": "assets/photos/bulbul.jpg"}
+COUPLE_PHOTO = "assets/photos/couple.jpg"
+GALLERY = [(f"assets/photos/gallery-{i}.jpg", "") for i in range(1, 7)]   # (file, caption)
+
+# --- After the wedding: paste the Google Photos / Google Drive album link here --------------
+ALBUM_URL = ""
+
+# --- Background music (made by tools/make_music.py; any .mp3 works too) --------------------
+MUSIC = "assets/music/shehnai.wav"
+
+# --- Helpline: tap-to-call + WhatsApp buttons. Placeholder cards show until this is filled. --
+# Example: dict(name="नाम", role="वर के भाई", phone="98XXXXXXXX"),
+CONTACTS = []
+
+TRAVEL = [
+    dict(icon="plane", title_hi="हवाई मार्ग", text_hi="नज़दीकी हवाई अड्डा: देवी अहिल्याबाई होलकर एयरपोर्ट, इंदौर",
+         en="Nearest airport: Devi Ahilya Bai Holkar Airport, Indore"),
+    dict(icon="bus", title_hi="सड़क मार्ग", text_hi="उज्जैन से माकड़ोन बस द्वारा लगभग 2 घंटे में पहुँचा जा सकता है",
+         en="From Ujjain, Makdon is about 2 hours by bus"),
+    dict(icon="car", title_hi="बारातियों के लिए", text_hi="16 फरवरी को बारात हेतु बस/कार की व्यवस्था की गई है",
+         en="Bus/car arranged for the baraat on 16 February"),
+    dict(icon="bed", title_hi="ठहरना व सहायता", text_hi="यात्रा या ठहरने से जुड़ी किसी भी जानकारी के लिए परिवार से संपर्क करें",
+         en="For travel or stay information, contact the family"),
+]
+
+BARAAT = dict(assemble_time="सुबह 06:30", assemble_time_en="6:30 AM", assemble_place="home",
+              depart_time="सुबह 07:00", depart_time_en="7:00 AM", destination="लसूड़िया कुलमी (बाँध)",
+              transport_hi="बारातियों के लिए बस/कार की व्यवस्था की गई है।",
+              transport_en="Bus/car transport has been arranged for the baraatis.")
+
+# Dress code / colour theme for each ceremony (suggested; edit freely)
+DRESS = {
+    "mata-poojan":      dict(hi="पारंपरिक परिधान — लाल / केसरिया", en="Traditional — red or saffron", colors=["#c1121f", "#f77f00"]),
+    "ganesh-poojan":    dict(hi="पारंपरिक परिधान — केसरिया / पीला", en="Traditional — saffron or yellow", colors=["#f77f00", "#fcbf49"]),
+    "haldi":            dict(hi="पीला — ऐसे कपड़े पहनें जिन पर हल्दी लगने की चिंता न हो", en="Yellow — wear something you won't mind getting haldi on", colors=["#ffd60a", "#ffc300"]),
+    "mehndi":           dict(hi="हरा", en="Green", colors=["#2d6a4f", "#80b918"]),
+    "mandap-chhaya":    dict(hi="पारंपरिक परिधान", en="Traditional wear", colors=["#2a9d8f", "#e9c46a"]),
+    "ghar-vivah":       dict(hi="गुलाबी", en="Pink", colors=["#e75480", "#ffb3c6"]),
+    "shubh-lagna":      dict(hi="पारंपरिक — लाल / मैरून / सुनहरा", en="Traditional — red, maroon, gold", colors=["#9d0208", "#6a040f", "#d4a017"]),
+    "sangeet":          dict(hi="रंग-बिरंगा / इंडो-वेस्टर्न", en="Colourful or Indo-western", colors=["#ff5fae", "#7b2cbf", "#ffd166", "#06d6a0"]),
+    "ashirwad-samaroh": dict(hi="पारंपरिक / एथनिक — मैरून व सुनहरा", en="Ethnic — maroon & gold", colors=["#7b1626", "#d4a017"]),
+}
 
 # =====================================================================================
 # Helpers
@@ -538,38 +589,271 @@ def ceremony_card(ev, i, compact=False):
 # Home page
 # =====================================================================================
 
+CLOCK_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5v5.4l4 2.3-1 1.7-5-2.9V7z"/></svg>')
+DRESS_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 3a2.5 2.5 0 0 0-2.5 2.5h2A.5.5 0 1 1 12 6c-.55 0-1 .45-1 1v2.1l-7.6 5.3A1.4 1.4 0 0 0 4.2 17h15.6a1.4 1.4 0 0 0 .8-2.6L13 9.1V7.9A2.5 2.5 0 0 0 12 3zm0 8.1 6.3 4.4H5.7z"/></svg>')
+PLANE_SVG = ('<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>')
+BUS_SVG = ('<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 16c0 .88.39 1.67 1 2.22V20a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h8v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm9 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm1.5-6H6V6h12v5z"/></svg>')
+CAR_SVG = ('<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h12v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-8l-2.08-5.99zM6.5 16a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM5 11l1.5-4.5h11L19 11H5z"/></svg>')
+BED_SVG = ('<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9a4 4 0 0 0-4-4z"/></svg>')
+PHONE_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>')
+CAMERA_SVG = ('<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 3 7.17 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.17L15 3H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>')
+NOTE_SVG = ('<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>')
+TRAVEL_ICONS = {"plane": PLANE_SVG, "bus": BUS_SVG, "car": CAR_SVG, "bed": BED_SVG}
+
+SECTIONS = [("invitation", "निमंत्रण"), ("gallery", "तस्वीरें"), ("ceremonies", "कार्यक्रम"), ("venue", "स्थल"),
+            ("travel", "यात्रा"), ("contact", "संपर्क"), ("album", "एल्बम")]
+
+
+def link_of(ev):
+    return page_of(ev) if MULTI_PAGE else f"#c-{ev['slug']}"
+
+
 def lineage_html(person):
     rows = "".join(
         f'<li><span class="ln-k">{E(k)}</span> – <span class="ln-v">{E(v)}</span></li>' for k, v, _ in person["lineage"])
     return f'<ul class="lineage hi">{rows}</ul>'
 
 
+def place_link_html(p):
+    if p.get("link"):
+        return (f'<a href="{p["link"]}" target="_blank" rel="noopener">{E(p["hi"])}</a>'
+                f'<span class="cf-sub">{E(p["sub_hi"])} · <a href="{p["link"]}" target="_blank" rel="noopener">मैप देखें ↗</a></span>')
+    return f'{E(p["hi"])}<span class="cf-sub">{E(p["sub_hi"])}</span>'
+
+
+def baraat_html():
+    b = BARAAT
+    home = PLACES[b["assemble_place"]]
+    return f'''<div class="baraat">
+              <p class="baraat-title hd">बारात कार्यक्रम <span>· Baraat plan</span></p>
+              <ol class="steps">
+                <li><span class="st-time">{E(b["assemble_time"])}</span><span class="st-what hi">बारातियों का एकत्रीकरण</span>
+                  <span class="st-where hi"><a href="{home["link"]}" target="_blank" rel="noopener">{E(home["hi"])} ↗</a></span></li>
+                <li><span class="st-time">{E(b["depart_time"])}</span><span class="st-what hi">बारात प्रस्थान</span>
+                  <span class="st-where hi">{E(b["destination"])} की ओर</span></li>
+                <li><span class="st-time">🔥</span><span class="st-what hi">शुभलग्न एवं फेरे</span>
+                  <span class="st-where hi">{E(PLACES["bride_home"]["hi"])}</span></li>
+              </ol>
+              <p class="baraat-note hi">{CAR_SVG}{E(b["transport_hi"])}</p>
+              <p class="baraat-en">Assemble at {E(b["assemble_time_en"])} at the family home, Makdon; the baraat leaves at {E(b["depart_time_en"])}. {E(b["transport_en"])}</p>
+            </div>'''
+
+
+def ceremony_panel(ev, i):
+    d = d_of(ev)
+    p = place_of(ev)
+    slug = ev["slug"]
+    facts = [f'''<li class="cf"><span class="cf-ico">{CAL_SVG}</span><span class="cf-k hi">दिनांक</span>
+                <span class="cf-v hi">{E(date_hi(d))}{f'<span class="cf-sub">{E(ev["tithi"])}</span>' if ev.get("tithi") else ""}</span></li>''']
+    if ev.get("time_hi"):
+        facts.append(f'''<li class="cf"><span class="cf-ico">{CLOCK_SVG}</span><span class="cf-k hi">समय</span>
+                <span class="cf-v hi">{E(ev["time_hi"])}<span class="cf-sub">{E(ev["time_en"])}</span></span></li>''')
+    facts.append(f'''<li class="cf"><span class="cf-ico">{PIN_SVG}</span><span class="cf-k hi">स्थान</span>
+                <span class="cf-v hi">{place_link_html(p)}</span></li>''')
+    dress = DRESS.get(slug)
+    if dress:
+        sw = "".join(f'<i style="background:{c}"></i>' for c in dress["colors"])
+        facts.append(f'''<li class="cf cf-dress"><span class="cf-ico">{DRESS_SVG}</span><span class="cf-k hi">वेशभूषा</span>
+                <span class="cf-v hi"><span class="sw" aria-hidden="true">{sw}</span>{E(dress["hi"])}<span class="cf-sub">{E(dress["en"])}</span></span></li>''')
+    notes = "".join(f'<div class="cp-note"><p class="hi">{E(hi)}</p><p class="cp-note-en">{E(en)}</p></div>'
+                    for hi, en in ev.get("notes", []))
+    actions = []
+    if "lat" in p:
+        actions.append(f'<a class="btn btn-sm btn-accent" href="{maps_dir(p)}" target="_blank" rel="noopener">{PIN_SVG}रास्ता देखें</a>')
+    elif p.get("link"):
+        actions.append(f'<a class="btn btn-sm btn-accent" href="{p["link"]}" target="_blank" rel="noopener">{PIN_SVG}लोकेशन देखें</a>')
+    actions.append(f'<a class="btn btn-sm btn-ghost" href="{E(gcal_link(ev))}" target="_blank" rel="noopener">{CAL_SVG}Google Calendar</a>')
+    actions.append(f'<a class="btn btn-sm btn-ghost" href="assets/calendar/{slug}.ics" download>{CAL_SVG}Apple / Outlook</a>')
+    text = share_text_event(ev)
+    path = f"#c-{slug}"
+    actions.append(f'<a class="btn btn-sm btn-wa" data-share-wa data-text="{E(text)}" data-path="{path}" '
+                   f'href="{E(wa_href(text, path))}" target="_blank" rel="noopener">{WA_SVG}शेयर करें</a>')
+    if MULTI_PAGE:
+        actions.append(f'<a class="btn btn-sm btn-ghost" href="{page_of(ev)}">पूरा पेज देखें →</a>')
+
+    return f'''<article class="cp theme-{slug}" id="c-{slug}" data-ev="{slug}">
+          {f'<div class="fx" data-fx="{ev["fx"]}" data-colors="{ev["fx_colors"]}" data-lazy aria-hidden="true"></div>'}
+          <button class="cp-head" type="button" aria-expanded="false" aria-controls="cpb-{slug}">
+            <span class="cp-num">{i:02d}</span>
+            {icon_svg(ev['icon'], 'ico cp-ico')}
+            <span class="cp-titles"><span class="cp-hi hd">{E(short_hi(ev))}</span><span class="cp-en">{E(ev['en'])}</span></span>
+            <span class="cp-when"><span class="cp-day">{d.day}</span><span class="cp-mon hi">{MONTHS_HI[d.month - 1]}</span><span class="cp-wd hi">{WEEKDAYS_HI[d.weekday()]}</span><span class="cp-chev" aria-hidden="true"></span></span>
+            <span class="badge" data-badge></span>
+          </button>
+          <div class="cp-body" id="cpb-{slug}">
+            <div class="cp-inner">
+              {f'<p class="cp-full hd">{E(ev["hi"])}</p>' if short_hi(ev) != ev["hi"] else ""}
+              <p class="cp-tag">{E(ev['tag_en'])}</p>
+              <p class="cp-about hi">{E(ev['about_hi'])}</p>
+              <p class="cp-about-en">{E(ev['about_en'])}</p>
+              <ul class="cp-facts">
+                {"".join(facts)}
+              </ul>
+              {baraat_html() if slug == WEDDING_SLUG else ""}
+              {notes}
+              <div class="cp-actions">{"".join(actions)}</div>
+            </div>
+          </div>
+        </article>'''
+
+
+def cover_html():
+    return f'''
+  <div class="cover" id="cover" role="dialog" aria-modal="true" aria-label="निमंत्रण">
+    <div class="cover-door cover-l" aria-hidden="true"></div>
+    <div class="cover-door cover-r" aria-hidden="true"></div>
+    {deco_top("toran")}
+    <div class="cover-content">
+      <p class="ganesh hi">ॐ श्री गणेशाय नमः</p>
+      <div class="cover-seal" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#8e1b2c" stroke="#e9c46a" stroke-width="3"/>
+          <circle cx="60" cy="60" r="47" fill="none" stroke="#e9c46a" stroke-width="1.5" stroke-dasharray="3 4"/>
+          <text x="38" y="74" text-anchor="middle" font-family="Great Vibes, cursive" font-size="44" fill="#f3d78f">R</text>
+          <text x="84" y="74" text-anchor="middle" font-family="Great Vibes, cursive" font-size="44" fill="#f3d78f">B</text>
+          <path d="M60 70C52 64 53 56 57.5 56C59 56 60 57.5 60 58.5C60 57.5 61 56 62.5 56C67 56 68 64 60 70Z" fill="#fb923c"/></svg>
+      </div>
+      <p class="mangal hd">मंगल परिणय</p>
+      <p class="cover-names hd">रोहित <span>संग</span> बुलबुल</p>
+      <p class="cover-sub hi">आप सपरिवार सादर आमंत्रित हैं</p>
+      <button class="btn btn-accent cover-open" id="open-invite" type="button"
+        onclick="if(!window.__openInvite){{document.getElementById('cover').remove();}}">💌 निमंत्रण खोलें</button>
+      <p class="cover-hint">{NOTE_SVG} संगीत के साथ · Tap to open</p>
+    </div>
+  </div>'''
+
+
+def secnav_html():
+    links = "".join(f'<a href="#{sid}" data-sec="{sid}">{E(label)}</a>' for sid, label in SECTIONS)
+    return f'''
+  <nav class="secnav" id="secnav" aria-label="विभाग">
+    <a class="sn-home hd" href="#home">रोहित संग बुलबुल</a>
+    <div class="sn-links hi">{links}</div>
+  </nav>'''
+
+
+def gallery_html():
+    items = [(COUPLE_PHOTO, "रोहित संग बुलबुल")] + list(GALLERY)
+    tiles = []
+    for i, (src, cap) in enumerate(items):
+        cls = "g-item g-main" if i == 0 else "g-item"
+        tiles.append(f'''<button class="{cls} reveal" type="button" data-lb="{i}" data-src="{src}" data-cap="{E(cap)}">
+            <img src="{src}" alt="{E(cap) or 'तस्वीर'}" loading="lazy">
+            {f'<span class="g-cap hi">{E(cap)}</span>' if cap else ''}
+          </button>''')
+    return f'''
+    <section class="section gallery xp" id="gallery">
+      <div class="container">
+        <h2 class="section-title reveal"><span class="hi">हमारी तस्वीरें</span>Rohit &amp; Bulbul</h2>
+        <div class="g-grid">
+          {"".join(tiles)}
+        </div>
+      </div>
+    </section>'''
+
+
+def travel_html():
+    cards = "".join(f'''<div class="tv reveal"><span class="tv-ico">{TRAVEL_ICONS[t["icon"]]}</span>
+            <p class="tv-k hd">{E(t["title_hi"])}</p><p class="tv-v hi">{E(t["text_hi"])}</p><p class="tv-en">{E(t["en"])}</p></div>'''
+                    for t in TRAVEL)
+    home, garden = PLACES["home"], PLACES["garden"]
+    return f'''
+    <section class="section travel xp" id="travel">
+      <div class="container">
+        <h2 class="section-title reveal"><span class="hi">यात्रा जानकारी</span>Getting There</h2>
+        <div class="tv-grid">{cards}</div>
+        <div class="tv-maps reveal">
+          <a class="btn btn-deep" href="{home['link']}" target="_blank" rel="noopener">{PIN_SVG}घर का लोकेशन (माकड़ोन)</a>
+          <a class="btn btn-deep" href="{maps_dir(garden)}" target="_blank" rel="noopener">{PIN_SVG}श्री वैदेव गार्डन का रास्ता</a>
+          <a class="btn btn-line" href="#contact">{PHONE_SVG}मदद चाहिए? संपर्क करें</a>
+        </div>
+      </div>
+    </section>'''
+
+
+def contact_html():
+    people = CONTACTS or [dict(name="नाम जल्द जोड़ा जाएगा", role="परिवार संपर्क", phone=None)] * 3
+    cards = []
+    for c in people:
+        if c.get("phone"):
+            digits = "".join(ch for ch in c["phone"] if ch.isdigit())
+            if len(digits) == 10:
+                digits = "91" + digits
+            pretty = f"+{digits[:2]} {digits[2:7]} {digits[7:]}"
+            msg = urllib.parse.quote("नमस्ते 🙏 रोहित संग बुलबुल के विवाह के संबंध में जानकारी चाहिए।")
+            btns = (f'<a class="btn btn-sm btn-deep" href="tel:+{digits}">{PHONE_SVG}कॉल करें</a>'
+                    f'<a class="btn btn-sm btn-wa" href="https://wa.me/{digits}?text={msg}" target="_blank" rel="noopener">{WA_SVG}WhatsApp</a>')
+            ph = f'<p class="ct-phone">{pretty}</p>'
+            cls = "ct"
+        else:
+            btns = (f'<span class="btn btn-sm btn-deep is-disabled" aria-disabled="true">{PHONE_SVG}कॉल करें</span>'
+                    f'<span class="btn btn-sm btn-wa is-disabled" aria-disabled="true">{WA_SVG}WhatsApp</span>')
+            ph = '<p class="ct-phone">+91 XXXXX XXXXX</p>'
+            cls = "ct ct-placeholder"
+        initial = c["name"].strip()[0] if c.get("phone") else "?"
+        cards.append(f'''<div class="{cls} reveal"><span class="ct-avatar hd">{E(initial)}</span>
+            <p class="ct-name hd">{E(c["name"])}</p><p class="ct-role hi">{E(c.get("role", ""))}</p>{ph}
+            <div class="ct-btns">{btns}</div></div>''')
+    return f'''
+    <section class="section contact xp" id="contact">
+      <div class="container">
+        <h2 class="section-title reveal"><span class="hi">संपर्क / हेल्पलाइन</span>Need Help?</h2>
+        <p class="sec-lead hi reveal">रास्ता पूछना हो या आगमन की जानकारी देनी हो — एक टैप में कॉल या WhatsApp करें।<br>
+          <span class="en-sub">Directions, arrival or anything else: call or WhatsApp in one tap.</span></p>
+        <div class="ct-grid">{"".join(cards)}</div>
+      </div>
+    </section>'''
+
+
+def album_html():
+    if ALBUM_URL:
+        body = (f'<p class="al-v hi">विवाह की सभी यादें — फ़ोटो और वीडियो</p>'
+                f'<a class="btn btn-accent" href="{ALBUM_URL}" target="_blank" rel="noopener">{CAMERA_SVG}एल्बम देखें</a>')
+    else:
+        body = ('<p class="al-v hi">विवाह के बाद सभी फ़ोटो और वीडियो यहीं देख सकेंगे।</p>'
+                '<p class="al-en">After the wedding, all photos &amp; videos will be shared right here.</p>'
+                '<span class="al-soon hd">जल्द आ रहा है · Coming soon</span>')
+    return f'''
+    <section class="section album xp" id="album">
+      <div class="container narrow">
+        <div class="al-card reveal">
+          <div class="al-film" aria-hidden="true"></div>
+          <span class="al-ico">{CAMERA_SVG}</span>
+          <h2 class="al-title"><span class="hd">फ़ोटो और वीडियो</span>Photos &amp; Videos</h2>
+          {body}
+        </div>
+      </div>
+    </section>'''
+
+
+def music_html():
+    return f'''
+  <audio id="bg-music" src="{MUSIC}" loop preload="none"></audio>
+  <button class="music-btn" id="music-btn" type="button" aria-pressed="false" aria-label="संगीत चालू / बंद करें" hidden>
+    {NOTE_SVG}<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="तस्वीर" hidden>
+    <button class="lb-btn lb-close" type="button" aria-label="बंद करें">×</button>
+    <button class="lb-btn lb-prev" type="button" aria-label="पिछली">‹</button>
+    <figure class="lb-fig"><img alt=""><figcaption class="hi"></figcaption></figure>
+    <button class="lb-btn lb-next" type="button" aria-label="अगली">›</button>
+  </div>'''
+
+
 def build_home():
     main = by_slug(MAIN_SLUG)
     wed = by_slug(WEDDING_SLUG)
     garden = PLACES["garden"]
+    home = PLACES["home"]
     first = EVENTS[0]
     track = "".join(
-        f'<li data-ev="{e["slug"]}" class="theme-{e["slug"]}"><a href="{page_of(e)}" title="{E(e["hi"])} – {E(date_hi(d_of(e)))}">'
+        f'<li data-ev="{e["slug"]}" class="theme-{e["slug"]}"><a href="{link_of(e)}" title="{E(e["hi"])} – {E(date_hi(d_of(e)))}">'
         f'<span class="tr-dot"></span><span class="tr-day">{d_of(e).day}</span><span class="tr-name hi">{E(short_hi(e))}</span></a></li>'
         for e in EVENTS)
-    cards = "\n        ".join(ceremony_card(e, i + 1) for i, e in enumerate(EVENTS))
-    home = PLACES["home"]
-    home_loc = ""
-    if home.get("link"):
-        at_home = " · ".join(E(short_hi(e)) for e in EVENTS if e["place"] == "home")
-        home_loc = f'''<div class="home-loc reveal">
-          <span class="hl-ico">{PIN_SVG}</span>
-          <div class="hl-text">
-            <p class="hl-k hi">घर के सभी मांगलिक कार्यक्रमों का स्थान</p>
-            <p class="hl-v hd">{E(home['hi'])}</p>
-            <p class="hl-list hi">{at_home}</p>
-          </div>
-          <a class="btn btn-deep" href="{home['link']}" target="_blank" rel="noopener">{PIN_SVG}लोकेशन देखें</a>
-        </div>'''
+    panels = "\n        ".join(ceremony_panel(e, i + 1) for i, e in enumerate(EVENTS))
     senders = "".join(
         f'<div class="sender"><p class="hi">{"<br>".join(E(n) for n in names)}</p><p class="sender-place hi">{E(place)}</p></div>'
         for names, place in SENDERS)
+    at_home = " · ".join(E(short_hi(e)) for e in EVENTS if e["place"] == "home")
     en_story = (
         f"By the boundless grace of God, a joyous occasion has come to our family: the wedding of our beloved "
         f"<strong>Rohit</strong> ({', '.join(E(x[2]) for x in GROOM['lineage'])}) "
@@ -582,7 +866,8 @@ def build_home():
         f"मंगल परिणय: रोहित संग बुलबुल। शुभलग्न {date_hi(d_of(wed))}; आशीर्वाद समारोह एवं स्वरुचिभोज "
         f"{date_hi(d_of(main))}, शाम 4 बजे से, {garden['hi']}।",
         "index.html", "assets/og-image.jpg", THEMES["home"]["t2"])
-    out += f'''<body class="home theme-home">
+    out += f'''<body class="home theme-home has-cover">
+{cover_html()}
 
   <header class="hero" id="home">
     {deco_top("toran")}
@@ -602,12 +887,12 @@ def build_home():
       <img class="divider" src="assets/flourish.svg" alt="" aria-hidden="true">
 
       <div class="key-dates">
-        <a class="kd theme-{wed['slug']}" href="{page_of(wed)}">
+        <a class="kd theme-{wed['slug']}" href="{link_of(wed)}">
           <span class="kd-label hd">शुभलग्न</span>
           <span class="kd-date">{d_of(wed).day} फरवरी 2027</span>
           <span class="kd-sub hi">{WEEKDAYS_HI[d_of(wed).weekday()]} · बारात सुबह 7 बजे</span>
         </a>
-        <a class="kd theme-{main['slug']}" href="{page_of(main)}">
+        <a class="kd theme-{main['slug']}" href="{link_of(main)}">
           <span class="kd-label hd">आशीर्वाद समारोह</span>
           <span class="kd-date">{d_of(main).day} फरवरी 2027</span>
           <span class="kd-sub hi">{WEEKDAYS_HI[d_of(main).weekday()]} · शाम 4 बजे से</span>
@@ -616,7 +901,7 @@ def build_home():
 
       <div class="next" id="next-event">
         <p class="next-label"><span class="hi">अगला कार्यक्रम</span> · Next ceremony</p>
-        <a class="next-name hd" href="{page_of(first)}" data-next-link>{E(first['hi'])}</a>
+        <a class="next-name hd" href="{link_of(first)}" data-next-link>{E(first['hi'])}</a>
         <p class="next-date hi" data-next-date>{E(date_hi(d_of(first)))}</p>
         {countdown(ms(d_of(first), first.get('time') or '00:00'), extra=' data-next-countdown')}
         <p class="next-msg" data-next-msg hidden></p>
@@ -630,10 +915,11 @@ def build_home():
 
     <a class="scroll-cue" href="#invitation" aria-label="नीचे देखें"><span></span></a>
   </header>
+{secnav_html()}
 
   <main>
     <!-- ============ INVITATION (from the patrika) ============ -->
-    <section class="section invitation" id="invitation">
+    <section class="section invitation xp" id="invitation">
       <div class="container narrow">
         <div class="invite-card reveal">
           <p class="small-ganesh hi">श्री गणेशाय नमः</p>
@@ -646,7 +932,7 @@ def build_home():
 
           <div class="couple-grid">
             <article class="person">
-              <div class="portrait"><span aria-hidden="true">R</span></div>
+              <div class="portrait"><img src="{PHOTOS['groom']}" alt="{E(GROOM['hi'])}" loading="lazy"></div>
               <p class="person-title hi">{E(GROOM['title_hi'])}</p>
               <h3 class="hd">{E(GROOM['hi'])}</h3>
               {lineage_html(GROOM)}
@@ -660,7 +946,7 @@ def build_home():
               <span class="hd">संग</span>
             </div>
             <article class="person">
-              <div class="portrait"><span aria-hidden="true">B</span></div>
+              <div class="portrait"><img src="{PHOTOS['bride']}" alt="{E(BRIDE['hi'])}" loading="lazy"></div>
               <p class="person-title hi">{E(BRIDE['title_hi'])}</p>
               <h3 class="hd">{E(BRIDE['hi'])}</h3>
               {lineage_html(BRIDE)}
@@ -677,9 +963,10 @@ def build_home():
         </div>
       </div>
     </section>
+{gallery_html()}
 
     <!-- ============ CEREMONIES ============ -->
-    <section class="section ceremonies" id="ceremonies">
+    <section class="section ceremonies xp" id="ceremonies">
       <div class="container">
         <p class="shloka hi reveal">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</p>
         <h2 class="section-title reveal"><span class="hi">वैवाहिक मांगलिक कार्यक्रम</span>The Ceremonies</h2>
@@ -688,17 +975,27 @@ def build_home():
           <li class="track-line" aria-hidden="true"><span></span></li>
           {track}
         </ol>
+        <p class="cp-hint hi reveal">हर कार्यक्रम पर पहुँचते ही उसकी पूरी जानकारी खुल जाएगी · Scroll — each ceremony opens as you reach it</p>
 
-        <div class="cc-grid">
-        {cards}
+        <div class="cp-list">
+        {panels}
         </div>
-        {home_loc}
+
+        <div class="home-loc reveal">
+          <span class="hl-ico">{PIN_SVG}</span>
+          <div class="hl-text">
+            <p class="hl-k hi">घर के सभी मांगलिक कार्यक्रमों का स्थान</p>
+            <p class="hl-v hd">{E(home['hi'])}</p>
+            <p class="hl-list hi">{at_home}</p>
+          </div>
+          <a class="btn btn-deep" href="{home['link']}" target="_blank" rel="noopener">{PIN_SVG}लोकेशन देखें</a>
+        </div>
         <p class="mamera hi reveal">( मामेरा प्रथा बंद है )</p>
       </div>
     </section>
 
     <!-- ============ MAIN EVENT + VENUE ============ -->
-    <section class="section venue theme-{main['slug']}" id="venue">
+    <section class="section venue xp theme-{main['slug']}" id="venue">
       {deco_top("lights")}
       <div class="container">
         <h2 class="section-title light reveal"><span class="hi">कार्यक्रम स्थल</span>{E(main['hi'])}</h2>
@@ -723,9 +1020,11 @@ def build_home():
         </div>
       </div>
     </section>
+{travel_html()}
+{contact_html()}
 
     <!-- ============ FAMILY ============ -->
-    <section class="section family" id="family">
+    <section class="section family xp" id="family">
       <div class="container narrow">
         <h2 class="section-title reveal"><span class="hi">स्नेह निमंत्रण</span>With love from the family</h2>
         <div class="family-grid">
@@ -741,9 +1040,10 @@ def build_home():
         </div>
       </div>
     </section>
+{album_html()}
 
     <!-- ============ SAVE THE DATE ============ -->
-    <section class="section save" id="save-the-date">
+    <section class="section save xp" id="save-the-date">
       <div class="container narrow">
         <h2 class="section-title light reveal"><span class="hi">तारीख याद रखें</span>Save the Dates</h2>
         <p class="save-text reveal">पूरा कार्यक्रम अपने कैलेंडर में जोड़ें और निमंत्रण परिवार व मित्रों के साथ साझा करें।<br>
@@ -756,6 +1056,7 @@ def build_home():
       </div>
     </section>
   </main>
+{music_html()}
 '''
     out += footer()
     return out
@@ -919,7 +1220,7 @@ def build_events_js():
     for ev in EVENTS:
         d = d_of(ev)
         data.append({
-            "slug": ev["slug"], "hi": ev["hi"], "short": short_hi(ev), "en": ev["en"], "page": page_of(ev),
+            "slug": ev["slug"], "hi": ev["hi"], "short": short_hi(ev), "en": ev["en"], "page": link_of(ev),
             "dateHi": date_hi(d), "timeHi": ev.get("time_hi"),
             "start": ms(d, ev.get("time") or "00:00"), "dayStart": ms(d), "dayEnd": ms(d + dt.timedelta(days=1)),
             "hasTime": bool(ev.get("time")),
@@ -1051,7 +1352,7 @@ def render_images():
     jobs.append(("og-image.jpg", og_html("home", "toran", None, "ॐ श्री गणेशाय नमः &nbsp;·&nbsp; मंगल परिणय", home_title,
                                           f"शुभलग्न {d_of(wed).day} फरवरी &nbsp;·&nbsp; आशीर्वाद समारोह {d_of(main).day} फरवरी 2027",
                                           PLACES["garden"]["hi"] + ", जिला उज्जैन (म.प्र.)")))
-    for ev in EVENTS:
+    for ev in (EVENTS if MULTI_PAGE else []):
         d = d_of(ev)
         size = 96 if len(ev["hi"]) < 14 else 62
         title = (f'<span style="display:block;font-family:var(--font-hi-display);font-size:{size}px;line-height:1.15">{E(ev["hi"])}</span>'
@@ -1076,16 +1377,74 @@ def render_images():
 
 # =====================================================================================
 
+def make_placeholders(force=False):
+    browser = find_browser()
+    if not browser:
+        sys.exit("Chrome/Edge not found: cannot render placeholder photos.")
+    from PIL import Image
+    root_url = "file:///" + ROOT.replace("\\", "/").replace(" ", "%20") + "/"
+    specs = [(PHOTOS["groom"], 600, 600, "home", "letter", "R", "रोहित"),
+             (PHOTOS["bride"], 600, 600, "ghar-vivah", "letter", "B", "बुलबुल"),
+             (COUPLE_PHOTO, 1000, 1000, "home", "couple", "", "रोहित संग बुलबुल")]
+    looks = [("mehndi", "hand"), ("sangeet", "dholak"), ("haldi", "haldi"), ("shubh-lagna", "havan"),
+             ("mandap-chhaya", "mandap"), ("ashirwad-samaroh", "thali")]
+    for i, (src, _) in enumerate(GALLERY):
+        theme, icon = looks[i % len(looks)]
+        specs.append((src, 800, 1000, theme, "icon", icon, "यादगार पल"))
+    tmp = tempfile.mkdtemp()
+    for rel, w, h, theme, kind, arg, label in specs:
+        dest = os.path.join(ROOT, rel)
+        if os.path.exists(dest) and not force:
+            print("  kept", rel, "(already exists)")
+            continue
+        if kind == "letter":
+            art = (f'<div style="font:400 {int(h * .42)}px/1 var(--font-script);background:linear-gradient(180deg,#fff6d8,#ecc66d 55%,#b9862c);'
+                   f'-webkit-background-clip:text;color:transparent;padding:0 .2em">{arg}</div>')
+        elif kind == "couple":
+            art = (f'<div style="font:400 {int(w * .11)}px/1.1 var(--font-script);background:linear-gradient(180deg,#fff6d8,#ecc66d 55%,#b9862c);'
+                   f'-webkit-background-clip:text;color:transparent;padding:0 .2em">Rohit &amp; Bulbul</div>')
+        else:
+            art = f'<div style="width:{int(w * .5)}px;margin:0 auto">{icon_svg(arg)}</div>'
+        page = f'''<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8">
+<link href="{FONTS.replace('display=swap', 'display=block')}" rel="stylesheet">
+<link rel="stylesheet" href="{root_url}css/style.css"><link rel="stylesheet" href="{root_url}css/themes.css">
+<style>html,body{{margin:0;width:{w}px;height:{h}px;overflow:hidden}}
+.ph{{position:relative;width:{w}px;height:{h}px;display:grid;place-items:center;text-align:center;overflow:hidden;isolation:isolate;color:var(--hink);
+background:radial-gradient(ellipse at 50% 40%,var(--t1),var(--t2) 62%,var(--t3))}}
+.ph .hero-pattern{{width:{int(max(w, h) * 1.25)}px;animation:none;opacity:.18}}
+.lbl{{font:400 {int(min(w, h) * .085)}px/1.3 var(--font-hi-display);margin:.2em 0 .5em;color:var(--soft)}}
+.pill{{display:inline-block;padding:.35em 1.1em;border:2px solid var(--soft);border-radius:999px;color:var(--soft);font:500 {int(min(w, h) * .045)}px var(--font-hi)}}</style>
+</head><body class="theme-{theme}"><div class="ph"><div class="hero-pattern"></div><div>{art}<p class="lbl">{label}</p><span class="pill">📷 फ़ोटो जल्द</span></div></div></body></html>'''
+        src_html = os.path.join(tmp, "ph.html")
+        png = os.path.join(tmp, "ph.png")
+        with open(src_html, "w", encoding="utf-8") as f:
+            f.write(page)
+        subprocess.run([browser, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files",
+                        f"--window-size={max(w, 600)},{h}", "--virtual-time-budget=6000", f"--screenshot={png}",
+                        "file:///" + src_html.replace("\\", "/")], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        Image.open(png).convert("RGB").crop((0, 0, w, h)).save(dest, quality=84, optimize=True, progressive=True)
+        print("  placeholder", rel)
+    shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main():
     print("Building site in", ROOT)
     write("css/themes.css", build_themes_css())
     write("js/events-data.js", build_events_js())
     write("index.html", build_home())
     for i, ev in enumerate(EVENTS):
-        write(page_of(ev), build_event(ev, i))
+        path = os.path.join(ROOT, page_of(ev))
+        if MULTI_PAGE:
+            write(page_of(ev), build_event(ev, i))
+        elif os.path.exists(path):
+            os.remove(path)
+            print("  removed", page_of(ev), "(MULTI_PAGE is off)")
     write("assets/calendar/rohit-weds-bulbul.ics", ics(EVENTS, "रोहित संग बुलबुल – मंगल परिणय"), newline="")
     for ev in EVENTS:
         write(f"assets/calendar/{ev['slug']}.ics", ics([ev], f"{ev['hi']} – रोहित संग बुलबुल"), newline="")
+    if "--placeholders" in sys.argv:
+        make_placeholders(force="--force" in sys.argv)
     if "--images" in sys.argv:
         render_images()
     print("Done.")
