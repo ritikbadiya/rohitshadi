@@ -1016,6 +1016,16 @@ body.home { background: var(--maroon-3); }
 .section, .cp { scroll-margin-top: 12px; }
 /* the ceremony accordion corrects the scroll position itself */
 html, body { overflow-anchor: none; }
+/* Phones: nothing may stick out sideways (that leaves a gap on the right and lets the page zoom out).
+   Every band clips its own decorations and slide-in animations; old browsers fall back to hidden. */
+html { overflow-x: hidden; overflow-x: clip; }
+body { overflow-x: clip; }
+.hero, .section, .footer { overflow: hidden; overflow: clip visible; }
+@media (max-width: 600px) {
+  .invite-card::before, .invite-card::after { width: 76px; height: 76px; }
+  .invite-card::before { top: -26px; left: -18px; }
+  .invite-card::after { bottom: -26px; right: -18px; }
+}
 
 /* ---------- cover / opening screen ---------- */
 .cover { display: none; }
@@ -1383,4 +1393,32 @@ html, body { overflow-anchor: none; }
 @media (prefers-reduced-motion: reduce) {
   .js .xp { clip-path: none; }
   .cp { transform: none; }
+}
+
+/* ---------- phones: fit the screen, no clutter ---------- */
+a, button, label { -webkit-tap-highlight-color: transparent; }
+/* the "X दिन शेष" badge gets its own strip at the top of each ceremony card, clear of the date */
+.cp-head { padding-top: 34px; }
+.cp .badge { top: 10px; }
+@media (max-width: 600px) {
+  .section { padding-top: 60px; padding-bottom: 60px; }
+  .contact { padding-top: 52px; padding-bottom: 52px; }
+  .section-title { margin-bottom: 1.1rem; }
+  .invite-card { padding-left: 18px; padding-right: 18px; }
+  .cp-head { gap: 12px; padding: 32px 14px 14px 16px; }
+  .cp-inner { padding: 0 16px; }
+  .cp-ico { width: 52px; height: 52px; }
+  .cp-hi { font-size: 1.5rem; }
+  .cp-en { font-size: 1.2rem; }
+  .cp-when { min-width: 56px; padding-left: 10px; }
+}
+@media (max-width: 400px) {
+  .key-dates { gap: 10px; }
+  .kd { padding-left: 8px; padding-right: 8px; }
+  .kd-sub { font-size: .74rem; }
+}
+@media (max-width: 360px) {
+  .cp-hi { font-size: 1.3rem; }
+  .cp.open .cp-ico { width: 56px; height: 56px; }
+  .ct-phone { font-size: .82rem; }
 }
