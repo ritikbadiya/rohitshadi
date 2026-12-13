@@ -12,8 +12,8 @@ What a guest sees, top to bottom:
 3. **निमंत्रण:** the patrika text, with photos and both families' lineage. A **हिंदी / English** switch
    swaps the text in place.
 4. **Album:** a photo gallery (tap a photo to enlarge it). It shows dummy photos for now.
-5. **कार्यक्रम:** all nine ceremonies. **Each panel opens by itself as you scroll to it, and the others
-   close, so only one is open at a time.** It shows the date, tithi, place (with a "मैप देखें" link) and
+5. **कार्यक्रम:** all nine ceremonies. **Tap a panel to open it; opening one closes the others, so only
+   one is open at a time.** It shows the date, tithi, place (with a "मैप देखें" link) and
    dress code. शुभलग्न also has the baraat plan.
 6. **स्थल:** आशीर्वाद समारोह at श्री वैदेव गार्डन, with a "रास्ता देखें" (directions) button.
 7. **संपर्क:** helpline for प्रकाश, राहुल and रोहित बढ़िया, with call and WhatsApp icons.

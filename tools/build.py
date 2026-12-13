@@ -941,7 +941,7 @@ def build_home():
           <li class="track-line" aria-hidden="true"><span></span></li>
           {track}
         </ol>
-        <p class="cp-hint hi reveal">हर कार्यक्रम पर पहुँचते ही उसकी पूरी जानकारी खुल जाएगी · Scroll — each ceremony opens as you reach it</p>
+        <p class="cp-hint hi reveal">पूरी जानकारी के लिए किसी भी कार्यक्रम पर टैप करें · Tap a ceremony to see the details</p>
 
         <div class="cp-list">
         {panels}
