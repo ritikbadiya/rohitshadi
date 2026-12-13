@@ -70,6 +70,17 @@ git tag `v1-multi-page`.
 
 To preview, double-click `index.html`. The map and fonts need an internet connection.
 
+## Preview on your phone while editing
+
+```bash
+python tools/serve.py        # prints e.g. http://192.168.31.110:8000/ — open that on a phone on the same Wi-Fi
+```
+
+Saving `tools/build.py` rebuilds the site automatically, and any open page (phone or computer) reloads
+by itself after every change, so you never need to run the build or refresh by hand. `PATRIKA.pdf`,
+`print/` and `.git` are not served. The first time, Windows asks whether Python may accept connections:
+allow it, or the phone can't connect. Stop the server with Ctrl+C.
+
 ## Privacy
 - The long family lists from the patrika (दर्शनाभिलाषी, मामा पक्ष, ननिहाल पक्ष …) are **left off** the site on
   purpose. Only the couple's grandparents, parents and the प्रेषक names are shown.
