@@ -440,6 +440,15 @@
     reveals.forEach(function (el) { el.classList.add('visible'); });
   }
 
+  /* ========================================================== add to calendar */
+  // One button: Google Calendar everywhere, the .ics file on Apple devices (opens Apple Calendar).
+  if (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) {
+    $all('a[data-ics]').forEach(function (a) {
+      a.href = a.getAttribute('data-ics');
+      a.removeAttribute('target');
+    });
+  }
+
   /* ========================================================== gallery lightbox */
   var lb = $('#lightbox');
   var shots = $all('[data-lb]');

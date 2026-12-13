@@ -196,17 +196,6 @@ CONTACTS = [
     dict(name="रोहित बढ़िया", en="Rohit Badiya", phone="9589271324"),
 ]
 
-TRAVEL = [
-    dict(icon="plane", title_hi="हवाई मार्ग", text_hi="नज़दीकी हवाई अड्डा: देवी अहिल्याबाई होलकर एयरपोर्ट, इंदौर",
-         en="Nearest airport: Devi Ahilya Bai Holkar Airport, Indore"),
-    dict(icon="bus", title_hi="सड़क मार्ग", text_hi="उज्जैन से माकड़ोन बस द्वारा लगभग 2 घंटे में पहुँचा जा सकता है",
-         en="From Ujjain, Makdon is about 2 hours by bus"),
-    dict(icon="car", title_hi="बारातियों के लिए", text_hi="16 फरवरी को बारात हेतु बस/कार की व्यवस्था की गई है",
-         en="Bus/car arranged for the baraat on 16 February"),
-    dict(icon="bed", title_hi="ठहरना व सहायता", text_hi="यात्रा या ठहरने से जुड़ी किसी भी जानकारी के लिए परिवार से संपर्क करें",
-         en="For travel or stay information, contact the family"),
-]
-
 BARAAT = dict(assemble_time="सुबह 06:30", assemble_time_en="6:30 AM", assemble_place="home",
               depart_time="सुबह 07:00", depart_time_en="7:00 AM", destination="लसूड़िया कुलमी (बाँध)",
               transport_hi="बारातियों के लिए बस/कार की व्यवस्था की गई है।",
@@ -532,7 +521,7 @@ def fx(kind, colors):
     return f'<div class="fx" data-fx="{kind}" data-colors="{colors}" aria-hidden="true"></div>'
 
 
-WA_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.07.9.92-2.99-.2-.31a8.22 8.22 0 1 1 6.84 3.73zm4.51-6.15c-.25-.12-1.46-.72-1.68-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06a6.74 6.74 0 0 1-3.36-2.94c-.25-.44.25-.41.72-1.36.08-.16.04-.3-.02-.42-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.41-.56-.42h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.87 4.87 0 0 0 1.02 2.59 11.14 11.14 0 0 0 4.27 3.77c1.59.69 2.22.75 3.01.63.49-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>')
+WA_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>')
 PIN_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>')
 CAL_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg>')
 LINK_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10.6 13.4a1 1 0 0 1 0-1.4l3.4-3.4a3 3 0 1 1 4.2 4.2l-2 2-1.4-1.4 2-2a1 1 0 0 0-1.4-1.4L12 13.4a1 1 0 0 1-1.4 0zm2.8-2.8a1 1 0 0 1 0 1.4L10 15.4a3 3 0 1 1-4.2-4.2l2-2 1.4 1.4-2 2a1 1 0 0 0 1.4 1.4l3.4-3.4a1 1 0 0 1 1.4 0z"/></svg>')
@@ -598,11 +587,9 @@ DRESS_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"
 PLANE_SVG = ('<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>')
 BUS_SVG = ('<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 16c0 .88.39 1.67 1 2.22V20a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h8v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm9 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm1.5-6H6V6h12v5z"/></svg>')
 CAR_SVG = ('<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h12v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-8l-2.08-5.99zM6.5 16a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM5 11l1.5-4.5h11L19 11H5z"/></svg>')
-BED_SVG = ('<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9a4 4 0 0 0-4-4z"/></svg>')
-PHONE_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>')
+PHONE_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>')
 CAMERA_SVG = ('<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 3 7.17 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.17L15 3H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>')
 NOTE_SVG = ('<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>')
-TRAVEL_ICONS = {"plane": PLANE_SVG, "bus": BUS_SVG, "car": CAR_SVG, "bed": BED_SVG}
 
 def link_of(ev):
     return page_of(ev) if MULTI_PAGE else f"#c-{ev['slug']}"
@@ -666,16 +653,6 @@ def ceremony_panel(ev, i):
     notes = "".join(f'<div class="cp-note"><p class="hi">{E(hi)}</p><p class="cp-note-en">{E(en)}</p></div>'
                     for hi, en in ev.get("notes", []))
     actions = []
-    if "lat" in p:
-        actions.append(f'<a class="btn btn-sm btn-accent" href="{maps_dir(p)}" target="_blank" rel="noopener">{PIN_SVG}रास्ता देखें</a>')
-    elif p.get("link"):
-        actions.append(f'<a class="btn btn-sm btn-accent" href="{p["link"]}" target="_blank" rel="noopener">{PIN_SVG}लोकेशन देखें</a>')
-    actions.append(f'<a class="btn btn-sm btn-ghost" href="{E(gcal_link(ev))}" target="_blank" rel="noopener">{CAL_SVG}Google Calendar</a>')
-    actions.append(f'<a class="btn btn-sm btn-ghost" href="assets/calendar/{slug}.ics" download>{CAL_SVG}Apple / Outlook</a>')
-    text = share_text_event(ev)
-    path = f"#c-{slug}"
-    actions.append(f'<a class="btn btn-sm btn-wa" data-share-wa data-text="{E(text)}" data-path="{path}" '
-                   f'href="{E(wa_href(text, path))}" target="_blank" rel="noopener">{WA_SVG}शेयर करें</a>')
     if MULTI_PAGE:
         actions.append(f'<a class="btn btn-sm btn-ghost" href="{page_of(ev)}">पूरा पेज देखें →</a>')
 
@@ -699,7 +676,7 @@ def ceremony_panel(ev, i):
               </ul>
               {baraat_html() if slug == WEDDING_SLUG else ""}
               {notes}
-              <div class="cp-actions">{"".join(actions)}</div>
+              {f'<div class="cp-actions">{"".join(actions)}</div>' if actions else ""}
             </div>
           </div>
         </article>'''
@@ -745,24 +722,6 @@ def gallery_html():
         <h2 class="section-title reveal rv-blur"><span class="kick-en">Album</span>Rohit &amp; Bulbul</h2>
         <div class="g-grid">
           {"".join(tiles)}
-        </div>
-      </div>
-    </section>'''
-
-
-def travel_html():
-    cards = "".join(f'''<div class="tv reveal"><span class="tv-ico">{TRAVEL_ICONS[t["icon"]]}</span>
-            <p class="tv-k hd">{E(t["title_hi"])}</p><p class="tv-v hi">{E(t["text_hi"])}</p><p class="tv-en">{E(t["en"])}</p></div>'''
-                    for t in TRAVEL)
-    home, garden = PLACES["home"], PLACES["garden"]
-    return f'''
-    <section class="section travel xp" id="travel">
-      <div class="container">
-        <h2 class="section-title reveal rv-blur"><span class="hi">यात्रा जानकारी</span>Getting There</h2>
-        <div class="tv-grid">{cards}</div>
-        <div class="tv-maps reveal">
-          <a class="btn btn-deep" href="{home['link']}" target="_blank" rel="noopener">{PIN_SVG}घर का लोकेशन (माकड़ोन)</a>
-          <a class="btn btn-deep" href="{maps_dir(garden)}" target="_blank" rel="noopener">{PIN_SVG}श्री वैदेव गार्डन का रास्ता</a>
         </div>
       </div>
     </section>'''
@@ -850,7 +809,6 @@ def build_home():
     senders = "".join(
         f'<div class="sender"><p class="hi">{"<br>".join(E(n) for n in names)}</p><p class="sender-place hi">{E(place)}</p></div>'
         for names, place in SENDERS)
-    at_home = " · ".join(E(short_hi(e)) for e in EVENTS if e["place"] == "home")
 
     out = head(
         "रोहित संग बुलबुल · Rohit weds Bulbul · मंगल परिणय 2027",
@@ -986,15 +944,6 @@ def build_home():
         {panels}
         </div>
 
-        <div class="home-loc reveal">
-          <span class="hl-ico">{PIN_SVG}</span>
-          <div class="hl-text">
-            <p class="hl-k hi">घर के सभी मांगलिक कार्यक्रमों का स्थान</p>
-            <p class="hl-v hd">{E(home['hi'])}</p>
-            <p class="hl-list hi">{at_home}</p>
-          </div>
-          <a class="btn btn-deep" href="{home['link']}" target="_blank" rel="noopener">{PIN_SVG}लोकेशन देखें</a>
-        </div>
         <p class="mamera hi reveal">( मामेरा प्रथा बंद है )</p>
       </div>
     </section>
@@ -1005,8 +954,8 @@ def build_home():
       <div class="container">
         <h2 class="section-title light reveal rv-blur"><span class="hi">कार्यक्रम स्थल</span>{E(main['hi'])}</h2>
 
-        <div class="venue-grid">
-          <div class="venue-info reveal rv-left">
+        <div class="venue-grid single">
+          <div class="venue-info reveal rv-zoom">
             <p class="vi-date hd">{E(date_hi(d_of(main)))}</p>
             <p class="vi-time hi">{E(main['time_hi'])}</p>
             <h3 class="hd">{E(garden['hi'])}</h3>
@@ -1014,18 +963,12 @@ def build_home():
             <p class="vi-en">{E(garden['en'])}, {E(garden['sub_en'])}</p>
             <div class="vi-actions">
               <a class="btn btn-accent" href="{maps_dir(garden)}" target="_blank" rel="noopener">{PIN_SVG}रास्ता देखें</a>
-              <a class="btn btn-ghost" href="{garden['link']}" target="_blank" rel="noopener">Google Maps में खोलें</a>
             </div>
             <p class="vi-note hi">{E(main['notes'][0][0])}</p>
-          </div>
-          <div class="map-frame reveal rv-right">
-            <iframe title="श्री वैदेव गार्डन, माकड़ोन – मानचित्र" src="{maps_embed(garden)}"
-              loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           </div>
         </div>
       </div>
     </section>
-{travel_html()}
 {contact_html()}
 
     <!-- ============ FAMILY ============ -->
@@ -1050,12 +993,13 @@ def build_home():
     <!-- ============ SAVE THE DATE ============ -->
     <section class="section save xp" id="save-the-date">
       <div class="container narrow">
-        <h2 class="section-title light reveal rv-blur"><span class="hi">तारीख याद रखें</span>Save the Dates</h2>
-        <p class="save-text reveal">पूरा कार्यक्रम अपने कैलेंडर में जोड़ें और निमंत्रण परिवार व मित्रों के साथ साझा करें।<br>
-          <span class="en-sub">Add every ceremony to your calendar and share the invitation.</span></p>
+        <h2 class="section-title light reveal rv-blur"><span class="hi">तारीख याद रखें</span>Save the Date</h2>
+        <p class="save-text reveal">{E(main['hi'])} की तारीख अपने कैलेंडर में जोड़ें और निमंत्रण परिवार व मित्रों के साथ साझा करें।<br>
+          <span class="en-sub">Add the reception to your calendar and share the invitation.</span></p>
         <div class="save-actions reveal">
-          <a class="btn btn-accent" href="assets/calendar/rohit-weds-bulbul.ics" download>{CAL_SVG}पूरा कार्यक्रम कैलेंडर में जोड़ें</a>
-          <a class="btn btn-ghost" href="{E(gcal_link(main))}" target="_blank" rel="noopener">{CAL_SVG}Google Calendar · आशीर्वाद समारोह</a>
+          <!-- Google Calendar link; js/main.js switches it to the .ics file on iPhone, iPad and Mac -->
+          <a class="btn btn-accent" href="{E(gcal_link(main))}" data-ics="assets/calendar/{main['slug']}.ics"
+            target="_blank" rel="noopener">{CAL_SVG}कैलेंडर में जोड़ें · आशीर्वाद समारोह</a>
           {share_buttons(share_text_home(), "")}
         </div>
       </div>

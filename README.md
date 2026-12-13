@@ -13,13 +13,12 @@ What a guest sees, top to bottom:
    swaps the text in place.
 4. **Album:** a photo gallery (tap a photo to enlarge it). It shows dummy photos for now.
 5. **कार्यक्रम:** all nine ceremonies. **Each panel opens by itself as you scroll to it, and the others
-   close, so only one is open at a time.** It shows
-   the date, tithi, place with map link, dress code, and calendar and share buttons. शुभलग्न also has
-   the baraat plan.
-6. **स्थल:** आशीर्वाद समारोह at श्री वैदेव गार्डन, with a map.
-7. **यात्रा:** airport, bus from Ujjain, the baraat's bus/car, and help with stay.
-8. **संपर्क:** helpline for प्रकाश, राहुल and रोहित बढ़िया, with call and WhatsApp icons.
-9. **प्रेषक / बाल मनुहार**, the **फ़ोटो और वीडियो** album (coming soon), and **save the date**.
+   close, so only one is open at a time.** It shows the date, tithi, place (with a "मैप देखें" link) and
+   dress code. शुभलग्न also has the baraat plan.
+6. **स्थल:** आशीर्वाद समारोह at श्री वैदेव गार्डन, with a "रास्ता देखें" (directions) button.
+7. **संपर्क:** helpline for प्रकाश, राहुल and रोहित बढ़िया, with call and WhatsApp icons.
+8. **प्रेषक / बाल मनुहार**, the **फ़ोटो और वीडियो** album (coming soon), and **save the date**: one
+   "कैलेंडर में जोड़ें" button for आशीर्वाद समारोह (Google Calendar, or Apple Calendar on iPhone/Mac) plus sharing.
 
 Each section expands from a card to full width as you reach it, and its content (titles, photos, cards)
 fades, zooms or slides in as it scrolls into view. The badges change by themselves as the dates pass: "X दिन शेष" (days left),
@@ -58,7 +57,7 @@ Common edits in `tools/build.py`:
   Then rebuild. Phone photos are large, so resize them to about 1200 px wide first.
 - **After the wedding:** paste the Google Photos / Drive album link into `ALBUM_URL`. The "coming soon"
   card then becomes an "एल्बम देखें" button.
-- **Dress code:** edit `DRESS`. **Travel text:** `TRAVEL`. **Baraat timings:** `BARAAT`.
+- **Dress code:** edit `DRESS`. **Baraat timings:** `BARAAT`.
 - **Add a time to a ceremony:** add `time="18:00", time_hi="शाम 06:00 बजे", time_en="6:00 PM"` to it in `EVENTS`.
 - **Music:** `tools/make_music.py` synthesises the current shehnai-style loop (Raga Yaman over a tanpura
   drone; royalty-free because it's generated). To use a real recording, put an `.mp3` in
