@@ -1,55 +1,77 @@
 # रोहित संग बुलबुल · Rohit weds Bulbul 💍
 
-The मंगल परिणय wedding website. It has a home page plus one themed page for each ceremony, all
-taken from the patrika.
+The मंगल परिणय wedding website: **one page**, built from the patrika.
 
 Planned address: **https://rohitshadi.badiya.in**
 
-| Page | Ceremony | Date |
-|------|----------|------|
-| `mata-poojan.html` | माता पूजन | Tue 9 Feb 2027 (माघ सुदी 3) |
-| `ganesh-poojan.html` | गणेश पूजन | Wed 10 Feb (सुदी 4) |
-| `haldi.html` | हल्दी | Fri 12 Feb |
-| `mehndi.html` | मेहंदी | Sat 13 Feb |
-| `mandap-chhaya.html` | मण्डप छाया | Sun 14 Feb (सुदी 8) |
-| `ghar-vivah.html` | घर विवाह | Mon 15 Feb (सुदी 9) |
-| `shubh-lagna.html` | शुभलग्न, with the baraat at 7:00 AM | Tue 16 Feb (सुदी 10) |
-| `sangeet.html` | संगीत संध्या | Wed 17 Feb |
-| `ashirwad-samaroh.html` | आशीर्वाद समारोह एवं स्वरुचिभोज, from 4:00 PM | Thu 18 Feb, श्री वैदेव गार्डन, माकड़ोन |
+What a guest sees, top to bottom:
+1. **Opening cover:** tapping "निमंत्रण खोलें" opens the invitation (the two doors slide apart) and starts
+   the shehnai music. It shows once per visit. The 🎵 button at the bottom right turns the music on or
+   off, and the site remembers the choice.
+2. **Hero:** names, the two main dates, and a live countdown to the next ceremony.
+3. **निमंत्रण:** the patrika text, with photos and both families' lineage.
+4. **तस्वीरें:** a photo gallery (tap a photo to enlarge it). It shows dummy photos for now.
+5. **कार्यक्रम:** all nine ceremonies. **Each panel opens up by itself as you scroll to it** and shows
+   the date, tithi, place with map link, dress code, and calendar and share buttons. शुभलग्न also has
+   the baraat plan.
+6. **स्थल:** आशीर्वाद समारोह at श्री वैदेव गार्डन, with a map.
+7. **यात्रा:** airport, bus from Ujjain, the baraat's bus/car, and help with stay.
+8. **संपर्क:** tap-to-call and WhatsApp helpline. It shows placeholder cards until numbers are added.
+9. **प्रेषक / बाल मनुहार**, the **फ़ोटो और वीडियो** album (coming soon), and **save the date**.
 
-On GitHub Pages each page also works without `.html`, for example `rohitshadi.badiya.in/haldi`.
+A sticky menu at the top highlights the section you're in. Each section expands from a card to full
+width as you reach it. The badges change by themselves as the dates pass: "X दिन शेष" (days left),
+"आज" (today) and "सम्पन्न ✓" (done). All times are in Indian Standard Time.
 
-The pages change by themselves as the dates pass. The home page counts down to the next ceremony and
-says "आज" on the day. Every ceremony card gets a badge: "X दिन शेष" (days left), "आज" (today) or
-"सम्पन्न ✓" (done). A progress track fills up as the ceremonies are completed. All times are in Indian
-Standard Time.
+| Ceremony | Date | Place |
+|----------|------|-------|
+| माता पूजन | Tue 9 Feb 2027 (माघ सुदी 3) | निवास स्थान, माकड़ोन |
+| गणेश पूजन | Wed 10 Feb (सुदी 4) | निवास स्थान, माकड़ोन |
+| हल्दी | Fri 12 Feb | निवास स्थान, माकड़ोन |
+| मेहंदी | Sat 13 Feb | निवास स्थान, माकड़ोन |
+| मण्डप छाया | Sun 14 Feb (सुदी 8) | निवास स्थान, माकड़ोन |
+| घर विवाह | Mon 15 Feb (सुदी 9) | निवास स्थान, माकड़ोन |
+| शुभलग्न: gather at home 6:30 AM, baraat leaves 7:00 AM | Tue 16 Feb (सुदी 10) | लसूड़िया कुलमी (बाँध) |
+| संगीत संध्या | Wed 17 Feb | निवास स्थान, माकड़ोन |
+| आशीर्वाद समारोह एवं स्वरुचिभोज, from 4:00 PM | Thu 18 Feb | श्री वैदेव गार्डन, माकड़ोन |
 
 ## Changing anything: edit one file, then rebuild
 
-All the details live in **`tools/build.py`**, in the `DATA` section at the top. That covers dates,
-tithi, places, the text about each ceremony, the family names and the colours of each page.
-After editing, run:
+All the details live in **`tools/build.py`**, in the `DATA` section at the top. Edit it, then run:
 
 ```bash
-python tools/build.py            # regenerates all pages, js/events-data.js, css/themes.css, calendar files
-python tools/build.py --images   # also re-renders the WhatsApp preview images (needs Chrome + Pillow)
+python tools/build.py                  # regenerates index.html, js/events-data.js, css/themes.css, calendar files
+python tools/build.py --placeholders   # makes dummy photos, but only for photo files that don't exist yet
+python tools/build.py --images         # re-renders the WhatsApp preview image (needs Chrome + Pillow)
 ```
 
-Don't edit the generated `.html` files, `css/themes.css` or `js/events-data.js` by hand. The next
-build overwrites them. Shared styles are in `css/style.css`, and the live behaviour (countdowns,
-badges, petals, sharing) is in `js/main.js`.
+Don't edit `index.html`, `css/themes.css` or `js/events-data.js` by hand. The next build overwrites
+them. Shared styles are in `css/style.css`, and the live behaviour is in `js/main.js`.
 
 Common edits in `tools/build.py`:
+- **Helpline numbers:** fill `CONTACTS`, e.g. `dict(name="नाम", role="वर के भाई", phone="98XXXXXXXX")`. Each
+  entry gets a call button and a WhatsApp button. Note that the numbers become public.
+- **Real photos:** overwrite the files in `assets/photos/` and keep the same names: `rohit.jpg` and
+  `bulbul.jpg` (square), `couple.jpg`, and `gallery-1.jpg` … `gallery-6.jpg`. Captions go in `GALLERY`.
+  Then rebuild. Phone photos are large, so resize them to about 1200 px wide first.
+- **After the wedding:** paste the Google Photos / Drive album link into `ALBUM_URL`. The "coming soon"
+  card then becomes an "एल्बम देखें" button.
+- **Dress code:** edit `DRESS`. **Travel text:** `TRAVEL`. **Baraat timings:** `BARAAT`.
 - **Add a time to a ceremony:** add `time="18:00", time_hi="शाम 06:00 बजे", time_en="6:00 PM"` to it in `EVENTS`.
-- **Change a place:** edit `PLACES`, or set a ceremony's `place=` to a different key.
-- **Photos of the couple:** put `rohit.jpg` / `bulbul.jpg` in `assets/`, then in `build_home()` replace
-  `<span aria-hidden="true">R</span>` with `<img src="assets/rohit.jpg" alt="रोहित">` (same for B).
+- **Music:** `tools/make_music.py` synthesises the current shehnai-style loop (Raga Yaman over a tanpura
+  drone; royalty-free because it's generated). To use a real recording, put an `.mp3` in
+  `assets/music/` and set `MUSIC = "assets/music/<file>.mp3"`.
+
+**Want one page per ceremony again?** Set `MULTI_PAGE = True` and rebuild. That brings back the
+nine themed pages and links to them from each panel. The original multi-page version is also saved as
+git tag `v1-multi-page`.
 
 To preview, double-click `index.html`. The map and fonts need an internet connection.
 
 ## Privacy
-- The patrika's two mobile numbers and the long family lists (दर्शनाभिलाषी, मामा पक्ष, ननिहाल पक्ष …) are
-  **left off** the site on purpose. Only the couple's grandparents, parents and the प्रेषक names are shown.
+- The long family lists from the patrika (दर्शनाभिलाषी, मामा पक्ष, ननिहाल पक्ष …) are **left off** the site on
+  purpose. Only the couple's grandparents, parents and the प्रेषक names are shown.
+- Phone numbers appear only if you add them to `CONTACTS`, and then they are public.
 - `PATRIKA.pdf` is listed in `.gitignore`, so it is never uploaded or published.
 
 ---
