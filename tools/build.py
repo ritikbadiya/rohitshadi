@@ -650,8 +650,11 @@ def ceremony_panel(ev, i):
         sw = "".join(f'<i style="background:{c}"></i>' for c in dress["colors"])
         facts.append(f'''<li class="cf cf-dress"><span class="cf-ico">{DRESS_SVG}</span><span class="cf-k hi">वेशभूषा</span>
                 <span class="cf-v hi"><span class="sw" aria-hidden="true">{sw}</span>{E(dress["hi"])}<span class="cf-sub">{E(dress["en"])}</span></span></li>''')
+    shown = ev.get("notes", [])
+    if slug == MAIN_SLUG:
+        shown = shown[1:]   # the कुँवासी note is shown once, in the venue section
     notes = "".join(f'<div class="cp-note"><p class="hi">{E(hi)}</p><p class="cp-note-en">{E(en)}</p></div>'
-                    for hi, en in ev.get("notes", []))
+                    for hi, en in shown)
     actions = []
     if MULTI_PAGE:
         actions.append(f'<a class="btn btn-sm btn-ghost" href="{page_of(ev)}">पूरा पेज देखें →</a>')
