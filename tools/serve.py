@@ -5,11 +5,8 @@ Local preview server for the wedding site, reachable from any phone on the same 
     python tools/serve.py            # then open the printed address on the phone
     python tools/serve.py 8080       # another port
 
-- On the phone open the numeric address (http://192.168.x.x:8000/). To keep it the same on your home
-  Wi-Fi, reserve it for this laptop in the router (DHCP reservation). On another network it changes:
+- On the phone open the address it prints. It can change when the laptop joins another network:
   open http://localhost:8000/__qr on the laptop and scan the QR code with the phone instead of typing.
-- http://<computer-name>.local:8000/ also works, but only on phones that can look up ".local" names
-  (iPhone; many Android phones can't).
 
 - Saving tools/build.py rebuilds the site; saving any CSS, JS, HTML or asset file is picked up too.
 - Open pages reload by themselves after every change (a tiny script is added to pages served here,
@@ -50,7 +47,6 @@ RELOAD_JS = b"""<script>/* live reload (local preview only) */
 </script>"""
 
 version = str(time.time())
-HOST_URL = f"http://{socket.gethostname().lower()}.local:{PORT}/"
 
 
 def lan_ip():
@@ -81,8 +77,7 @@ def qr_svg(text):
 def qr_page():
     """Open on the laptop, scan with the phone: no typing the address."""
     ip_url = f"http://{lan_ip()}:{PORT}/"
-    cards = "".join(f'<figure>{qr_svg(u)}<figcaption>{label}<br><b>{u}</b></figcaption></figure>'
-                    for label, u in (("Same Wi-Fi, current address", ip_url), ("By name (iPhone / some phones)", HOST_URL)))
+    cards = f'<figure>{qr_svg(ip_url)}<figcaption>Same Wi-Fi<br><b>{ip_url}</b></figcaption></figure>'
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Open on your phone</title><style>
 body{{margin:0;font:16px/1.5 system-ui,sans-serif;color:#1d3b53;background:linear-gradient(160deg,#fff1e6,#e6f4fb);text-align:center}}
@@ -91,7 +86,7 @@ main{{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;padding:0 16px
 figure{{margin:0;padding:18px;background:#fff;border-radius:20px;box-shadow:0 10px 30px rgba(31,78,107,.12)}}
 svg{{display:block;width:260px;height:260px}} figcaption{{margin-top:10px;font-size:14px}}
 </style></head><body><h1>Scan with your phone camera</h1>
-<p>Phone and laptop on the same Wi-Fi. If the first code doesn't open, use the second.</p>
+<p>Phone and laptop on the same Wi-Fi.</p>
 <main>{cards}</main></body></html>""".encode()
 
 
@@ -129,7 +124,7 @@ def watch():
         if ticks % 8 == 0 and lan_ip() != ip:      # the laptop joined another network
             ip = lan_ip()
             print(time.strftime("%H:%M:%S"), f"new network: phone address is now http://{ip}:{PORT}/"
-                  f"  (or {HOST_URL}; QR at http://localhost:{PORT}/__qr)", flush=True)
+                  f"  (QR at http://localhost:{PORT}/__qr)", flush=True)
         now = snapshot()
         if now == last:
             continue
@@ -197,7 +192,6 @@ def main():
     ip = lan_ip()
     print(f"Serving {ROOT}\n  on this computer: http://localhost:{PORT}/"
           f"\n  on your phone:    http://{ip}:{PORT}/   (changes with the network)"
-          f"\n               or:  {HOST_URL}   (only phones that support .local names, e.g. iPhone)"
           f"\n  QR code to scan:  http://localhost:{PORT}/__qr"
           f"\n(same Wi-Fi; pages reload by themselves after each change. Ctrl+C stops.)", flush=True)
     try:

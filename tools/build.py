@@ -10,6 +10,7 @@ Builds the Rohit weds Bulbul wedding site from the data in this file.
 
 Edit the DATA section below (dates, places, text, colours), run the script, then commit and push.
 """
+import base64
 import datetime as dt
 import html
 import json
@@ -514,6 +515,7 @@ def head(title, desc, path, og_image, theme_color):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noimageindex">
   <title>{E(title)}</title>
   <meta name="description" content="{E(desc)}">
   <meta name="theme-color" content="{theme_color}">
@@ -780,7 +782,7 @@ def gallery_html():
 
 def contact_html():
     people = CONTACTS or [dict(name="नाम जल्द जोड़ा जाएगा", phone=None)] * 3
-    msg = urllib.parse.quote("नमस्ते 🙏 रोहित संग बुलबुल के विवाह के संबंध में जानकारी चाहिए।")
+    msg_text = "नमस्ते 🙏 रोहित संग बुलबुल के विवाह के संबंध में जानकारी चाहिए।"
     cards = []
     for i, c in enumerate(people):
         name = E(c["name"])
@@ -789,9 +791,12 @@ def contact_html():
             digits = "".join(ch for ch in c["phone"] if ch.isdigit())
             if len(digits) == 10:
                 digits = "91" + digits
-            pretty = f"+{digits[:2]} {digits[2:7]} {digits[7:]}"
-            btns = (f'<a class="ct-ic ct-call" href="tel:+{digits}" aria-label="{name} को कॉल करें" title="कॉल करें">{PHONE_SVG}</a>'
-                    f'<a class="ct-ic ct-wa" href="https://wa.me/{digits}?text={msg}" target="_blank" rel="noopener" '
+            # Encoded (reversed, base64) so bots scanning the page for numbers don't find them;
+            # js/main.js decodes it into the call / WhatsApp links and the visible number.
+            code = base64.b64encode(digits[::-1].encode()).decode()
+            pretty = f'<span data-ph="{code}" data-kind="text">+91 ••••• •••••</span>'
+            btns = (f'<a class="ct-ic ct-call" href="#contact" data-ph="{code}" data-kind="tel" aria-label="{name} को कॉल करें" title="कॉल करें">{PHONE_SVG}</a>'
+                    f'<a class="ct-ic ct-wa" href="#contact" data-ph="{code}" data-kind="wa" data-msg="{E(msg_text)}" target="_blank" rel="noopener" '
                     f'aria-label="{name} को WhatsApp करें" title="WhatsApp">{WA_SVG}</a>')
             cls, initial = "ct", (c.get("en") or c["name"]).strip()[0]
         else:

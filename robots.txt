@@ -1,0 +1,5 @@
+User-agent: *
+# The wedding site is for invited guests: pages carry "noindex", and these are not crawled.
+Disallow: /print/
+Disallow: /assets/photos/
+Allow: /

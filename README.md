@@ -16,7 +16,7 @@ What a guest sees, top to bottom:
    one is open at a time.** It shows the date, tithi, place (with a "मैप देखें" link) and
    dress code. शुभलग्न also has the baraat plan.
 6. **स्थल:** आशीर्वाद समारोह at श्री वैदेव गार्डन, with a "रास्ता देखें" (directions) button.
-7. **संपर्क:** helpline for प्रकाश, राहुल and रोहित बढ़िया, with call and WhatsApp icons.
+7. **संपर्क:** helpline for चंद्रप्रकाश, राहुल and रोहित बढ़िया, with call and WhatsApp icons.
 8. **प्रेषक**, the **फ़ोटो और वीडियो** album (coming soon), and **save the date**: one
    "कैलेंडर में जोड़ें" button for आशीर्वाद समारोह (Google Calendar, or Apple Calendar on iPhone/Mac) plus sharing.
 
@@ -82,12 +82,9 @@ To preview, double-click `index.html`. The map and fonts need an internet connec
 python tools/serve.py
 ```
 
-On a phone on the same Wi-Fi, open the numeric address the server prints, e.g. **http://192.168.31.111:8000/**.
-To keep it the same on the home Wi-Fi, reserve that address for the laptop in the router (DHCP reservation /
-"bind IP and MAC"), then bookmark it. On another network the address changes: instead of typing it, open
-http://localhost:8000/__qr on the laptop and scan the QR code with the phone camera. The server also prints
-the new address when the network changes. (`http://ritikbadiya.local:8000/` works too, but only on phones
-that can look up `.local` names, such as iPhones; many Android phones can't.)
+On a phone on the same Wi-Fi, open the address the server prints (`http://<laptop address>:8000/`). The
+address can change when the laptop joins another network: open http://localhost:8000/__qr on the laptop
+and scan the QR code with the phone instead of typing it.
 
 Saving `tools/build.py` rebuilds the site automatically, and any open page (phone or computer) reloads
 by itself after every change, so you never need to run the build or refresh by hand. `PATRIKA.pdf` and

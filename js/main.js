@@ -409,6 +409,19 @@
     reveals.forEach(function (el) { el.classList.add('visible'); });
   }
 
+  /* ========================================================== helpline numbers */
+  // The page holds each number reversed and base64-encoded, so spam bots scanning it for phone
+  // numbers find nothing; here it becomes the call / WhatsApp links and the visible number.
+  $all('[data-ph]').forEach(function (el) {
+    var d;
+    try { d = atob(el.getAttribute('data-ph')).split('').reverse().join(''); } catch (e) { return; }
+    if (!/^\d{10,13}$/.test(d)) return;
+    var kind = el.getAttribute('data-kind');
+    if (kind === 'tel') el.href = 'tel:+' + d;
+    else if (kind === 'wa') el.href = 'https://wa.me/' + d + '?text=' + encodeURIComponent(el.getAttribute('data-msg') || '');
+    else el.textContent = '+' + d.slice(0, 2) + ' ' + d.slice(2, 7) + ' ' + d.slice(7);
+  });
+
   /* ========================================================== add to calendar */
   // One button: Google Calendar everywhere, the .ics file on Apple devices (opens Apple Calendar).
   if (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) {
