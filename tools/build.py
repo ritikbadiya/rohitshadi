@@ -140,22 +140,24 @@ EVENTS = [
                   "blessings of elders and the warmth of loved ones."),
     dict(slug="shubh-lagna", hi="शुभलग्न", en="Shubh Lagna", tag_en="The wedding · Baraat",
          emoji="🔥", date="2027-02-16", tithi="मिती माघ, सुदी 10", place="bride_home",
-         time="07:00", time_hi="बारात प्रस्थान: सुबह 07:00 बजे", time_en="Baraat departs at 7:00 AM", og_time="बारात सुबह 7 बजे",
+         time="07:00", time_hi="बारात आगमन: सुबह 07:00 बजे", time_en="Baraat arrives at 7:00 AM", og_time="बारात सुबह 7 बजे",
          icon="havan", fx="sparks", fx_colors="#ffb703,#ff7b00,#ffd29d,#ff4d00", top="toran",
          about_hi="शुभ मुहूर्त में बारात दुल्हन के घर जाएगी, जहाँ अग्नि को साक्षी मानकर सात फेरों के साथ "
                   "रोहित और बुलबुल जीवन भर के पवित्र बंधन में बंधेंगे।",
          about_en="The baraat sets out for the bride's home, where, with the sacred fire as witness, Rohit and "
                   "Bulbul take the seven pheras and begin their life together.",
          notes=[("बारात 16 फरवरी मंगलवार को सुबह 07:00 बजे श्री भागीरथ जी पाटीदार, पिता स्व. श्री हीरालाल जी पाटीदार, "
-                 "लसूड़िया कुलमी (बाँध) के यहाँ जाएगी।",
-                 "The baraat will leave at 7:00 AM on Tuesday, 16 February for the home of Shri Bhagirath ji "
+                 "लसूड़िया कुलमी (बाँध) के यहाँ पहुँचेगी।",
+                 "The baraat will arrive at 7:00 AM on Tuesday, 16 February at the home of Shri Bhagirath ji "
                  "Patidar (son of Late Shri Hiralal ji Patidar), Lasudiya Kulmi (Bandh).")]),
     dict(slug="sangeet", hi="संगीत संध्या", en="Sangeet", tag_en="An evening of music & dance",
          emoji="🎶", date="2027-02-17", tithi=None, place="home",
          icon="dholak", fx="notes", fx_colors="#ff5fae,#ffd166,#c77dff,#7ae7ff", top="lights-color",
          about_hi="ढोलक की थाप, गीतों की मिठास और नृत्य की उमंग — संगीत संध्या में पूरा परिवार "
                   "मिलकर इस खुशी को गीत-संगीत के साथ मनाएगा।",
-         about_en="Dholak beats, folk songs and dancing: an evening when the whole family celebrates together."),
+         about_en="Dholak beats, folk songs and dancing: an evening when the whole family celebrates together.",
+         notes=[("सभी से निवेदन है कि एक डांस ज़रूर तैयार करके आएँ! 💃🕺",
+                 "Everyone, please come with one dance prepared! 💃🕺")]),
     dict(slug="ashirwad-samaroh", hi="आशीर्वाद समारोह एवं स्वरुचिभोज", hi_short="आशीर्वाद समारोह",
          en="Ashirwad Samaroh", en_full="Ashirwad Samaroh & Dinner", tag_en="Blessing ceremony & dinner",
          emoji="🙏", date="2027-02-18", tithi=None, place="garden",
@@ -165,11 +167,7 @@ EVENTS = [
                   "स्वरुचिभोज के साथ इस मंगल अवसर पर पधारकर हमारी खुशियों को दोगुना करें।",
          about_en="You and your family are warmly invited to bless the newlyweds, followed by dinner "
                   "(swaruchi bhoj). Your presence will make the occasion complete.",
-         notes=[("कुँवासी आमंत्रण: कृपया 18.02.2027, गुरुवार दोपहर 01:00 बजे "
-                 "कुँवासी को साथ लेकर पधारें।",
-                 "Kunwasi invitation: please come with the kunwasi at 1:00 PM on Thursday, "
-                 "18 February."),
-                ("मामेरा प्रथा बंद है।", "Note: the mamera custom is discontinued.")]),
+         notes=[("मामेरा प्रथा बंद है।", "Note: the mamera custom is discontinued.")]),
 ]
 
 # The hero's "next ceremony" countdown starts with this, then follows EVENTS. It is not a ceremony
@@ -202,16 +200,15 @@ MUSIC = "assets/music/shehnai.wav"
 # --- Helpline: tap-to-call + WhatsApp icons. Placeholder cards show while this is empty. ------
 # These numbers are public on the site. Optional: role="वर के भाई".
 CONTACTS = [
-    dict(name="प्रकाश बढ़िया", en="Prakash Badiya", phone="7999360391"),
+    dict(name="चंद्र प्रकाश बढ़िया", en="Chandra Prakash Badiya", phone="7999360391"),
     dict(name="राहुल बढ़िया", en="Rahul Badiya", phone="9752848898"),
     dict(name="रोहित बढ़िया", en="Rohit Badiya", phone="9589271324"),
 ]
 
-BARAAT = dict(assemble_time="सुबह 06:30", assemble_time_en="6:30 AM", assemble_place="home",
-              depart_time="सुबह 07:00", depart_time_en="7:00 AM", destination="लसूड़िया कुलमी (बाँध)",
+# The baraat ARRIVES at the bride's home at 7:00 (only the arrival time is shown).
+BARAAT = dict(arrive_time="सुबह 07:00", arrive_time_en="7:00 AM",
               transport_hi="बारातियों के लिए बस/कार की व्यवस्था की गई है।",
-              transport_en="Bus/car transport has been arranged for the baraatis.",
-              destination_en="towards Lasudiya Kulmi (Bandh)")
+              transport_en="Bus/car transport has been arranged for the baraatis.")
 
 # Dress code / colour theme for each ceremony (suggested; edit freely)
 DRESS = {
@@ -221,9 +218,9 @@ DRESS = {
     "mehndi":           dict(hi="हरा", en="Green", colors=["#2d6a4f", "#80b918"]),
     "mandap-chhaya":    dict(hi="पारंपरिक परिधान", en="Traditional wear", colors=["#2a9d8f", "#e9c46a"]),
     "ghar-vivah":       dict(hi="गुलाबी", en="Pink", colors=["#e75480", "#ffb3c6"]),
-    "shubh-lagna":      dict(hi="पारंपरिक — लाल / मैरून / सुनहरा", en="Traditional — red, maroon, gold", colors=["#9d0208", "#6a040f", "#d4a017"]),
-    "sangeet":          dict(hi="रंग-बिरंगा / इंडो-वेस्टर्न", en="Colourful or Indo-western", colors=["#ff5fae", "#7b2cbf", "#ffd166", "#06d6a0"]),
-    "ashirwad-samaroh": dict(hi="पारंपरिक / एथनिक — मैरून व सुनहरा", en="Ethnic — maroon & gold", colors=["#7b1626", "#d4a017"]),
+    "shubh-lagna":      dict(hi="अपनी पसंद के अनुसार", en="Wear what you like", colors=[]),
+    "sangeet":          dict(hi="रंग-बिरंगा", en="Colourful", colors=["#ff5fae", "#7b2cbf", "#ffd166", "#06d6a0"]),
+    "ashirwad-samaroh": dict(hi="अपनी पसंद के अनुसार", en="Wear what you like", colors=[]),
 }
 
 # =====================================================================================
@@ -661,19 +658,17 @@ def place_link_html(p):
 
 def baraat_html():
     b = BARAAT
-    home = PLACES[b["assemble_place"]]
+    bride = PLACES["bride_home"]
     return f'''<div class="baraat">
               <p class="baraat-title hd">{T("बारात कार्यक्रम", "Baraat plan")} <span class="l-hi">· Baraat plan</span></p>
               <ol class="steps">
-                <li><span class="st-time">{T(b["assemble_time"], b["assemble_time_en"])}</span><span class="st-what hi">{T("बारातियों का एकत्रीकरण", "Baraatis gather")}</span>
-                  <span class="st-where hi"><a href="{home["link"]}" target="_blank" rel="noopener">{T(home["hi"], home["en"])} ↗</a></span></li>
-                <li><span class="st-time">{T(b["depart_time"], b["depart_time_en"])}</span><span class="st-what hi">{T("बारात प्रस्थान", "Baraat departs")}</span>
-                  <span class="st-where hi">{T(b["destination"] + " की ओर", b["destination_en"])}</span></li>
+                <li><span class="st-time">{T(b["arrive_time"], b["arrive_time_en"])}</span><span class="st-what hi">{T("बारात आगमन", "Baraat arrives")}</span>
+                  <span class="st-where hi">{T(bride["hi"] + ", " + bride["sub_hi"], bride["en"] + ", " + bride["sub_en"])}</span></li>
                 <li><span class="st-time">🔥</span><span class="st-what hi">{T("शुभलग्न एवं फेरे", "Shubh Lagna & pheras")}</span>
-                  <span class="st-where hi">{T(PLACES["bride_home"]["hi"], PLACES["bride_home"]["en"])}</span></li>
+                  <span class="st-where hi">{T("शुभ मुहूर्त में", "At the auspicious hour")}</span></li>
               </ol>
               <p class="baraat-note hi">{CAR_SVG}{T(b["transport_hi"], b["transport_en"])}</p>
-              <p class="baraat-en l-hi">Assemble at {E(b["assemble_time_en"])} at the family home, Makdon; the baraat leaves at {E(b["depart_time_en"])}. {E(b["transport_en"])}</p>
+              <p class="baraat-en l-hi">The baraat arrives at {E(b["arrive_time_en"])}. {E(b["transport_en"])}</p>
             </div>'''
 
 
@@ -691,11 +686,10 @@ def ceremony_panel(ev, i):
     dress = DRESS.get(slug)
     if dress:
         sw = "".join(f'<i style="background:{c}"></i>' for c in dress["colors"])
+        sw = f'<span class="sw" aria-hidden="true">{sw}</span>' if sw else ""   # no swatches for "your choice"
         facts.append(f'''<li class="cf cf-dress"><span class="cf-ico">{DRESS_SVG}</span><span class="cf-k hi">{T("वेशभूषा", "Dress code")}</span>
-                <span class="cf-v hi"><span class="sw" aria-hidden="true">{sw}</span>{T(dress["hi"], dress["en"])}<span class="cf-sub l-hi">{E(dress["en"])}</span></span></li>''')
+                <span class="cf-v hi">{sw}{T(dress["hi"], dress["en"])}<span class="cf-sub l-hi">{E(dress["en"])}</span></span></li>''')
     shown = ev.get("notes", [])
-    if slug == MAIN_SLUG:
-        shown = shown[1:]   # the कुँवासी note is shown once, in the venue section
     notes = "".join(f'<div class="cp-note"><p class="hi l-hi">{E(hi)}</p><p class="cp-note-en">{E(en)}</p></div>'
                     for hi, en in shown)
     actions = []
@@ -1009,7 +1003,6 @@ def build_home():
             <div class="vi-actions">
               <a class="btn btn-accent" href="{maps_dir(garden)}" target="_blank" rel="noopener">{PIN_SVG}{T("रास्ता देखें", "Get directions")}</a>
             </div>
-            <p class="vi-note hi">{T(main['notes'][0][0], main['notes'][0][1])}</p>
           </div>
         </div>
       </div>

@@ -315,7 +315,7 @@ def page3():
       <li><span class="fi">{B.CAL_SVG}</span><span><b>Thursday, 18 February 2027</b></span></li>
       <li><span class="fi">{B.CLOCK_SVG}</span><span>4:00 PM onwards</span></li>
       <li><span class="fi">{B.PIN_SVG}</span><span>{GARDEN['en']}<br>District Ujjain, Madhya Pradesh</span></li>
-      <li><span class="fi">{B.DRESS_SVG}</span><span>Dress code: Indian ethnic / festive</span></li>
+      <li><span class="fi">{B.DRESS_SVG}</span><span>Dress code: wear what you like</span></li>
     </ul>
   </div>
   <p class="foot">We would be delighted to have you with us<br>for the reception and dinner.</p>
