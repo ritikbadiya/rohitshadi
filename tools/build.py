@@ -162,9 +162,9 @@ EVENTS = [
                   "स्वरुचिभोज के साथ इस मंगल अवसर पर पधारकर हमारी खुशियों को दोगुना करें।",
          about_en="You and your family are warmly invited to bless the newlyweds, followed by dinner "
                   "(swaruchi bhoj). Your presence will make the occasion complete.",
-         notes=[("कुँवासी आमंत्रण: जिन्हें कुँवासी आमंत्रण दिया गया है, कृपया 18.02.2027, गुरुवार दोपहर 01:00 बजे "
+         notes=[("कुँवासी आमंत्रण: कृपया 18.02.2027, गुरुवार दोपहर 01:00 बजे "
                  "कुँवासी को साथ लेकर पधारें।",
-                 "Kunwasi invitation: those invited, please come with the kunwasi at 1:00 PM on Thursday, "
+                 "Kunwasi invitation: please come with the kunwasi at 1:00 PM on Thursday, "
                  "18 February."),
                 ("मामेरा प्रथा बंद है।", "Note: the mamera custom is discontinued.")]),
 ]
