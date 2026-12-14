@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Makes the 4-page English invitation PDF for office colleagues (A5, colourful).
+Makes the 4-page English invitation PDF for office colleagues (A5, light warm and cool colours
+matching the website).
 
     python tools/make_invite_pdf.py   ->  print/Rohit-Bulbul-Wedding-Invitation.pdf
 
@@ -10,6 +11,7 @@ travel and the website. Edit the text below and run again.
 """
 import math
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -30,7 +32,7 @@ MAP_URL = f"https://www.google.com/maps?q={GARDEN['lat']},{GARDEN['lng']}"   # s
 
 
 # ------------------------------------------------------------------------------------ art
-def qr_svg(text, dark="#2a050b"):
+def qr_svg(text, dark="#1d3b53"):
     enc = cv2.QRCodeEncoder.create() if hasattr(cv2.QRCodeEncoder, "create") else cv2.QRCodeEncoder_create()
     m = enc.encode(text)
     n = m.shape[0]
@@ -64,36 +66,65 @@ def rangoli(palette):
     return f'<svg viewBox="-106 -106 212 212" aria-hidden="true">{"".join(out)}</svg>'
 
 
+def mandala(color):
+    """The site's mandala drawing recoloured for a page, inline so it stays vector in the PDF."""
+    with open(os.path.join(ROOT, "assets", "mandala.svg"), encoding="utf-8") as f:
+        svg = f.read().replace("#f3d78f", color)
+    return f'<div class="mandala" aria-hidden="true">{svg[svg.index("<svg"):]}</div>'
+
+
+_defined_tiles = set()
+
+
+def strip(name, cls, n=7):
+    """A repeating border (garland, string lights) as inline vector SVG, one tile centred like the
+    site's `repeat-x`. A repeating CSS background would be printed as a blurry bitmap."""
+    with open(os.path.join(ROOT, "assets", name + ".svg"), encoding="utf-8") as f:
+        src = f.read()
+    w, h = map(int, re.search(r'viewBox="0 0 (\d+) (\d+)"', src).groups())
+    sid = "tile-" + name
+    defs = ""
+    if sid not in _defined_tiles:          # define the tile once; later strips reuse it
+        _defined_tiles.add(sid)
+        inner = src[src.index(">", src.index("<svg")) + 1:src.rindex("</svg>")]
+        defs = f'<defs><symbol id="{sid}" viewBox="0 0 {w} {h}">{inner}</symbol></defs>'
+    uses = "".join(f'<use href="#{sid}" x="{i * w}" width="{w}" height="{h}"/>' for i in range(n))
+    return (f'<svg class="{cls}" viewBox="0 0 {w * n} {h}" preserveAspectRatio="xMidYMin slice" '
+            f'aria-hidden="true">{defs}{uses}</svg>')
+
+
 RANGOLI_A = rangoli(["#e84a8a", "#f59e0b", "#14b8a6", "#fcd34d", "#8b5cf6"])
 RANGOLI_B = rangoli(["#f97316", "#e84a8a", "#fcd34d", "#22c55e", "#dc2626"])
 RANGOLI_C = rangoli(["#14b8a6", "#fcd34d", "#e84a8a", "#f59e0b", "#7c3aed"])
 
 ARCH = '''<svg class="arch" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true">
-  <path d="M6 139V54C6 31 31 22 50 3C69 22 94 31 94 54V139Z" fill="rgba(255,255,255,.035)" stroke="#e9c46a" stroke-width=".7"/>
-  <path d="M9.5 136V55.5C9.5 34.5 32.5 25.5 50 8C67.5 25.5 90.5 34.5 90.5 55.5V136Z" fill="none" stroke="#e9c46a" stroke-width=".25" stroke-dasharray="1 1.2"/>
+  <path d="M6 139V54C6 31 31 22 50 3C69 22 94 31 94 54V139Z" fill="rgba(255,255,255,.5)" stroke="#f2a46d" stroke-width=".7"/>
+  <path d="M9.5 136V55.5C9.5 34.5 32.5 25.5 50 8C67.5 25.5 90.5 34.5 90.5 55.5V136Z" fill="none" stroke="#f2a46d" stroke-width=".25" stroke-dasharray="1 1.2"/>
 </svg>'''
 
 RINGS = '''<svg class="rings" viewBox="0 0 120 80" aria-hidden="true">
-  <circle cx="44" cy="44" r="24" fill="none" stroke="#c99a45" stroke-width="5"/>
-  <circle cx="76" cy="44" r="24" fill="none" stroke="#e2b862" stroke-width="5"/>
-  <path d="M76,14 l6,-8 l6,8 l-6,6z" fill="#f3d78f" stroke="#c99a45" stroke-width="1.5"/></svg>'''
+  <circle cx="44" cy="44" r="24" fill="none" stroke="#2a9d8f" stroke-width="5"/>
+  <circle cx="76" cy="44" r="24" fill="none" stroke="#f2a46d" stroke-width="5"/>
+  <path d="M76,14 l6,-8 l6,8 l-6,6z" fill="#ffd9bc" stroke="#e76f51" stroke-width="1.5"/></svg>'''
 
 THEME_LAGNA = "--ac:#ffb703;--ac2:#ff7b00;--soft:#ffd29d;--t3:#2b0004"
 THEME_THALI = "--ac:#d4a017;--ac2:#f3d78f;--soft:#a87a2a;--t3:#5c0f1c"
 
 CSS = f'''
+/* Light theme, matching the website: warm ivory / peach with cool sky, mint and lavender;
+   ocean ink for text, teal-to-ocean names, coral accents, apricot borders. */
 @page {{ size: 148mm 210mm; margin: 0; }}
 * {{ box-sizing: border-box; }}
 html, body {{ margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
-body {{ font-family: 'Poppins', sans-serif; color: #3b1a12; font-variant-numeric: lining-nums; }}
+body {{ font-family: 'Poppins', sans-serif; color: #2c3e50; font-variant-numeric: lining-nums; }}
 .page {{ position: relative; width: 148mm; height: 210mm; overflow: hidden; isolation: isolate; break-after: page; text-align: center; }}
 .page:last-child {{ break-after: auto; }}
 .script {{ font-family: 'Great Vibes', cursive; font-weight: 400; }}
 .serif {{ font-family: 'Cormorant Garamond', serif; }}
-.gold {{ background: linear-gradient(180deg, #fff6d8 10%, #ecc66d 55%, #b9862c 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }}
-.toran {{ position: absolute; top: 0; left: 0; right: 0; height: 21mm; background: url({ASSETS}toran.svg) top center / auto 100% repeat-x; z-index: 3; }}
-.lights {{ position: absolute; top: 0; left: 0; right: 0; height: 15mm; background: url({ASSETS}lights-color.svg) top center / auto 100% repeat-x; z-index: 3; }}
-.mandala {{ position: absolute; left: 50%; top: 50%; width: 200mm; transform: translate(-50%, -50%); opacity: .12; z-index: -1; }}
+.toran {{ position: absolute; top: 0; left: 0; display: block; width: 100%; height: 21mm; z-index: 3; }}
+.lights {{ position: absolute; top: 0; left: 0; display: block; width: 100%; height: 15mm; z-index: 3; }}
+.mandala {{ position: absolute; left: 50%; top: 50%; width: 200mm; aspect-ratio: 1; transform: translate(-50%, -50%); opacity: .12; z-index: -1; }}
+.mandala svg {{ display: block; width: 100%; height: 100%; }}
 .rg {{ position: absolute; z-index: 1; }}
 .rg svg {{ width: 100%; height: 100%; display: block; }}
 .flourish {{ display: block; width: 46mm; margin: 2.5mm auto; }}
@@ -106,101 +137,101 @@ body {{ font-family: 'Poppins', sans-serif; color: #3b1a12; font-variant-numeric
 .ico .my {{ fill: #fcd34d; stroke: #d97706; stroke-width: 2; stroke-dasharray: 2.2 1.3; }}
 .ico .kum {{ fill: #d00000; }}
 
-/* ---------- page 1: cover ---------- */
-.p1 {{ color: #fff8ee; background: radial-gradient(ellipse at 50% 42%, #a32739 0%, #5c0f1c 56%, #2a050b 100%); }}
+/* ---------- page 1: cover (warm ivory glow, sky edges) ---------- */
+.p1 {{ color: #1d3b53; background: radial-gradient(ellipse at 50% 42%, #fffaf2 0%, #e6f4fb 58%, #cfe6f3 100%); }}
+.p1 .mandala {{ opacity: .1; }}
 .p1 .arch {{ position: absolute; left: 50%; top: 27mm; width: 108mm; height: 158mm; transform: translateX(-50%); z-index: 0; }}
 .p1 .inner {{ position: absolute; left: 22mm; right: 22mm; top: 58mm; z-index: 2; }}
-.p1 .om {{ font-family: 'Tiro Devanagari Hindi', serif; font-size: 9pt; color: #f3d78f; margin: 0 0 3mm; }}
-.p1 .eyebrow {{ font-size: 6.6pt; letter-spacing: .32em; text-transform: uppercase; color: #f3d78f; margin: 0; }}
+.p1 .om {{ font-family: 'Tiro Devanagari Hindi', serif; font-size: 9pt; color: #2a7f8f; margin: 0 0 3mm; }}
+.p1 .eyebrow {{ font-size: 6.6pt; letter-spacing: .32em; text-transform: uppercase; color: #2a7f8f; margin: 0; }}
 .p1 .nm {{ display: block; width: 94mm; height: 28.2mm; margin: 0 auto; overflow: visible; }}
-.p1 .amp {{ display: block; font: italic 500 20pt/1 'Cormorant Garamond', serif; color: #f3d78f; margin: -2.5mm 0 -3mm; }}
-.p1 .married {{ font: italic 500 15pt/1.3 'Cormorant Garamond', serif; margin: 3mm 0 0; color: #fff4d6; }}
-.p1 .when {{ font: 500 13pt/1.2 'Poppins', sans-serif; letter-spacing: .34em; margin: 1mm 0 0; color: #fff; }}
-.p1 .where {{ font-size: 6.8pt; letter-spacing: .26em; text-transform: uppercase; color: #f3d78f; margin: 2mm 0 0; }}
-.p1 .tag {{ position: absolute; left: 0; right: 0; bottom: 9mm; font-size: 7pt; letter-spacing: .2em; color: #f3d78f; z-index: 2; }}
+.p1 .amp {{ display: block; font: italic 500 20pt/1 'Cormorant Garamond', serif; color: #e76f51; margin: -2.5mm 0 -3mm; }}
+.p1 .married {{ font: italic 500 15pt/1.3 'Cormorant Garamond', serif; margin: 3mm 0 0; color: #1d3b53; }}
+.p1 .when {{ font: 500 13pt/1.2 'Poppins', sans-serif; letter-spacing: .34em; margin: 1mm 0 0; color: #c8502c; }}
+.p1 .where {{ font-size: 6.8pt; letter-spacing: .26em; text-transform: uppercase; color: #2a7f8f; margin: 2mm 0 0; }}
+.p1 .tag {{ position: absolute; left: 0; right: 0; bottom: 9mm; font-size: 7pt; letter-spacing: .2em; color: #1f4e6b; z-index: 2; }}
 
-/* ---------- page 2: invitation ---------- */
-.p2 {{ background: radial-gradient(circle at 0 0, #fde7c8, transparent 45%), radial-gradient(circle at 100% 100%, #fbd5e3, transparent 45%), #fff8ee; }}
+/* ---------- page 2: invitation (ivory, peach and sky corners) ---------- */
+.p2 {{ background: radial-gradient(circle at 0 0, #ffe3cc, transparent 45%), radial-gradient(circle at 100% 100%, #d6ecf8, transparent 45%), #fffaf4; }}
 .p2 .frame {{ position: absolute; left: 7mm; top: 7mm; width: 134mm; height: 196mm; z-index: 0; }}
-.p2 .mandala {{ opacity: .22; width: 150mm; filter: sepia(1) saturate(2.2) hue-rotate(-15deg) brightness(.8); }}
+.p2 .mandala {{ opacity: .16; width: 150mm; }}
 .p2 .emblem {{ width: 20mm; height: 20mm; margin: 0 auto; }}
 .p2 .emblem svg {{ width: 100%; height: 100%; }}
 .p2 .content {{ position: absolute; z-index: 2; left: 19mm; right: 19mm; top: 14mm; bottom: 14mm; display: flex; flex-direction: column; justify-content: center; align-items: center; }}
 .p2 .content > * {{ flex: none; }}
-.p2 h1 {{ margin: 3mm 0 0; font: 400 36pt/1.1 'Great Vibes', cursive; color: #7b1626; }}
-.p2 .lead {{ font: 500 12.5pt/1.5 'Cormorant Garamond', serif; color: #3b1a12; margin: 1mm 0 3mm; }}
-.p2 .name {{ display: block; font: 400 42pt/1.1 'Great Vibes', cursive; color: #7b1626; }}
+.p2 h1 {{ margin: 3mm 0 0; font: 400 36pt/1.1 'Great Vibes', cursive; color: #c8502c; }}
+.p2 .lead {{ font: 500 12.5pt/1.5 'Cormorant Garamond', serif; color: #2c3e50; margin: 1mm 0 3mm; }}
+.p2 .name {{ display: block; font: 400 42pt/1.1 'Great Vibes', cursive; color: #1f4e6b; }}
 .p2 .rings {{ display: block; width: 17mm; margin: .5mm auto; }}
 .p2 .close {{ font: 500 12pt/1.5 'Cormorant Garamond', serif; margin: 4mm 0 0; }}
 .p2 .pill {{ display: inline-block; margin: 4.5mm 0 0; padding: 2mm 5mm; border-radius: 99mm; color: #fff; font-size: 7.6pt; letter-spacing: .06em;
-            background: linear-gradient(90deg, #d9406f, #f59e0b); }}
-.p2 .with {{ font: italic 500 12pt/1.3 'Cormorant Garamond', serif; margin: 6mm 0 0; color: #7d5a4b; }}
-.p2 .fam {{ font: 600 14pt/1.3 'Cormorant Garamond', serif; color: #7b1626; margin: .5mm 0 0; }}
+            background: linear-gradient(90deg, #2a9d8f, #1f6f8b); }}
+.p2 .with {{ font: italic 500 12pt/1.3 'Cormorant Garamond', serif; margin: 6mm 0 0; color: #5d6d7e; }}
+.p2 .fam {{ font: 600 14pt/1.3 'Cormorant Garamond', serif; color: #1f4e6b; margin: .5mm 0 0; }}
 
-/* ---------- page 3: celebrations ---------- */
-.p3 {{ color: #fff0f5; background: radial-gradient(ellipse at 50% 38%, #e04a7a 0%, #a3204f 55%, #4f0a26 100%); }}
+/* ---------- page 3: celebrations (blush and lavender) ---------- */
+.p3 {{ color: #1d3b53; background: radial-gradient(ellipse at 50% 38%, #fffafc 0%, #f6efff 55%, #e7e4fb 100%); }}
 .p3 .head {{ position: relative; z-index: 2; padding-top: 21mm; }}
-.p3 h2, .p4 h2 {{ margin: 0; font: 600 25pt/1.1 'Cormorant Garamond', serif; color: #fff; }}
-.p3 .sub, .p4 .sub {{ margin: .5mm 0 0; font: 400 19pt/1.2 'Great Vibes', cursive; color: #ffd0e1; }}
+.p3 h2, .p4 h2 {{ margin: 0; font: 600 25pt/1.1 'Cormorant Garamond', serif; color: #1f4e6b; }}
+.p3 .sub, .p4 .sub {{ margin: .5mm 0 0; font: 400 19pt/1.2 'Great Vibes', cursive; color: #d9607a; }}
 .card {{ position: relative; z-index: 2; margin: 0 12mm; border-radius: 5mm; text-align: left; }}
-.wed {{ display: flex; align-items: center; gap: 5mm; margin-top: 6mm; padding: 4.5mm 6mm; background: rgba(255,255,255,.12); border: .3mm solid rgba(255,255,255,.4); }}
+.wed {{ display: flex; align-items: center; gap: 5mm; margin-top: 6mm; padding: 4.5mm 6mm; background: rgba(255,255,255,.75); border: .3mm solid rgba(139,124,246,.35); }}
 .wed .ico {{ width: 21mm; height: 21mm; flex: none; }}
-.ev-k {{ margin: 0; font-size: 6.6pt; letter-spacing: .24em; text-transform: uppercase; opacity: .85; }}
-.ev-t {{ margin: .5mm 0 0; font: 600 17pt/1.15 'Cormorant Garamond', serif; }}
-.ev-h {{ margin: 0; font: 400 15pt/1.1 'Great Vibes', cursive; color: #ffd29d; }}
+.ev-k {{ margin: 0; font-size: 6.6pt; letter-spacing: .24em; text-transform: uppercase; color: #2a7f8f; }}
+.ev-t {{ margin: .5mm 0 0; font: 600 17pt/1.15 'Cormorant Garamond', serif; color: #1f4e6b; }}
+.ev-h {{ margin: 0; font: 400 15pt/1.1 'Great Vibes', cursive; color: #c8502c; }}
 .ev-d {{ margin: 1.2mm 0 0; font-size: 8.6pt; }}
-.rec {{ margin-top: 6mm; padding: 9mm 7mm 6mm; color: #3b1a12; background: #fff8ee; border: .7mm solid #e9c46a; box-shadow: 0 0 0 1.4mm rgba(233,196,106,.35); }}
+.rec {{ margin-top: 6mm; padding: 9mm 7mm 6mm; color: #2c3e50; background: #fffdf9; border: .7mm solid #f2a46d; box-shadow: 0 0 0 1.4mm rgba(242,164,109,.25); }}
 .rec .ribbon {{ position: absolute; top: -3.4mm; left: 50%; transform: translateX(-50%); padding: 1.3mm 5mm; border-radius: 99mm; white-space: nowrap;
-               font-size: 6.8pt; letter-spacing: .2em; text-transform: uppercase; color: #3a0710; background: linear-gradient(90deg, #f6d27a, #f59e0b); }}
+               font-size: 6.8pt; letter-spacing: .2em; text-transform: uppercase; color: #fff; background: linear-gradient(90deg, #ef7d57, #f4a261); }}
 .rec .top {{ display: flex; align-items: center; gap: 4mm; }}
 .rec .ico {{ width: 25mm; height: 25mm; flex: none; }}
-.rec .ev-k {{ color: #a87a2a; }}
-.rec .ev-t {{ font-size: 21pt; color: #7b1626; }}
-.rec .ev-h {{ color: #a87a2a; font-size: 17pt; }}
+.rec .ev-k {{ color: #c2602e; }}
+.rec .ev-t {{ font-size: 21pt; color: #1f4e6b; }}
+.rec .ev-h {{ color: #2a7f8f; font-size: 17pt; }}
 .facts {{ list-style: none; margin: 4mm 0 0; padding: 0; display: grid; gap: 2.2mm; }}
 .facts li {{ display: flex; align-items: center; gap: 3mm; font-size: 9.2pt; line-height: 1.35; }}
-.facts li b {{ font-weight: 600; color: #7b1626; }}
-.fi {{ display: grid; place-items: center; width: 7.5mm; height: 7.5mm; flex: none; border-radius: 50%; color: #fff; background: linear-gradient(135deg, #a32739, #5c0f1c); }}
+.facts li b {{ font-weight: 600; color: #1f4e6b; }}
+.fi {{ display: grid; place-items: center; width: 7.5mm; height: 7.5mm; flex: none; border-radius: 50%; color: #fff; background: linear-gradient(135deg, #2a9d8f, #1f6f8b); }}
 .fi svg {{ width: 4.2mm; height: 4.2mm; }}
-.p3 .foot {{ position: absolute; left: 0; right: 0; bottom: 11mm; z-index: 2; font: italic 500 12pt/1.4 'Cormorant Garamond', serif; color: #ffd0e1; }}
+.p3 .foot {{ position: absolute; left: 0; right: 0; bottom: 11mm; z-index: 2; font: italic 500 12pt/1.4 'Cormorant Garamond', serif; color: #5d6d7e; }}
 
-/* ---------- page 4: venue & travel ---------- */
-.p4 {{ color: #effffa; background: radial-gradient(ellipse at 50% 38%, #18a68b 0%, #0b6152 56%, #03302a 100%); }}
+/* ---------- page 4: venue & travel (mint and sky) ---------- */
+.p4 {{ color: #1d3b53; background: radial-gradient(ellipse at 50% 38%, #f7fffc 0%, #e4f6f1 56%, #d3ebf4 100%); }}
 .p4 .head {{ position: relative; z-index: 2; padding-top: 23mm; }}
-.p4 .sub {{ color: #b8efe0; }}
-.venue {{ display: flex; align-items: center; gap: 5mm; margin-top: 6mm; padding: 5mm 6mm; color: #0b3b33; background: #fffdf7; border: .6mm solid #e9c46a; }}
+.p4 .sub {{ color: #2a9d8f; }}
+.venue {{ display: flex; align-items: center; gap: 5mm; margin-top: 6mm; padding: 5mm 6mm; color: #1d3b53; background: #fffdf9; border: .6mm solid #f2a46d; }}
 .venue .vt {{ flex: 1; }}
-.venue .ev-k {{ color: #0f766e; opacity: 1; }}
-.venue .ev-t {{ color: #0b4d42; font-size: 18pt; }}
+.venue .ev-k {{ color: #2a7f8f; }}
+.venue .ev-t {{ color: #1f4e6b; font-size: 18pt; }}
 .venue .addr {{ margin: 1mm 0 0; font-size: 8.4pt; line-height: 1.45; }}
-.venue .chip {{ display: inline-block; margin-top: 2.5mm; padding: 1mm 3mm; border-radius: 99mm; font-size: 7pt; color: #fff; background: #0f766e; }}
+.venue .chip {{ display: inline-block; margin-top: 2.5mm; padding: 1mm 3mm; border-radius: 99mm; font-size: 7pt; color: #fff; background: #e76f51; }}
 .qrbox {{ flex: none; width: 27mm; text-align: center; }}
 .qr {{ display: block; width: 27mm; height: 27mm; border-radius: 2mm; }}
-.qrbox span {{ display: block; margin-top: 1mm; font-size: 6.4pt; letter-spacing: .08em; text-transform: uppercase; }}
+.qrbox span {{ display: block; margin-top: 1mm; font-size: 6.4pt; letter-spacing: .08em; text-transform: uppercase; color: #2a7f8f; }}
 .travel {{ display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin: 5mm 12mm 0; position: relative; z-index: 2; }}
-.tv {{ padding: 4.5mm 4mm; border-radius: 5mm; background: rgba(255,255,255,.1); border: .3mm solid rgba(255,255,255,.35); }}
-.tv .fi {{ margin: 0 auto 2mm; width: 9mm; height: 9mm; background: #e9c46a; color: #03302a; }}
+.tv {{ padding: 4.5mm 4mm; border-radius: 5mm; background: rgba(255,255,255,.78); border: .3mm solid rgba(42,157,143,.3); }}
+.tv .fi {{ margin: 0 auto 2mm; width: 9mm; height: 9mm; background: linear-gradient(135deg, #ffb38a, #e76f51); color: #fff; }}
 .tv .fi svg {{ width: 5mm; height: 5mm; }}
-.tv-k {{ margin: 0; font: 600 12.5pt/1.2 'Cormorant Garamond', serif; color: #fff; }}
+.tv-k {{ margin: 0; font: 600 12.5pt/1.2 'Cormorant Garamond', serif; color: #1f4e6b; }}
 .tv-v {{ margin: 1mm 0 0; font-size: 7.8pt; line-height: 1.45; }}
-.web {{ display: flex; align-items: center; gap: 5mm; margin-top: 5mm; padding: 4.5mm 6mm; background: rgba(0,0,0,.22); border: .3mm dashed #e9c46a; }}
+.web {{ display: flex; align-items: center; gap: 5mm; margin-top: 5mm; padding: 4.5mm 6mm; background: rgba(255,255,255,.7); border: .3mm dashed #2a9d8f; }}
 .web .wt {{ flex: 1; }}
-.web .ev-k {{ color: #b8efe0; }}
-.web .url {{ margin: 1mm 0 0; font: 600 11.5pt/1.2 'Poppins', sans-serif; color: #f3d78f; }}
+.web .ev-k {{ color: #2a7f8f; }}
+.web .url {{ margin: 1mm 0 0; font: 600 11.5pt/1.2 'Poppins', sans-serif; color: #c8502c; }}
 .web .note {{ margin: 1mm 0 0; font-size: 7.6pt; opacity: .85; }}
-.web .qrbox span {{ color: #b8efe0; }}
 .p4 .bye {{ position: absolute; left: 0; right: 0; bottom: 9mm; z-index: 2; }}
 .p4 .bye p {{ margin: 0; }}
-.p4 .bye .s1 {{ font: 400 21pt/1.2 'Great Vibes', cursive; color: #f3d78f; }}
-.p4 .bye .s2 {{ font-size: 7pt; letter-spacing: .22em; color: #b8efe0; margin-top: 1mm; }}
+.p4 .bye .s1 {{ font: 400 21pt/1.2 'Great Vibes', cursive; color: #1f4e6b; }}
+.p4 .bye .s2 {{ font-size: 7pt; letter-spacing: .22em; color: #2a7f8f; margin-top: 1mm; }}
 '''
 
 
 def page1():
     return f'''
 <section class="page p1">
-  <div class="toran"></div>
-  <img class="mandala" src="{ASSETS}mandala.svg" alt="">
+  {strip("toran", "toran")}
+  {mandala("#2a7f8f")}
   <div class="rg" style="left:-30mm;bottom:-30mm;width:72mm;height:72mm">{RANGOLI_A}</div>
   <div class="rg" style="right:-30mm;bottom:-30mm;width:72mm;height:72mm">{RANGOLI_B}</div>
   {ARCH}
@@ -208,7 +239,7 @@ def page1():
     <p class="om">॥ श्री गणेशाय नमः ॥</p>
     <p class="eyebrow">Together with their families</p>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-      <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="#fff6d8"/><stop offset=".55" stop-color="#ecc66d"/><stop offset=".95" stop-color="#b9862c"/></linearGradient></defs></svg>
+      <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="#45bfae"/><stop offset=".55" stop-color="#1f7f8f"/><stop offset=".95" stop-color="#1d4e6b"/></linearGradient></defs></svg>
     <svg class="nm" viewBox="0 0 400 120" role="img" aria-label="Rohit"><text x="200" y="90" text-anchor="middle" font-family="Great Vibes, cursive" font-size="102" fill="url(#gold)">Rohit</text></svg>
     <span class="amp">&amp;</span>
     <svg class="nm" viewBox="0 0 400 120" role="img" aria-label="Bulbul"><text x="200" y="90" text-anchor="middle" font-family="Great Vibes, cursive" font-size="102" fill="url(#gold)">Bulbul</text></svg>
@@ -224,12 +255,12 @@ def page1():
 def page2():
     return f'''
 <section class="page p2">
-  <img class="mandala" src="{ASSETS}mandala.svg" alt="">
+  {mandala("#f2a46d")}
   <svg class="frame" viewBox="0 0 134 196" preserveAspectRatio="none" aria-hidden="true"><defs>
-    <linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e84a8a"/><stop offset=".3" stop-color="#f59e0b"/>
-      <stop offset=".6" stop-color="#14b8a6"/><stop offset=".85" stop-color="#8b5cf6"/><stop offset="1" stop-color="#e84a8a"/></linearGradient></defs>
+    <linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e76f51"/><stop offset=".3" stop-color="#f4a261"/>
+      <stop offset=".6" stop-color="#2a9d8f"/><stop offset=".85" stop-color="#5aa9e6"/><stop offset="1" stop-color="#e76f51"/></linearGradient></defs>
     <rect x=".8" y=".8" width="132.4" height="194.4" fill="none" stroke="url(#fg)" stroke-width="1.6"/>
-    <rect x="3.2" y="3.2" width="127.6" height="189.6" fill="none" stroke="#c99a45" stroke-width=".3"/></svg>
+    <rect x="3.2" y="3.2" width="127.6" height="189.6" fill="none" stroke="#f2a46d" stroke-width=".3"/></svg>
   <div class="rg" style="left:1mm;top:1mm;width:24mm;height:24mm">{RANGOLI_A}</div>
   <div class="rg" style="right:1mm;top:1mm;width:24mm;height:24mm">{RANGOLI_C}</div>
   <div class="rg" style="left:1mm;bottom:1mm;width:24mm;height:24mm">{RANGOLI_C}</div>
@@ -253,8 +284,8 @@ def page2():
 def page3():
     return f'''
 <section class="page p3">
-  <div class="lights"></div>
-  <img class="mandala" src="{ASSETS}mandala.svg" alt="">
+  {strip("lights-color", "lights")}
+  {mandala("#8b7cf6")}
   <div class="rg" style="left:-26mm;top:120mm;width:52mm;height:52mm;opacity:.9">{RANGOLI_B}</div>
   <div class="rg" style="right:-26mm;top:60mm;width:52mm;height:52mm;opacity:.9">{RANGOLI_C}</div>
   <div class="head">
@@ -294,8 +325,8 @@ def page3():
 def page4():
     return f'''
 <section class="page p4">
-  <div class="toran"></div>
-  <img class="mandala" src="{ASSETS}mandala.svg" alt="">
+  {strip("toran", "toran")}
+  {mandala("#2a9d8f")}
   <div class="head">
     <h2>Venue &amp; Travel</h2>
     <p class="sub">find your way to us</p>
