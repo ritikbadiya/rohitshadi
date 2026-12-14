@@ -171,7 +171,7 @@ body {{ font-family: 'Poppins', sans-serif; color: #2c3e50; font-variant-numeric
 
 /* ---------- page 3: celebrations (blush and lavender) ---------- */
 .p3 {{ color: #1d3b53; background: radial-gradient(ellipse at 50% 38%, #fffafc 0%, #f6efff 55%, #e7e4fb 100%); }}
-.p3 .head {{ position: relative; z-index: 2; padding-top: 21mm; }}
+.p3 .head {{ position: relative; z-index: 2; padding-top: 20mm; }}
 .p3 h2, .p4 h2 {{ margin: 0; font: 600 25pt/1.1 'Cormorant Garamond', serif; color: #1f4e6b; }}
 .p3 .sub, .p4 .sub {{ margin: .5mm 0 0; font: 400 19pt/1.2 'Great Vibes', cursive; color: #d9607a; }}
 .card {{ position: relative; z-index: 2; margin: 0 12mm; border-radius: 5mm; text-align: left; }}
@@ -181,11 +181,9 @@ body {{ font-family: 'Poppins', sans-serif; color: #2c3e50; font-variant-numeric
 .ev-t {{ margin: .5mm 0 0; font: 600 17pt/1.15 'Cormorant Garamond', serif; color: #1f4e6b; }}
 .ev-h {{ margin: 0; font: 400 15pt/1.1 'Great Vibes', cursive; color: #c8502c; }}
 .ev-d {{ margin: 1.2mm 0 0; font-size: 8.6pt; }}
-.rec {{ margin-top: 6mm; padding: 9mm 7mm 6mm; color: #2c3e50; background: #fffdf9; border: .7mm solid #f2a46d; box-shadow: 0 0 0 1.4mm rgba(242,164,109,.25); }}
-.rec .ribbon {{ position: absolute; top: -3.4mm; left: 50%; transform: translateX(-50%); padding: 1.3mm 5mm; border-radius: 99mm; white-space: nowrap;
-               font-size: 6.8pt; letter-spacing: .2em; text-transform: uppercase; color: #fff; background: linear-gradient(90deg, #ef7d57, #f4a261); }}
+.rec {{ margin-top: 5mm; padding: 5.5mm 7mm 5mm; color: #2c3e50; background: #fffdf9; border: .7mm solid #f2a46d; box-shadow: 0 0 0 1.4mm rgba(242,164,109,.25); }}
 .rec .top {{ display: flex; align-items: center; gap: 4mm; }}
-.rec .ico {{ width: 25mm; height: 25mm; flex: none; }}
+.rec .ico {{ width: 20mm; height: 20mm; flex: none; }}
 .rec .ev-k {{ color: #c2602e; }}
 .rec .ev-t {{ font-size: 21pt; color: #1f4e6b; }}
 .rec .ev-h {{ color: #2a7f8f; font-size: 17pt; }}
@@ -194,7 +192,22 @@ body {{ font-family: 'Poppins', sans-serif; color: #2c3e50; font-variant-numeric
 .facts li b {{ font-weight: 600; color: #1f4e6b; }}
 .fi {{ display: grid; place-items: center; width: 7.5mm; height: 7.5mm; flex: none; border-radius: 50%; color: #fff; background: linear-gradient(135deg, #2a9d8f, #1f6f8b); }}
 .fi svg {{ width: 4.2mm; height: 4.2mm; }}
-.p3 .foot {{ position: absolute; left: 0; right: 0; bottom: 11mm; z-index: 2; font: italic 500 12pt/1.4 'Cormorant Garamond', serif; color: #5d6d7e; }}
+.sched {{ list-style: none; margin-top: 5mm; padding: 2.5mm 3mm; background: rgba(255,255,255,.8); border: .3mm solid rgba(139,124,246,.35); }}
+.row {{ display: flex; align-items: center; gap: 3mm; padding: 1.6mm 2mm; border-radius: 3mm; }}
+.row + .row {{ margin-top: .8mm; }}
+.row.hl {{ background: #fff3ea; }}
+.dchip {{ flex: none; display: grid; place-items: center; width: 13mm; padding: 1mm 0 1.1mm; border-radius: 2.6mm; line-height: 1; }}
+.dchip b {{ font: 600 14pt/1 'Cormorant Garamond', serif; }}
+.dchip i {{ font: normal 500 5.2pt/1 'Poppins', sans-serif; letter-spacing: .04em; margin-top: .6mm; opacity: .9; }}
+.ricon {{ flex: none; width: 9.5mm; height: 9.5mm; }}
+.ricon .ico {{ width: 100%; height: 100%; }}
+.rtxt {{ flex: 1; display: flex; flex-direction: column; text-align: left; }}
+.rname {{ font: 600 12.5pt/1.15 'Cormorant Garamond', serif; color: #1f4e6b; }}
+.rtag {{ font-size: 7pt; line-height: 1.3; color: #5d6d7e; }}
+.rbadge {{ flex: none; padding: .8mm 2.4mm; border-radius: 99mm; font-size: 5.8pt; letter-spacing: .08em; text-transform: uppercase; color: #fff;
+          background: linear-gradient(90deg, #ef7d57, #f4a261); }}
+a {{ color: inherit; text-decoration: none; }}
+.lnk {{ text-decoration: underline; text-decoration-color: rgba(42,127,143,.55); text-underline-offset: .7mm; }}
 
 /* ---------- page 4: venue & travel (mint and sky) ---------- */
 .p4 {{ color: #1d3b53; background: radial-gradient(ellipse at 50% 38%, #f7fffc 0%, #e4f6f1 56%, #d3ebf4 100%); }}
@@ -205,8 +218,9 @@ body {{ font-family: 'Poppins', sans-serif; color: #2c3e50; font-variant-numeric
 .venue .ev-k {{ color: #2a7f8f; }}
 .venue .ev-t {{ color: #1f4e6b; font-size: 18pt; }}
 .venue .addr {{ margin: 1mm 0 0; font-size: 8.4pt; line-height: 1.45; }}
+.venue .maplink {{ display: block; margin-top: 2mm; font-size: 7.4pt; font-weight: 500; color: #1f6f8b; }}
 .venue .chip {{ display: inline-block; margin-top: 2.5mm; padding: 1mm 3mm; border-radius: 99mm; font-size: 7pt; color: #fff; background: #e76f51; }}
-.qrbox {{ flex: none; width: 27mm; text-align: center; }}
+.qrbox {{ display: block; flex: none; width: 27mm; text-align: center; }}
 .qr {{ display: block; width: 27mm; height: 27mm; border-radius: 2mm; }}
 .qrbox span {{ display: block; margin-top: 1mm; font-size: 6.4pt; letter-spacing: .08em; text-transform: uppercase; color: #2a7f8f; }}
 .travel {{ display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin: 5mm 12mm 0; position: relative; z-index: 2; }}
@@ -245,7 +259,7 @@ def page1():
     <svg class="nm" viewBox="0 0 400 120" role="img" aria-label="Bulbul"><text x="200" y="90" text-anchor="middle" font-family="Great Vibes, cursive" font-size="102" fill="url(#gold)">Bulbul</text></svg>
     <p class="married">are getting married</p>
     <img class="flourish" src="{ASSETS}flourish.svg" alt="">
-    <p class="when">FEBRUARY 2027</p>
+    <p class="when">16 FEBRUARY 2027</p>
     <p class="where">Makdon · Ujjain · Madhya Pradesh</p>
   </div>
   <p class="tag">#ROHITWEDSBULBUL</p>
@@ -281,6 +295,26 @@ def page2():
 </section>'''
 
 
+SCHEDULE = ["mandap-chhaya", "ghar-vivah", "shubh-lagna", "sangeet", "ashirwad-samaroh"]   # 14-18 Feb
+HIGHLIGHT = {"shubh-lagna": "The wedding", "ashirwad-samaroh": "Reception"}
+
+
+def schedule_rows():
+    rows = []
+    for slug in SCHEDULE:
+        ev = B.by_slug(slug)
+        d, t = B.d_of(ev), B.THEMES[slug]
+        icon_vars = f"--ac:{t['ac']};--ac2:{t['ac2']};--soft:{t['soft']};--t3:{t['t3']}"
+        tag = f'<span class="rbadge">{HIGHLIGHT[slug]}</span>' if slug in HIGHLIGHT else ""
+        rows.append(f'''<li class="row{' hl' if slug in HIGHLIGHT else ''}">
+      <span class="dchip" style="background:linear-gradient(160deg,{t['t1']},{t['t2']});color:{t['hink']}"><b>{d.day}</b><i>{d:%b} · {d:%a}</i></span>
+      <span class="ricon" style="{icon_vars}">{B.icon_svg(ev["icon"])}</span>
+      <span class="rtxt"><span class="rname">{B.E(ev["en"])}</span><span class="rtag">{B.E(ev["tag_en"])}</span></span>
+      {tag}
+    </li>''')
+    return "\n    ".join(rows)
+
+
 def page3():
     return f'''
 <section class="page p3">
@@ -292,17 +326,10 @@ def page3():
     <h2>The Celebrations</h2>
     <p class="sub">join us as two hearts become one</p>
   </div>
-  <div class="card wed">
-    <div style="{THEME_LAGNA}">{B.icon_svg("havan")}</div>
-    <div>
-      <p class="ev-k">The Wedding</p>
-      <p class="ev-t">Shubh Lagna</p>
-      <p class="ev-h">the sacred pheras</p>
-      <p class="ev-d">Tuesday, 16 February 2027</p>
-    </div>
-  </div>
+  <ol class="card sched">
+    {schedule_rows()}
+  </ol>
   <div class="card rec">
-    <span class="ribbon">You are invited</span>
     <div class="top">
       <div style="{THEME_THALI}">{B.icon_svg("thali")}</div>
       <div>
@@ -314,11 +341,10 @@ def page3():
     <ul class="facts">
       <li><span class="fi">{B.CAL_SVG}</span><span><b>Thursday, 18 February 2027</b></span></li>
       <li><span class="fi">{B.CLOCK_SVG}</span><span>4:00 PM onwards</span></li>
-      <li><span class="fi">{B.PIN_SVG}</span><span>{GARDEN['en']}<br>District Ujjain, Madhya Pradesh</span></li>
+      <li><span class="fi">{B.PIN_SVG}</span><span><a class="lnk" href="{GARDEN['link']}">{GARDEN['en']}</a><br>District Ujjain, Madhya Pradesh</span></li>
       <li><span class="fi">{B.DRESS_SVG}</span><span>Dress code: wear what you like</span></li>
     </ul>
   </div>
-  <p class="foot">We would be delighted to have you with us<br>for the reception and dinner.</p>
 </section>'''
 
 
@@ -337,8 +363,9 @@ def page4():
       <p class="ev-t">Shri Vaidev Garden</p>
       <p class="addr">Makdon, District Ujjain<br>Madhya Pradesh, India</p>
       <span class="chip">Thu, 18 Feb · 4:00 PM onwards</span>
+      <a class="maplink lnk" href="{GARDEN['link']}">Open in Google Maps ↗</a>
     </div>
-    <div class="qrbox">{qr_svg(MAP_URL, "#0b3b33")}<span>Scan for map</span></div>
+    <a class="qrbox" href="{MAP_URL}">{qr_svg(MAP_URL, "#0b3b33")}<span>Scan or tap for map</span></a>
   </div>
   <div class="travel">
     <div class="tv"><span class="fi">{B.PLANE_SVG}</span><p class="tv-k">By Air</p>
@@ -347,10 +374,10 @@ def page4():
       <p class="tv-v">Makdon is about<br>2 hours from Ujjain by bus</p></div>
   </div>
   <div class="card web">
-    <div class="qrbox">{qr_svg("https://" + SITE)}<span>Scan to open</span></div>
+    <a class="qrbox" href="https://{SITE}">{qr_svg("https://" + SITE)}<span>Scan or tap to open</span></a>
     <div class="wt">
       <p class="ev-k">Wedding website</p>
-      <p class="url">{SITE}</p>
+      <p class="url"><a class="lnk" href="https://{SITE}">{SITE}</a></p>
       <p class="note">Directions, live updates and the photo album after the wedding.</p>
     </div>
   </div>

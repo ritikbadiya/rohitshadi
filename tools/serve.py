@@ -14,7 +14,8 @@ Local preview server for the wedding site, reachable from any phone on the same 
 - Saving tools/build.py rebuilds the site; saving any CSS, JS, HTML or asset file is picked up too.
 - Open pages reload by themselves after every change (a tiny script is added to pages served here,
   never to the files themselves), so the phone always shows the latest version.
-- Nothing is cached, and private files (PATRIKA.pdf, print/, .git) are never served.
+- Nothing is cached, and private files (PATRIKA.pdf, .git) are never served.
+- The office PDF: http://<address>:8000/print/Rohit-Bulbul-Wedding-Invitation.pdf
 Stop it with Ctrl+C.
 """
 import functools
@@ -31,8 +32,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD = os.path.join(ROOT, "tools", "build.py")
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
 
-# Not served on the network: the printed patrika, the office PDF folder and git internals.
-BLOCKED = ("/.git", "/print", "/patrika", "/__pycache__", "/tools/__pycache__")
+# Not served on the network: the printed patrika (phone numbers, family lists) and git internals.
+# The office invitation in print/ is served, to check it on the phone:
+# http://<address>:8000/print/Rohit-Bulbul-Wedding-Invitation.pdf
+BLOCKED = ("/.git", "/patrika", "/__pycache__", "/tools/__pycache__")
 WATCH_SKIP = {".git", "print", "__pycache__", ".claude"}
 
 RELOAD_JS = b"""<script>/* live reload (local preview only) */
