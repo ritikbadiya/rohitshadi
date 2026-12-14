@@ -11,7 +11,7 @@ What a guest sees, top to bottom:
 2. **Hero:** names, the two main dates, and a live countdown to the next ceremony. The countdown starts
    with **शुभारंभ** on 8 February (`NEXT_PRELUDE`), then माता पूजन and the rest.
 3. **निमंत्रण:** the patrika text, with photos and both families' lineage.
-4. **Album:** a photo gallery (tap a photo to enlarge it). It shows dummy photos for now.
+4. **Album:** the couple's photos: one big photo, then five more (tap one to enlarge it).
 5. **कार्यक्रम:** all nine ceremonies. **Tap a panel to open it; opening one closes the others, so only
    one is open at a time.** It shows the date, tithi, place (with a "मैप देखें" link) and
    dress code. शुभलग्न also has the baraat plan.
@@ -56,9 +56,12 @@ the sacred lines (श्री गणेशाय नमः and the two shlokas)
 Common edits in `tools/build.py`:
 - **Helpline numbers:** edit `CONTACTS`, e.g. `dict(name="नाम", en="Name", phone="98XXXXXXXX")` (`role` is
   optional). Each entry gets a call icon and a WhatsApp icon. Note that the numbers are public.
-- **Real photos:** overwrite the files in `assets/photos/` and keep the same names: `rohit.jpg` and
-  `bulbul.jpg` (square), `couple.jpg`, and `gallery-1.jpg` … `gallery-6.jpg`. Captions go in `GALLERY`.
-  Then rebuild. Phone photos are large, so resize them to about 1200 px wide first.
+- **Photos** live in `assets/photos/` as web-sized copies (about 1300 px, no metadata):
+  `rohit.jpg` / `bulbul.jpg` (square, face-centred: the invitation portraits), `cover.jpg` (the arch photo
+  on the opening screen), `couple.jpg` (the big Album photo; landscape works best) and `gallery-1.jpg` …
+  `gallery-5.jpg`. To swap one, overwrite it with the same name. `GALLERY` sets captions and, optionally,
+  which part of a photo stays in view when a tile crops it. The full-size originals stay in `images/`,
+  which is not uploaded.
 - **After the wedding:** paste the Google Photos / Drive album link into `ALBUM_URL`. The "coming soon"
   card then becomes an "एल्बम देखें" button.
 - **Dress code:** edit `DRESS`. **Baraat timings:** `BARAAT`.

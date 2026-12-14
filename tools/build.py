@@ -188,8 +188,17 @@ MULTI_PAGE = False
 # --- Photos: replace these files with real photos (keep the same names) ---------------------
 # Groom/bride work best square; `python tools/build.py --placeholders` only creates missing files.
 PHOTOS = {"groom": "assets/photos/rohit.jpg", "bride": "assets/photos/bulbul.jpg"}
-COUPLE_PHOTO = "assets/photos/couple.jpg"
-GALLERY = [(f"assets/photos/gallery-{i}.jpg", "") for i in range(1, 7)]   # (file, caption)
+COUPLE_PHOTO = "assets/photos/couple.jpg"      # the big first photo of the Album (landscape works best)
+COUPLE_POS = "66% 50%"                        # which part stays in view when the tile crops it
+COVER_PHOTO = "assets/photos/cover.jpg"       # the arch photo on the opening screen
+# (file, caption[, focus]) – focus is the CSS object-position kept in view in the cropped tile
+GALLERY = [
+    ("assets/photos/gallery-1.jpg", ""),
+    ("assets/photos/gallery-2.jpg", ""),
+    ("assets/photos/gallery-3.jpg", ""),
+    ("assets/photos/gallery-4.jpg", ""),
+    ("assets/photos/gallery-5.jpg", "", "50% 12%"),
+]
 
 # --- After the wedding: paste the Google Photos / Google Drive album link here --------------
 ALBUM_URL = ""
@@ -730,13 +739,14 @@ def cover_html():
     {deco_top("toran")}
     <div class="cover-content">
       <p class="ganesh hi">ॐ श्री गणेशाय नमः</p>
-      <div class="cover-seal" aria-hidden="true">
-        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#1f6f8b" stroke="#f4a261" stroke-width="3"/>
+      <figure class="cover-photo">
+        <img src="{COVER_PHOTO}" alt="रोहित संग बुलबुल" fetchpriority="high">
+        <span class="cover-seal" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#1f6f8b" stroke="#f4a261" stroke-width="3"/>
           <circle cx="60" cy="60" r="47" fill="none" stroke="#ffd9bc" stroke-width="1.5" stroke-dasharray="3 4"/>
           <text x="38" y="74" text-anchor="middle" font-family="Great Vibes, cursive" font-size="44" fill="#fff4e6">R</text>
           <text x="84" y="74" text-anchor="middle" font-family="Great Vibes, cursive" font-size="44" fill="#fff4e6">B</text>
-          <path d="M60 70C52 64 53 56 57.5 56C59 56 60 57.5 60 58.5C60 57.5 61 56 62.5 56C67 56 68 64 60 70Z" fill="#fb923c"/></svg>
-      </div>
+          <path d="M60 70C52 64 53 56 57.5 56C59 56 60 57.5 60 58.5C60 57.5 61 56 62.5 56C67 56 68 64 60 70Z" fill="#fb923c"/></svg></span>
+      </figure>
       <p class="mangal hd">{T("मंगल परिणय", "The Wedding of")}</p>
       <p class="cover-names hd">{T("रोहित <span>संग</span> बुलबुल", "Rohit <span>&amp;</span> Bulbul", raw=True)}</p>
       <p class="cover-sub hi">{T("आप सपरिवार सादर आमंत्रित हैं", "You and your family are warmly invited")}</p>
@@ -748,12 +758,13 @@ def cover_html():
 
 
 def gallery_html():
-    items = [(COUPLE_PHOTO, "रोहित संग बुलबुल")] + list(GALLERY)
+    items = [(COUPLE_PHOTO, "रोहित संग बुलबुल", COUPLE_POS)] + list(GALLERY)
     tiles = []
-    for i, (src, cap) in enumerate(items):
+    for i, (src, cap, *focus) in enumerate(items):
+        pos = f' style="object-position:{focus[0]}"' if focus else ""
         cls = "g-item g-main rv-zoom" if i == 0 else "g-item rv-zoom"
         tiles.append(f'''<button class="{cls} reveal" type="button" data-lb="{i}" data-src="{src}" data-cap="{E(cap)}">
-            <img src="{src}" alt="{E(cap) or 'तस्वीर'}" loading="lazy">
+            <img src="{src}" alt="{E(cap) or 'रोहित संग बुलबुल'}" loading="lazy"{pos}>
             {f'<span class="g-cap hi">{T(cap, "Rohit & Bulbul") if cap == "रोहित संग बुलबुल" else E(cap)}</span>' if cap else ''}
           </button>''')
     return f'''
@@ -1380,7 +1391,7 @@ def make_placeholders(force=False):
              (COUPLE_PHOTO, 1000, 1000, "mandap-chhaya", "couple", "", "रोहित संग बुलबुल")]
     looks = [("mehndi", "hand"), ("sangeet", "dholak"), ("haldi", "haldi"), ("shubh-lagna", "havan"),
              ("mandap-chhaya", "mandap"), ("ashirwad-samaroh", "thali")]
-    for i, (src, _) in enumerate(GALLERY):
+    for i, (src, *_) in enumerate(GALLERY):
         theme, icon = looks[i % len(looks)]
         specs.append((src, 800, 1000, theme, "icon", icon, "यादगार पल"))
     tmp = tempfile.mkdtemp()

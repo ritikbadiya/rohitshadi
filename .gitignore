@@ -2,3 +2,6 @@
 PATRIKA.pdf
 *.pdf
 __pycache__/
+
+# original full-size photos; the site uses the web copies in assets/photos/
+images/
