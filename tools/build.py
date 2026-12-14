@@ -200,7 +200,7 @@ MUSIC = "assets/music/shehnai.wav"
 # --- Helpline: tap-to-call + WhatsApp icons. Placeholder cards show while this is empty. ------
 # These numbers are public on the site. Optional: role="वर के भाई".
 CONTACTS = [
-    dict(name="चंद्र प्रकाश बढ़िया", en="Chandra Prakash Badiya", phone="7999360391"),
+    dict(name="चंद्रप्रकाश बढ़िया", en="Chandraprakash Badiya", phone="7999360391"),
     dict(name="राहुल बढ़िया", en="Rahul Badiya", phone="9752848898"),
     dict(name="रोहित बढ़िया", en="Rohit Badiya", phone="9589271324"),
 ]
