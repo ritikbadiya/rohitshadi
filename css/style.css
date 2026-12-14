@@ -709,7 +709,7 @@ a.ev-place:hover .ev-map { text-decoration-thickness: 2px; }
 
 /* ---------------------------------------------------- HOME family */
 .family { background: var(--lav); }
-.family-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+.family-grid { display: grid; grid-template-columns: 1fr; gap: 18px; max-width: 480px; margin: 0 auto; }
 .fam-card {
   padding: 1.6rem 1.4rem;
   text-align: center;
@@ -722,8 +722,6 @@ a.ev-place:hover .ev-map { text-decoration-thickness: 2px; }
 .sender + .sender { margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed rgba(167, 139, 250, .5); }
 .sender p { margin: 0; font-size: 1.05rem; line-height: 1.8; }
 .sender .sender-place { color: var(--gold-dark); font-size: .93rem; }
-.manuhar { display: flex; flex-direction: column; justify-content: center; background: linear-gradient(160deg, #fff7e6, #fdebd3); }
-.couplet { margin: 0; font-size: 1.15rem; line-height: 2; color: var(--maroon); }
 
 /* ---------------------------------------------------- HOME save the date */
 .save {
@@ -994,7 +992,6 @@ a.ev-place:hover .ev-map { text-decoration-thickness: 2px; }
   .venue-grid:not(.single) .venue-info { text-align: left; }
   .venue-grid:not(.single) .vi-actions { justify-content: flex-start; }
   .map-frame iframe { height: 400px; }
-  .family-grid { grid-template-columns: 1fr 1fr; }
   .tr-name { display: block; }
   .dgrid-2 { grid-template-columns: repeat(2, 1fr); }
   .dgrid-3 { grid-template-columns: repeat(3, 1fr); }

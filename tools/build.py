@@ -980,14 +980,9 @@ def build_home():
       <div class="container narrow">
         <h2 class="section-title reveal rv-blur"><span class="hi">स्नेह निमंत्रण</span>With love from the family</h2>
         <div class="family-grid">
-          <div class="fam-card reveal rv-left">
+          <div class="fam-card reveal rv-zoom">
             <h3 class="hd">प्रेषक</h3>
             {senders}
-          </div>
-          <div class="fam-card manuhar reveal rv-right">
-            <h3 class="hd">बाल मनुहार</h3>
-            <p class="couplet hi">शिकायतें हमें मंजूर नहीं, ना कोई बहाना होगा,<br>
-              हमारी खुशियों के अवसर पर जरूर – जरूर आना होगा।</p>
           </div>
         </div>
       </div>

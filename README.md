@@ -17,7 +17,7 @@ What a guest sees, top to bottom:
    dress code. शुभलग्न also has the baraat plan.
 6. **स्थल:** आशीर्वाद समारोह at श्री वैदेव गार्डन, with a "रास्ता देखें" (directions) button.
 7. **संपर्क:** helpline for प्रकाश, राहुल and रोहित बढ़िया, with call and WhatsApp icons.
-8. **प्रेषक / बाल मनुहार**, the **फ़ोटो और वीडियो** album (coming soon), and **save the date**: one
+8. **प्रेषक**, the **फ़ोटो और वीडियो** album (coming soon), and **save the date**: one
    "कैलेंडर में जोड़ें" button for आशीर्वाद समारोह (Google Calendar, or Apple Calendar on iPhone/Mac) plus sharing.
 
 Each section expands from a card to full width as you reach it, and its content (titles, photos, cards)
