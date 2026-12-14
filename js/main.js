@@ -7,7 +7,7 @@
   var EVENTS = window.WEDDING_EVENTS || [];
   // the hero's next-ceremony box starts with the prelude (शुभारंभ), then the ceremonies
   var NEXT_LIST = (window.NEXT_PRELUDE || []).concat(EVENTS);
-  var SITE_URL = window.SITE_URL || 'https://rohitshadi.badiya.in/';
+  var SITE_URL = window.SITE_URL || 'https://rohitwedsbulbul.badiya.in/';
   var DAY = 86400000;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasIO = 'IntersectionObserver' in window;

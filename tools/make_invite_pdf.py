@@ -26,7 +26,7 @@ ROOT = B.ROOT
 OUT = os.path.join(ROOT, "print", "Rohit-Bulbul-Wedding-Invitation.pdf")
 ASSETS = "file:///" + ROOT.replace("\\", "/").replace(" ", "%20") + "/assets/"
 
-SITE = "rohitshadi.badiya.in"
+SITE = "rohitwedsbulbul.badiya.in"
 GARDEN = B.PLACES["garden"]
 MAP_URL = f"https://www.google.com/maps?q={GARDEN['lat']},{GARDEN['lng']}"   # same pin as the patrika's QR
 

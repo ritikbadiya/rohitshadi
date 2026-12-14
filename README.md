@@ -2,7 +2,7 @@
 
 The मंगल परिणय wedding website: **one page**, built from the patrika.
 
-Planned address: **https://rohitshadi.badiya.in**
+Address: **https://rohitwedsbulbul.badiya.in**
 
 What a guest sees, top to bottom:
 1. **Opening cover:** tapping "निमंत्रण खोलें" opens the invitation (the two doors slide apart) and starts
@@ -103,7 +103,7 @@ the terminal (or the Claude session that started it) closes. Stop it yourself wi
 
 ---
 
-## Deployment: GitHub Pages at rohitshadi.badiya.in (free)
+## Deployment: GitHub Pages at rohitwedsbulbul.badiya.in (free)
 
 - Repo: <https://github.com/ritikbadiya/rohitshadi> (public, branch `main`)
 - DNS for `badiya.in` is at **GoDaddy**. The existing `badiya.in` site comes from the
@@ -111,13 +111,13 @@ the terminal (or the Claude session that started it) closes. Stop it yourself wi
 
 1. **Turn on Pages:** in the repo, go to **Settings → Pages**, choose **Deploy from a branch**, then
    branch `main` and folder `/ (root)`, and **Save**.
-2. **Custom domain:** the same screen should show `rohitshadi.badiya.in` (from the `CNAME` file).
+2. **Custom domain:** the same screen should show `rohitwedsbulbul.badiya.in` (from the `CNAME` file).
    If it's empty, type it in and **Save**.
 3. **GoDaddy DNS:** go to My Products → `badiya.in` → **DNS** → **Add New Record**:
 
    | Type  | Name         | Value                    | TTL    |
    |-------|--------------|--------------------------|--------|
-   | CNAME | `rohitshadi` | `ritikbadiya.github.io`  | 1 Hour |
+   | CNAME | `rohitwedsbulbul` | `ritikbadiya.github.io`  | 1 Hour |
 
    Don't change the existing `@` A records or the `www` CNAME; those serve the current badiya.in site.
 4. Wait for GitHub's Pages screen to say *DNS check successful* (usually 10–60 minutes), then tick
