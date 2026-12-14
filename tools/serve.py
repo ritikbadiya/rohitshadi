@@ -2,8 +2,13 @@
 """
 Local preview server for the wedding site, reachable from any phone on the same Wi-Fi.
 
-    python tools/serve.py            # then open the printed http://192.168.x.x:8000 on the phone
+    python tools/serve.py            # then open the printed address on the phone
     python tools/serve.py 8080       # another port
+
+- Phone address that never changes: http://<computer-name>.local:8000/ (printed at start). It works
+  on any Wi-Fi as long as the phone can look up ".local" names (iPhone, most newer Android phones).
+- Otherwise use the numeric address. It changes when the laptop joins another network, so open
+  http://localhost:8000/__qr on the laptop and scan the QR code with the phone instead of typing.
 
 - Saving tools/build.py rebuilds the site; saving any CSS, JS, HTML or asset file is picked up too.
 - Open pages reload by themselves after every change (a tiny script is added to pages served here,
@@ -41,6 +46,7 @@ RELOAD_JS = b"""<script>/* live reload (local preview only) */
 </script>"""
 
 version = str(time.time())
+HOST_URL = f"http://{socket.gethostname().lower()}.local:{PORT}/"
 
 
 def lan_ip():
@@ -53,6 +59,36 @@ def lan_ip():
         return "127.0.0.1"
     finally:
         s.close()
+
+
+def qr_svg(text):
+    try:
+        import cv2
+    except ImportError:
+        return ""
+    enc = cv2.QRCodeEncoder.create() if hasattr(cv2.QRCodeEncoder, "create") else cv2.QRCodeEncoder_create()
+    m = enc.encode(text)
+    n = m.shape[0]
+    path = "".join(f"M{x} {y}h1v1h-1z" for y in range(n) for x in range(n) if m[y, x] == 0)
+    return (f'<svg viewBox="-2 -2 {n + 4} {n + 4}" shape-rendering="crispEdges"><rect x="-2" y="-2" width="{n + 4}" '
+            f'height="{n + 4}" fill="#fff"/><path d="{path}" fill="#1d3b53"/></svg>')
+
+
+def qr_page():
+    """Open on the laptop, scan with the phone: no typing the address."""
+    ip_url = f"http://{lan_ip()}:{PORT}/"
+    cards = "".join(f'<figure>{qr_svg(u)}<figcaption>{label}<br><b>{u}</b></figcaption></figure>'
+                    for label, u in (("Same Wi-Fi, today's address", ip_url), ("Name that never changes", HOST_URL)))
+    return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Open on your phone</title><style>
+body{{margin:0;font:16px/1.5 system-ui,sans-serif;color:#1d3b53;background:linear-gradient(160deg,#fff1e6,#e6f4fb);text-align:center}}
+h1{{font-weight:600;margin:28px 0 4px}} p{{margin:0 0 20px;color:#5d6d7e}}
+main{{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;padding:0 16px 32px}}
+figure{{margin:0;padding:18px;background:#fff;border-radius:20px;box-shadow:0 10px 30px rgba(31,78,107,.12)}}
+svg{{display:block;width:260px;height:260px}} figcaption{{margin-top:10px;font-size:14px}}
+</style></head><body><h1>Scan with your phone camera</h1>
+<p>Phone and laptop on the same Wi-Fi. If the first code doesn't open, use the second.</p>
+<main>{cards}</main></body></html>""".encode()
 
 
 def rebuild():
@@ -82,8 +118,14 @@ def snapshot():
 def watch():
     global version
     last = snapshot()
+    ip, ticks = lan_ip(), 0
     while True:
         time.sleep(0.6)
+        ticks += 1
+        if ticks % 8 == 0 and lan_ip() != ip:      # the laptop joined another network
+            ip = lan_ip()
+            print(time.strftime("%H:%M:%S"), f"new network: phone address is now http://{ip}:{PORT}/"
+                  f"  (or {HOST_URL}; QR at http://localhost:{PORT}/__qr)", flush=True)
         now = snapshot()
         if now == last:
             continue
@@ -108,6 +150,14 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         path = urllib.parse.unquote(self.path.split("?", 1)[0].split("#", 1)[0])
+        if path == "/__qr":
+            body = qr_page()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if path == "/__version":
             body = version.encode()
             self.send_response(200)
@@ -141,7 +191,10 @@ def main():
     server = http.server.ThreadingHTTPServer(("0.0.0.0", PORT), handler)
     threading.Thread(target=watch, daemon=True).start()
     ip = lan_ip()
-    print(f"Serving {ROOT}\n  on this computer: http://localhost:{PORT}/\n  on your phone:    http://{ip}:{PORT}/"
+    print(f"Serving {ROOT}\n  on this computer: http://localhost:{PORT}/"
+          f"\n  on your phone:    {HOST_URL}   (name that never changes)"
+          f"\n               or:  http://{ip}:{PORT}/   (changes with the network)"
+          f"\n  QR code to scan:  http://localhost:{PORT}/__qr"
           f"\n(same Wi-Fi; pages reload by themselves after each change. Ctrl+C stops.)", flush=True)
     try:
         server.serve_forever()

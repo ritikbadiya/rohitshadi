@@ -72,13 +72,20 @@ To preview, double-click `index.html`. The map and fonts need an internet connec
 ## Preview on your phone while editing
 
 ```bash
-python tools/serve.py        # prints e.g. http://192.168.31.110:8000/ — open that on a phone on the same Wi-Fi
+python tools/serve.py
 ```
+
+On a phone on the same Wi-Fi, open **http://ritikbadiya.local:8000/** (the laptop's name, so it stays the
+same on every network; bookmark it). If a phone can't open `.local` names, use the numeric address the
+server prints instead. That one changes when the laptop joins another network, so rather than typing it,
+open http://localhost:8000/__qr on the laptop and scan the QR code with the phone camera. The server
+also prints the new address when the network changes.
 
 Saving `tools/build.py` rebuilds the site automatically, and any open page (phone or computer) reloads
 by itself after every change, so you never need to run the build or refresh by hand. `PATRIKA.pdf`,
 `print/` and `.git` are not served. The first time, Windows asks whether Python may accept connections:
-allow it, or the phone can't connect. Stop the server with Ctrl+C.
+allow it, or the phone can't connect. The server keeps running across Wi-Fi changes; it stops only when
+the terminal (or the Claude session that started it) closes. Stop it yourself with Ctrl+C.
 
 ## Privacy
 - The long family lists from the patrika (दर्शनाभिलाषी, मामा पक्ष, ननिहाल पक्ष …) are **left off** the site on
