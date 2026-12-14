@@ -75,11 +75,12 @@ To preview, double-click `index.html`. The map and fonts need an internet connec
 python tools/serve.py
 ```
 
-On a phone on the same Wi-Fi, open **http://ritikbadiya.local:8000/** (the laptop's name, so it stays the
-same on every network; bookmark it). If a phone can't open `.local` names, use the numeric address the
-server prints instead. That one changes when the laptop joins another network, so rather than typing it,
-open http://localhost:8000/__qr on the laptop and scan the QR code with the phone camera. The server
-also prints the new address when the network changes.
+On a phone on the same Wi-Fi, open the numeric address the server prints, e.g. **http://192.168.31.111:8000/**.
+To keep it the same on the home Wi-Fi, reserve that address for the laptop in the router (DHCP reservation /
+"bind IP and MAC"), then bookmark it. On another network the address changes: instead of typing it, open
+http://localhost:8000/__qr on the laptop and scan the QR code with the phone camera. The server also prints
+the new address when the network changes. (`http://ritikbadiya.local:8000/` works too, but only on phones
+that can look up `.local` names, such as iPhones; many Android phones can't.)
 
 Saving `tools/build.py` rebuilds the site automatically, and any open page (phone or computer) reloads
 by itself after every change, so you never need to run the build or refresh by hand. `PATRIKA.pdf`,

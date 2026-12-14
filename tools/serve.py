@@ -5,10 +5,11 @@ Local preview server for the wedding site, reachable from any phone on the same 
     python tools/serve.py            # then open the printed address on the phone
     python tools/serve.py 8080       # another port
 
-- Phone address that never changes: http://<computer-name>.local:8000/ (printed at start). It works
-  on any Wi-Fi as long as the phone can look up ".local" names (iPhone, most newer Android phones).
-- Otherwise use the numeric address. It changes when the laptop joins another network, so open
-  http://localhost:8000/__qr on the laptop and scan the QR code with the phone instead of typing.
+- On the phone open the numeric address (http://192.168.x.x:8000/). To keep it the same on your home
+  Wi-Fi, reserve it for this laptop in the router (DHCP reservation). On another network it changes:
+  open http://localhost:8000/__qr on the laptop and scan the QR code with the phone instead of typing.
+- http://<computer-name>.local:8000/ also works, but only on phones that can look up ".local" names
+  (iPhone; many Android phones can't).
 
 - Saving tools/build.py rebuilds the site; saving any CSS, JS, HTML or asset file is picked up too.
 - Open pages reload by themselves after every change (a tiny script is added to pages served here,
@@ -78,7 +79,7 @@ def qr_page():
     """Open on the laptop, scan with the phone: no typing the address."""
     ip_url = f"http://{lan_ip()}:{PORT}/"
     cards = "".join(f'<figure>{qr_svg(u)}<figcaption>{label}<br><b>{u}</b></figcaption></figure>'
-                    for label, u in (("Same Wi-Fi, today's address", ip_url), ("Name that never changes", HOST_URL)))
+                    for label, u in (("Same Wi-Fi, current address", ip_url), ("By name (iPhone / some phones)", HOST_URL)))
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Open on your phone</title><style>
 body{{margin:0;font:16px/1.5 system-ui,sans-serif;color:#1d3b53;background:linear-gradient(160deg,#fff1e6,#e6f4fb);text-align:center}}
@@ -192,8 +193,8 @@ def main():
     threading.Thread(target=watch, daemon=True).start()
     ip = lan_ip()
     print(f"Serving {ROOT}\n  on this computer: http://localhost:{PORT}/"
-          f"\n  on your phone:    {HOST_URL}   (name that never changes)"
-          f"\n               or:  http://{ip}:{PORT}/   (changes with the network)"
+          f"\n  on your phone:    http://{ip}:{PORT}/   (changes with the network)"
+          f"\n               or:  {HOST_URL}   (only phones that support .local names, e.g. iPhone)"
           f"\n  QR code to scan:  http://localhost:{PORT}/__qr"
           f"\n(same Wi-Fi; pages reload by themselves after each change. Ctrl+C stops.)", flush=True)
     try:
