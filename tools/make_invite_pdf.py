@@ -290,7 +290,7 @@ def page2():
     <p class="close">Your presence and good wishes will make<br>our celebration complete.</p>
     <span class="pill">RECEPTION &amp; DINNER · THURSDAY, 18 FEBRUARY 2027</span>
     <p class="with">With love,</p>
-    <p class="fam">The Badiya &amp; Patidar Families</p>
+    <p class="fam">The Badiya Family</p>
   </div>
 </section>'''
 
