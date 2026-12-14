@@ -1073,8 +1073,10 @@ body { overflow-x: clip; }
   overflow: hidden;
   transition: transform 1.4s cubic-bezier(.7, 0, .2, 1);
 }
-.cover-l { left: 0; background: radial-gradient(ellipse at 100% 45%, var(--t1), var(--t2) 60%, var(--t3)); border-right: 2px solid rgba(242, 164, 109, .6); }
-.cover-r { right: 0; background: radial-gradient(ellipse at 0% 45%, var(--t1), var(--t2) 60%, var(--t3)); border-left: 2px solid rgba(242, 164, 109, .6); }
+/* The two halves overlap by 1% and both centre their glow and mandala on the exact middle of the
+   screen (0.99% of a 50.5% half = 0.5% of the screen), so closed they read as one seamless surface. */
+.cover-l { left: 0; background: radial-gradient(ellipse at 99.01% 45%, var(--t1), var(--t2) 60%, var(--t3)); }
+.cover-r { right: 0; background: radial-gradient(ellipse at .99% 45%, var(--t1), var(--t2) 60%, var(--t3)); }
 .cover-door::after {
   content: "";
   position: absolute;
@@ -1086,8 +1088,8 @@ body { overflow-x: clip; }
           mask: url(../assets/mandala.svg) center / contain no-repeat;
   opacity: .15;
 }
-.cover-l::after { right: 0; transform: translate(50%, -50%); }
-.cover-r::after { left: 0; transform: translate(-50%, -50%); }
+.cover-l::after { right: .99%; transform: translate(50%, -50%); }
+.cover-r::after { left: .99%; transform: translate(-50%, -50%); }
 .cover .deco-top, .cover-content { transition: opacity .5s ease, transform .6s ease; }
 .cover-content { position: relative; z-index: 3; padding: 90px 22px 76px; }   /* bottom kept clear of the language switch */
 .cover-seal svg { width: 118px; height: 118px; margin: .4rem auto .2rem; filter: drop-shadow(0 10px 24px rgba(31, 78, 107, .3)); animation: float 4.5s ease-in-out infinite; }
