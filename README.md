@@ -90,10 +90,16 @@ the new address when the network changes. (`http://ritikbadiya.local:8000/` work
 that can look up `.local` names, such as iPhones; many Android phones can't.)
 
 Saving `tools/build.py` rebuilds the site automatically, and any open page (phone or computer) reloads
-by itself after every change, so you never need to run the build or refresh by hand. `PATRIKA.pdf`,
-`print/` and `.git` are not served. The first time, Windows asks whether Python may accept connections:
+by itself after every change, so you never need to run the build or refresh by hand. `PATRIKA.pdf` and
+`.git` are not served. The first time, Windows asks whether Python may accept connections:
 allow it, or the phone can't connect. The server keeps running across Wi-Fi changes; it stops only when
 the terminal (or the Claude session that started it) closes. Stop it yourself with Ctrl+C.
+
+## Office invitation (PDF)
+`python tools/make_invite_pdf.py` writes `print/Rohit-Bulbul-Wedding-Invitation.pdf`: a 4-page English invitation
+for colleagues (reception details, the 14–18 Feb schedule, venue map and website QR codes, all tappable). It is
+committed, so it is also online at https://rohitwedsbulbul.badiya.in/print/Rohit-Bulbul-Wedding-Invitation.pdf.
+Run the command again after any change and commit the new PDF.
 
 ## Privacy
 - The long family lists from the patrika (दर्शनाभिलाषी, मामा पक्ष, ननिहाल पक्ष …) are **left off** the site on

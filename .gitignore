@@ -1,6 +1,8 @@
 # The printed patrika has phone numbers and full family lists: keep it off the public site
 PATRIKA.pdf
 *.pdf
+# ...except the office invitation, which is meant to be shared (public on GitHub and the site)
+!print/*.pdf
 __pycache__/
 
 # original full-size photos; the site uses the web copies in assets/photos/
