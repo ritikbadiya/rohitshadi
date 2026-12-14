@@ -8,9 +8,9 @@ What a guest sees, top to bottom:
 1. **Opening cover:** tapping "निमंत्रण खोलें" opens the invitation (the two doors slide apart) and starts
    the shehnai music. It shows once per visit. The 🎵 button at the bottom right turns the music on or
    off, and the site remembers the choice.
-2. **Hero:** names, the two main dates, and a live countdown to the next ceremony.
-3. **निमंत्रण:** the patrika text, with photos and both families' lineage. A **हिंदी / English** switch
-   swaps the text in place.
+2. **Hero:** names, the two main dates, and a live countdown to the next ceremony. The countdown starts
+   with **शुभारंभ** on 8 February (`NEXT_PRELUDE`), then माता पूजन and the rest.
+3. **निमंत्रण:** the patrika text, with photos and both families' lineage.
 4. **Album:** a photo gallery (tap a photo to enlarge it). It shows dummy photos for now.
 5. **कार्यक्रम:** all nine ceremonies. **Tap a panel to open it; opening one closes the others, so only
    one is open at a time.** It shows the date, tithi, place (with a "मैप देखें" link) and
@@ -48,6 +48,10 @@ python tools/build.py --images         # re-renders the WhatsApp preview image (
 
 Don't edit `index.html`, `css/themes.css` or `js/events-data.js` by hand. The next build overwrites
 them. Shared styles are in `css/style.css`, and the live behaviour is in `js/main.js`.
+
+**हिंदी / English:** the switch at the bottom left changes the whole site in place, and the site remembers
+the choice. Every text is written in both languages in `tools/build.py` with `T("हिंदी", "English")`;
+the sacred lines (श्री गणेशाय नमः and the two shlokas) stay in Devanagari in both.
 
 Common edits in `tools/build.py`:
 - **Helpline numbers:** edit `CONTACTS`, e.g. `dict(name="नाम", en="Name", phone="98XXXXXXXX")` (`role` is

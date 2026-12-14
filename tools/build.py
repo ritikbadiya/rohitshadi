@@ -19,6 +19,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import re
 import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -50,7 +51,9 @@ BRIDE = {
 # Sender block (प्रेषक) from the patrika, shown as one group of equals
 SENDERS = [
     (["प. अनोखीलाल बढ़िया", "प. मनोहरलाल बढ़िया", "प. कमलकिशोर बढ़िया", "प. कैलाशचंद्र बढ़िया"],
-     "निवासी – माकड़ोन, जिला उज्जैन (म.प्र.)"),
+     "निवासी – माकड़ोन, जिला उज्जैन (म.प्र.)",
+     ["Shri Anokhilal Badiya", "Shri Manoharlal Badiya", "Shri Kamalkishor Badiya", "Shri Kailashchandra Badiya"],
+     "Makdon, District Ujjain (MP)"),
 ]
 
 PLACES = {
@@ -154,7 +157,7 @@ EVENTS = [
                   "मिलकर इस खुशी को गीत-संगीत के साथ मनाएगा।",
          about_en="Dholak beats, folk songs and dancing: an evening when the whole family celebrates together."),
     dict(slug="ashirwad-samaroh", hi="आशीर्वाद समारोह एवं स्वरुचिभोज", hi_short="आशीर्वाद समारोह",
-         en="Ashirwad Samaroh", tag_en="Blessing ceremony & dinner",
+         en="Ashirwad Samaroh", en_full="Ashirwad Samaroh & Dinner", tag_en="Blessing ceremony & dinner",
          emoji="🙏", date="2027-02-18", tithi=None, place="garden",
          time="16:00", cal_end="21:00", time_hi="शाम 04:00 बजे से आपके आगमन तक", time_en="From 4:00 PM onwards", og_time="शाम 4 बजे से",
          icon="thali", fx="sparkles", fx_colors="#f3d78f,#ffe9a8,#e9c46a,#fff6d8", top="lights",
@@ -167,6 +170,13 @@ EVENTS = [
                  "Kunwasi invitation: please come with the kunwasi at 1:00 PM on Thursday, "
                  "18 February."),
                 ("मामेरा प्रथा बंद है।", "Note: the mamera custom is discontinued.")]),
+]
+
+# The hero's "next ceremony" countdown starts with this, then follows EVENTS. It is not a ceremony
+# card, not on the timeline and not in the calendar files.
+NEXT_PRELUDE = [
+    dict(slug="shubharambh", hi="शुभारंभ", en="Shubharambh", en_long="The celebrations begin",
+         date="2027-02-08", place="home"),
 ]
 
 MAIN_SLUG = "ashirwad-samaroh"
@@ -200,7 +210,8 @@ CONTACTS = [
 BARAAT = dict(assemble_time="सुबह 06:30", assemble_time_en="6:30 AM", assemble_place="home",
               depart_time="सुबह 07:00", depart_time_en="7:00 AM", destination="लसूड़िया कुलमी (बाँध)",
               transport_hi="बारातियों के लिए बस/कार की व्यवस्था की गई है।",
-              transport_en="Bus/car transport has been arranged for the baraatis.")
+              transport_en="Bus/car transport has been arranged for the baraatis.",
+              destination_en="towards Lasudiya Kulmi (Bandh)")
 
 # Dress code / colour theme for each ceremony (suggested; edit freely)
 DRESS = {
@@ -243,6 +254,23 @@ def ms(d, hhmm="00:00"):
 
 def page_of(ev):
     return f"{ev['slug']}.html"
+
+
+def T(hi, en, cls="", raw=False):
+    """The same text in Hindi and English; the site's हिंदी / English switch shows one of them."""
+    if not raw:
+        hi, en = E(hi), E(en)
+    c = f" {cls}" if cls else ""
+    return f'<span class="l-hi{c}">{hi}</span><span class="l-en{c}" lang="en">{en}</span>'
+
+
+def tithi_en(t):
+    """'मिती माघ, सुदी 3' -> 'Magh, Shukla 3' (सुदी = the bright half of the lunar month)."""
+    m = re.search(r"सुदी\s*(\d+)", t or "")
+    return f"Magh, Shukla {m.group(1)}" if m else ""
+
+
+WEEKDAYS_EN_SHORT = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 
 def short_hi(ev):
@@ -500,17 +528,17 @@ def head(title, desc, path, og_image, theme_color):
   <link href="{FONTS}" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/themes.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js');try{{if(localStorage.getItem('lang')==='en'){{document.documentElement.classList.add('lang-en');document.documentElement.lang='en'}}}}catch(e){{}}</script>
 </head>
 '''
 
 
 def countdown(target, cls="countdown", extra=""):
     return f'''<div class="{cls}" data-target="{target}"{extra}>
-          <div class="cd-box"><span class="cd-num" data-unit="days">--</span><span class="cd-label">दिन</span></div>
-          <div class="cd-box"><span class="cd-num" data-unit="hours">--</span><span class="cd-label">घंटे</span></div>
-          <div class="cd-box"><span class="cd-num" data-unit="minutes">--</span><span class="cd-label">मिनट</span></div>
-          <div class="cd-box"><span class="cd-num" data-unit="seconds">--</span><span class="cd-label">सेकंड</span></div>
+          <div class="cd-box"><span class="cd-num" data-unit="days">--</span><span class="cd-label">{T("दिन", "Days")}</span></div>
+          <div class="cd-box"><span class="cd-num" data-unit="hours">--</span><span class="cd-label">{T("घंटे", "Hours")}</span></div>
+          <div class="cd-box"><span class="cd-num" data-unit="minutes">--</span><span class="cd-label">{T("मिनट", "Min")}</span></div>
+          <div class="cd-box"><span class="cd-num" data-unit="seconds">--</span><span class="cd-label">{T("सेकंड", "Sec")}</span></div>
         </div>'''
 
 
@@ -528,20 +556,33 @@ CAL_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><
 LINK_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10.6 13.4a1 1 0 0 1 0-1.4l3.4-3.4a3 3 0 1 1 4.2 4.2l-2 2-1.4-1.4 2-2a1 1 0 0 0-1.4-1.4L12 13.4a1 1 0 0 1-1.4 0zm2.8-2.8a1 1 0 0 1 0 1.4L10 15.4a3 3 0 1 1-4.2-4.2l2-2 1.4 1.4-2 2a1 1 0 0 0 1.4 1.4l3.4-3.4a1 1 0 0 1 1.4 0z"/></svg>')
 
 
-def share_buttons(text, path, ghost_cls="btn-ghost"):
-    return f'''<a class="btn btn-wa" data-share-wa data-text="{E(text)}" data-path="{path}" href="{E(wa_href(text, path))}" target="_blank" rel="noopener">{WA_SVG}WhatsApp पर भेजें</a>
-          <button class="btn {ghost_cls}" type="button" data-copy data-path="{path}">{LINK_SVG}लिंक कॉपी करें</button>'''
+def share_text_home_en():
+    main = by_slug(MAIN_SLUG)
+    wed = by_slug(WEDDING_SLUG)
+    return "\n".join([
+        "🙏 Wedding of Rohit & Bulbul",
+        f"🔥 Shubh Lagna (wedding): {date_en(d_of(wed))}",
+        f"🌼 Ashirwad Samaroh & dinner: {date_en(d_of(main))}, {main['time_en']}",
+        f"📍 {PLACES['garden']['en']}, {PLACES['garden']['sub_en']}",
+        "You and your family are warmly invited.",
+    ])
+
+
+def share_buttons(text, path, ghost_cls="btn-ghost", text_en=""):
+    en_attr = f' data-text-en="{E(text_en)}"' if text_en else ""
+    return f'''<a class="btn btn-wa" data-share-wa data-text="{E(text)}"{en_attr} data-path="{path}" href="{E(wa_href(text, path))}" target="_blank" rel="noopener">{WA_SVG}{T("WhatsApp पर भेजें", "Share on WhatsApp")}</a>
+          <button class="btn {ghost_cls}" type="button" data-copy data-path="{path}">{LINK_SVG}{T("लिंक कॉपी करें", "Copy link")}</button>'''
 
 
 def footer():
-    return '''
+    return f'''
   <footer class="footer">
     <div class="footer-mandala" aria-hidden="true"></div>
-    <p class="footer-mangal hd reveal">मंगल परिणय</p>
+    <p class="footer-mangal hd reveal">{T("मंगल परिणय", "The Wedding")}</p>
     <p class="footer-names reveal rv-zoom">Rohit <span class="amp">&amp;</span> Bulbul</p>
     <p class="hashtag reveal">#RohitWedsBulbul</p>
-    <p class="hi footer-hi reveal">दर्शनाभिलाषी – समस्त बढ़िया परिवार, मेवासा एवं माकड़ोन</p>
-    <p class="footer-small reveal">09 – 18 फरवरी 2027 &nbsp;·&nbsp; माकड़ोन, जिला उज्जैन (म.प्र.)</p>
+    <p class="hi footer-hi reveal">{T("दर्शनाभिलाषी – समस्त बढ़िया परिवार, मेवासा एवं माकड़ोन", "With love, the whole Badiya family, Mewasa & Makdon")}</p>
+    <p class="footer-small reveal">{T("09 – 18 फरवरी 2027 &nbsp;·&nbsp; माकड़ोन, जिला उज्जैन (म.प्र.)", "9 – 18 February 2027 &nbsp;·&nbsp; Makdon, District Ujjain (MP)", raw=True)}</p>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -612,26 +653,27 @@ def lineage_en_html(person):
 
 def place_link_html(p):
     if p.get("link"):
-        return (f'<a href="{p["link"]}" target="_blank" rel="noopener">{E(p["hi"])}</a>'
-                f'<span class="cf-sub">{E(p["sub_hi"])} · <a href="{p["link"]}" target="_blank" rel="noopener">मैप देखें ↗</a></span>')
-    return f'{E(p["hi"])}<span class="cf-sub">{E(p["sub_hi"])}</span>'
+        return (f'<a href="{p["link"]}" target="_blank" rel="noopener">{T(p["hi"], p["en"])}</a>'
+                f'<span class="cf-sub">{T(p["sub_hi"], p["sub_en"])} · <a href="{p["link"]}" target="_blank" rel="noopener">'
+                f'{T("मैप देखें ↗", "View map ↗")}</a></span>')
+    return f'{T(p["hi"], p["en"])}<span class="cf-sub">{T(p["sub_hi"], p["sub_en"])}</span>'
 
 
 def baraat_html():
     b = BARAAT
     home = PLACES[b["assemble_place"]]
     return f'''<div class="baraat">
-              <p class="baraat-title hd">बारात कार्यक्रम <span>· Baraat plan</span></p>
+              <p class="baraat-title hd">{T("बारात कार्यक्रम", "Baraat plan")} <span class="l-hi">· Baraat plan</span></p>
               <ol class="steps">
-                <li><span class="st-time">{E(b["assemble_time"])}</span><span class="st-what hi">बारातियों का एकत्रीकरण</span>
-                  <span class="st-where hi"><a href="{home["link"]}" target="_blank" rel="noopener">{E(home["hi"])} ↗</a></span></li>
-                <li><span class="st-time">{E(b["depart_time"])}</span><span class="st-what hi">बारात प्रस्थान</span>
-                  <span class="st-where hi">{E(b["destination"])} की ओर</span></li>
-                <li><span class="st-time">🔥</span><span class="st-what hi">शुभलग्न एवं फेरे</span>
-                  <span class="st-where hi">{E(PLACES["bride_home"]["hi"])}</span></li>
+                <li><span class="st-time">{T(b["assemble_time"], b["assemble_time_en"])}</span><span class="st-what hi">{T("बारातियों का एकत्रीकरण", "Baraatis gather")}</span>
+                  <span class="st-where hi"><a href="{home["link"]}" target="_blank" rel="noopener">{T(home["hi"], home["en"])} ↗</a></span></li>
+                <li><span class="st-time">{T(b["depart_time"], b["depart_time_en"])}</span><span class="st-what hi">{T("बारात प्रस्थान", "Baraat departs")}</span>
+                  <span class="st-where hi">{T(b["destination"] + " की ओर", b["destination_en"])}</span></li>
+                <li><span class="st-time">🔥</span><span class="st-what hi">{T("शुभलग्न एवं फेरे", "Shubh Lagna & pheras")}</span>
+                  <span class="st-where hi">{T(PLACES["bride_home"]["hi"], PLACES["bride_home"]["en"])}</span></li>
               </ol>
-              <p class="baraat-note hi">{CAR_SVG}{E(b["transport_hi"])}</p>
-              <p class="baraat-en">Assemble at {E(b["assemble_time_en"])} at the family home, Makdon; the baraat leaves at {E(b["depart_time_en"])}. {E(b["transport_en"])}</p>
+              <p class="baraat-note hi">{CAR_SVG}{T(b["transport_hi"], b["transport_en"])}</p>
+              <p class="baraat-en l-hi">Assemble at {E(b["assemble_time_en"])} at the family home, Makdon; the baraat leaves at {E(b["depart_time_en"])}. {E(b["transport_en"])}</p>
             </div>'''
 
 
@@ -639,22 +681,22 @@ def ceremony_panel(ev, i):
     d = d_of(ev)
     p = place_of(ev)
     slug = ev["slug"]
-    facts = [f'''<li class="cf"><span class="cf-ico">{CAL_SVG}</span><span class="cf-k hi">दिनांक</span>
-                <span class="cf-v hi">{E(date_hi(d))}{f'<span class="cf-sub">{E(ev["tithi"])}</span>' if ev.get("tithi") else ""}</span></li>''']
+    facts = [f'''<li class="cf"><span class="cf-ico">{CAL_SVG}</span><span class="cf-k hi">{T("दिनांक", "Date")}</span>
+                <span class="cf-v hi">{T(date_hi(d), date_en(d))}{f'<span class="cf-sub">{T(ev["tithi"], tithi_en(ev["tithi"]))}</span>' if ev.get("tithi") else ""}</span></li>''']
     if ev.get("time_hi"):
-        facts.append(f'''<li class="cf"><span class="cf-ico">{CLOCK_SVG}</span><span class="cf-k hi">समय</span>
-                <span class="cf-v hi">{E(ev["time_hi"])}<span class="cf-sub">{E(ev["time_en"])}</span></span></li>''')
-    facts.append(f'''<li class="cf"><span class="cf-ico">{PIN_SVG}</span><span class="cf-k hi">स्थान</span>
+        facts.append(f'''<li class="cf"><span class="cf-ico">{CLOCK_SVG}</span><span class="cf-k hi">{T("समय", "Time")}</span>
+                <span class="cf-v hi">{T(ev["time_hi"], ev["time_en"])}<span class="cf-sub l-hi">{E(ev["time_en"])}</span></span></li>''')
+    facts.append(f'''<li class="cf"><span class="cf-ico">{PIN_SVG}</span><span class="cf-k hi">{T("स्थान", "Place")}</span>
                 <span class="cf-v hi">{place_link_html(p)}</span></li>''')
     dress = DRESS.get(slug)
     if dress:
         sw = "".join(f'<i style="background:{c}"></i>' for c in dress["colors"])
-        facts.append(f'''<li class="cf cf-dress"><span class="cf-ico">{DRESS_SVG}</span><span class="cf-k hi">वेशभूषा</span>
-                <span class="cf-v hi"><span class="sw" aria-hidden="true">{sw}</span>{E(dress["hi"])}<span class="cf-sub">{E(dress["en"])}</span></span></li>''')
+        facts.append(f'''<li class="cf cf-dress"><span class="cf-ico">{DRESS_SVG}</span><span class="cf-k hi">{T("वेशभूषा", "Dress code")}</span>
+                <span class="cf-v hi"><span class="sw" aria-hidden="true">{sw}</span>{T(dress["hi"], dress["en"])}<span class="cf-sub l-hi">{E(dress["en"])}</span></span></li>''')
     shown = ev.get("notes", [])
     if slug == MAIN_SLUG:
         shown = shown[1:]   # the कुँवासी note is shown once, in the venue section
-    notes = "".join(f'<div class="cp-note"><p class="hi">{E(hi)}</p><p class="cp-note-en">{E(en)}</p></div>'
+    notes = "".join(f'<div class="cp-note"><p class="hi l-hi">{E(hi)}</p><p class="cp-note-en">{E(en)}</p></div>'
                     for hi, en in shown)
     actions = []
     if MULTI_PAGE:
@@ -665,16 +707,16 @@ def ceremony_panel(ev, i):
           <button class="cp-head" type="button" aria-expanded="false" aria-controls="cpb-{slug}">
             <span class="cp-num">{i:02d}</span>
             {icon_svg(ev['icon'], 'ico cp-ico')}
-            <span class="cp-titles"><span class="cp-hi hd">{E(short_hi(ev))}</span><span class="cp-en">{E(ev['en'])}</span></span>
-            <span class="cp-when"><span class="cp-day">{d.day}</span><span class="cp-mon hi">{MONTHS_HI[d.month - 1]}</span><span class="cp-wd hi">{WEEKDAYS_HI[d.weekday()]}</span><span class="cp-chev" aria-hidden="true"></span></span>
+            <span class="cp-titles"><span class="cp-hi hd">{T(short_hi(ev), ev['en'])}</span><span class="cp-en l-hi">{E(ev['en'])}</span></span>
+            <span class="cp-when"><span class="cp-day">{d.day}</span><span class="cp-mon hi">{T(MONTHS_HI[d.month - 1], d.strftime('%b'))}</span><span class="cp-wd hi">{T(WEEKDAYS_HI[d.weekday()], WEEKDAYS_EN_SHORT[d.weekday()])}</span><span class="cp-chev" aria-hidden="true"></span></span>
             <span class="badge" data-badge></span>
           </button>
           <div class="cp-body" id="cpb-{slug}">
             <div class="cp-inner">
-              {f'<p class="cp-full hd">{E(ev["hi"])}</p>' if short_hi(ev) != ev["hi"] else ""}
+              {f'<p class="cp-full hd">{T(ev["hi"], ev.get("en_full", ev["en"]))}</p>' if short_hi(ev) != ev["hi"] else ""}
               <p class="cp-tag">{E(ev['tag_en'])}</p>
-              <p class="cp-about hi">{E(ev['about_hi'])}</p>
-              <p class="cp-about-en">{E(ev['about_en'])}</p>
+              <p class="cp-about hi">{T(ev['about_hi'], ev['about_en'])}</p>
+              <p class="cp-about-en l-hi">{E(ev['about_en'])}</p>
               <ul class="cp-facts">
                 {"".join(facts)}
               </ul>
@@ -701,12 +743,12 @@ def cover_html():
           <text x="84" y="74" text-anchor="middle" font-family="Great Vibes, cursive" font-size="44" fill="#fff4e6">B</text>
           <path d="M60 70C52 64 53 56 57.5 56C59 56 60 57.5 60 58.5C60 57.5 61 56 62.5 56C67 56 68 64 60 70Z" fill="#fb923c"/></svg>
       </div>
-      <p class="mangal hd">मंगल परिणय</p>
-      <p class="cover-names hd">रोहित <span>संग</span> बुलबुल</p>
-      <p class="cover-sub hi">आप सपरिवार सादर आमंत्रित हैं</p>
+      <p class="mangal hd">{T("मंगल परिणय", "The Wedding of")}</p>
+      <p class="cover-names hd">{T("रोहित <span>संग</span> बुलबुल", "Rohit <span>&amp;</span> Bulbul", raw=True)}</p>
+      <p class="cover-sub hi">{T("आप सपरिवार सादर आमंत्रित हैं", "You and your family are warmly invited")}</p>
       <button class="btn btn-accent cover-open" id="open-invite" type="button"
-        onclick="if(!window.__openInvite){{document.getElementById('cover').remove();}}">💌 निमंत्रण खोलें</button>
-      <p class="cover-hint">{NOTE_SVG} संगीत के साथ · Tap to open</p>
+        onclick="if(!window.__openInvite){{document.getElementById('cover').remove();}}">💌 {T("निमंत्रण खोलें", "Open the invitation")}</button>
+      <p class="cover-hint">{NOTE_SVG} {T("संगीत के साथ · Tap to open", "With music · Tap to open")}</p>
     </div>
   </div>'''
 
@@ -718,7 +760,7 @@ def gallery_html():
         cls = "g-item g-main rv-zoom" if i == 0 else "g-item rv-zoom"
         tiles.append(f'''<button class="{cls} reveal" type="button" data-lb="{i}" data-src="{src}" data-cap="{E(cap)}">
             <img src="{src}" alt="{E(cap) or 'तस्वीर'}" loading="lazy">
-            {f'<span class="g-cap hi">{E(cap)}</span>' if cap else ''}
+            {f'<span class="g-cap hi">{T(cap, "Rohit & Bulbul") if cap == "रोहित संग बुलबुल" else E(cap)}</span>' if cap else ''}
           </button>''')
     return f'''
     <section class="section gallery xp" id="gallery">
@@ -753,12 +795,12 @@ def contact_html():
             cls, initial, pretty = "ct ct-placeholder", "?", "+91 XXXXX XXXXX"
         side = ("rv-left", "", "rv-right")[i % 3]
         cards.append(f'''<div class="{cls} reveal {side}"><span class="ct-avatar">{E(initial)}</span>
-            <div class="ct-text"><p class="ct-name hd">{name}</p>{role}<p class="ct-phone">{pretty}</p></div>
+            <div class="ct-text"><p class="ct-name hd">{T(c["name"], c.get("en") or c["name"])}</p>{role}<p class="ct-phone">{pretty}</p></div>
             <div class="ct-btns">{btns}</div></div>''')
     return f'''
     <section class="section contact xp" id="contact">
       <div class="container">
-        <h2 class="section-title sm reveal rv-blur"><span class="hi">संपर्क / हेल्पलाइन</span>Need Help?</h2>
+        <h2 class="section-title sm reveal rv-blur"><span class="hi l-hi">संपर्क / हेल्पलाइन</span><span class="kick-en l-en">Helpline</span>Need Help?</h2>
         <div class="ct-grid">{"".join(cards)}</div>
       </div>
     </section>'''
@@ -766,19 +808,19 @@ def contact_html():
 
 def album_html():
     if ALBUM_URL:
-        body = (f'<p class="al-v hi">विवाह की सभी यादें — फ़ोटो और वीडियो</p>'
-                f'<a class="btn btn-accent" href="{ALBUM_URL}" target="_blank" rel="noopener">{CAMERA_SVG}एल्बम देखें</a>')
+        body = (f'<p class="al-v hi">{T("विवाह की सभी यादें — फ़ोटो और वीडियो", "All the wedding memories: photos & videos")}</p>'
+                f'<a class="btn btn-accent" href="{ALBUM_URL}" target="_blank" rel="noopener">{CAMERA_SVG}{T("एल्बम देखें", "View album")}</a>')
     else:
-        body = ('<p class="al-v hi">विवाह के बाद सभी फ़ोटो और वीडियो यहीं देख सकेंगे।</p>'
-                '<p class="al-en">After the wedding, all photos &amp; videos will be shared right here.</p>'
-                '<span class="al-soon hd">जल्द आ रहा है · Coming soon</span>')
+        body = (f'<p class="al-v hi">{T("विवाह के बाद सभी फ़ोटो और वीडियो यहीं देख सकेंगे।", "After the wedding, all photos & videos will be shared right here.")}</p>'
+                '<p class="al-en l-hi">After the wedding, all photos &amp; videos will be shared right here.</p>'
+                f'<span class="al-soon hd">{T("जल्द आ रहा है · Coming soon", "Coming soon")}</span>')
     return f'''
     <section class="section album xp" id="album">
       <div class="container narrow">
         <div class="al-card reveal rv-zoom">
           <div class="al-film" aria-hidden="true"></div>
           <span class="al-ico">{CAMERA_SVG}</span>
-          <h2 class="al-title"><span class="hd">फ़ोटो और वीडियो</span>Photos &amp; Videos</h2>
+          <h2 class="al-title"><span class="hd l-hi">फ़ोटो और वीडियो</span>Photos &amp; Videos</h2>
           {body}
         </div>
       </div>
@@ -787,6 +829,9 @@ def album_html():
 
 def music_html():
     return f'''
+  <button class="lang-switch" id="lang-switch" type="button" aria-pressed="false" aria-label="English / हिंदी">
+    <span class="ls-opt ls-hi">हिंदी</span><span class="ls-opt ls-en">English</span>
+  </button>
   <audio id="bg-music" src="{MUSIC}" loop preload="none"></audio>
   <button class="music-btn" id="music-btn" type="button" aria-pressed="false" aria-label="संगीत चालू / बंद करें" hidden>
     {NOTE_SVG}<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -804,15 +849,16 @@ def build_home():
     wed = by_slug(WEDDING_SLUG)
     garden = PLACES["garden"]
     home = PLACES["home"]
-    first = EVENTS[0]
+    first = (NEXT_PRELUDE or EVENTS)[0]
     track = "".join(
         f'<li data-ev="{e["slug"]}" class="theme-{e["slug"]}"><a href="{link_of(e)}" title="{E(e["hi"])} – {E(date_hi(d_of(e)))}">'
-        f'<span class="tr-dot"></span><span class="tr-day">{d_of(e).day}</span><span class="tr-name hi">{E(short_hi(e))}</span></a></li>'
+        f'<span class="tr-dot"></span><span class="tr-day">{d_of(e).day}</span><span class="tr-name hi">{T(short_hi(e), e["en"])}</span></a></li>'
         for e in EVENTS)
     panels = "\n        ".join(ceremony_panel(e, i + 1) for i, e in enumerate(EVENTS))
     senders = "".join(
-        f'<div class="sender"><p class="hi">{"<br>".join(E(n) for n in names)}</p><p class="sender-place hi">{E(place)}</p></div>'
-        for names, place in SENDERS)
+        f'<div class="sender"><p class="hi">{T("<br>".join(E(n) for n in names), "<br>".join(E(n) for n in names_en), raw=True)}</p>'
+        f'<p class="sender-place hi">{T(place, place_en)}</p></div>'
+        for names, place, names_en, place_en in SENDERS)
 
     out = head(
         "रोहित संग बुलबुल · Rohit weds Bulbul · मंगल परिणय 2027",
@@ -829,40 +875,40 @@ def build_home():
 
     <div class="hero-inner">
       <p class="ganesh hi">ॐ श्री गणेशाय नमः</p>
-      <p class="mangal hd">मंगल परिणय</p>
+      <p class="mangal hd">{T("मंगल परिणय", "The Wedding of")}</p>
       <h1 class="names">
         <span class="name">Rohit</span>
         <span class="weds">weds</span>
         <span class="name">Bulbul</span>
       </h1>
-      <p class="names-hi hd">रोहित <span>संग</span> बुलबुल</p>
+      <p class="names-hi hd l-hi">रोहित <span>संग</span> बुलबुल</p>
 
       <img class="divider" src="assets/flourish.svg" alt="" aria-hidden="true">
 
       <div class="key-dates">
         <a class="kd theme-{wed['slug']}" href="{link_of(wed)}">
-          <span class="kd-label hd">शुभलग्न</span>
-          <span class="kd-date">{d_of(wed).day} फरवरी 2027</span>
-          <span class="kd-sub hi">{WEEKDAYS_HI[d_of(wed).weekday()]} · बारात सुबह 7 बजे</span>
+          <span class="kd-label hd">{T("शुभलग्न", "The Wedding")}</span>
+          <span class="kd-date">{T(f"{d_of(wed).day} फरवरी 2027", f"{d_of(wed).day} February 2027")}</span>
+          <span class="kd-sub hi">{T(f"{WEEKDAYS_HI[d_of(wed).weekday()]} · बारात सुबह 7 बजे", f"{d_of(wed).strftime('%A')} · Baraat 7 AM")}</span>
         </a>
         <a class="kd theme-{main['slug']}" href="{link_of(main)}">
-          <span class="kd-label hd">आशीर्वाद समारोह</span>
-          <span class="kd-date">{d_of(main).day} फरवरी 2027</span>
-          <span class="kd-sub hi">{WEEKDAYS_HI[d_of(main).weekday()]} · शाम 4 बजे से</span>
+          <span class="kd-label hd">{T("आशीर्वाद समारोह", "Reception")}</span>
+          <span class="kd-date">{T(f"{d_of(main).day} फरवरी 2027", f"{d_of(main).day} February 2027")}</span>
+          <span class="kd-sub hi">{T(f"{WEEKDAYS_HI[d_of(main).weekday()]} · शाम 4 बजे से", f"{d_of(main).strftime('%A')} · from 4 PM")}</span>
         </a>
       </div>
 
       <div class="next" id="next-event">
-        <p class="next-label"><span class="hi">अगला कार्यक्रम</span> · Next ceremony</p>
-        <a class="next-name hd" href="{link_of(first)}" data-next-link>{E(first['hi'])}</a>
-        <p class="next-date hi" data-next-date>{E(date_hi(d_of(first)))}</p>
+        <p class="next-label">{T('<span class="hi">अगला कार्यक्रम</span> · Next ceremony', "Next ceremony", raw=True)}</p>
+        <a class="next-name hd" href="{link_of(first) if first in EVENTS else '#ceremonies'}" data-next-link>{T(first['hi'], first['en'])}</a>
+        <p class="next-date hi" data-next-date>{T(date_hi(d_of(first)), date_en(d_of(first)))}</p>
         {countdown(ms(d_of(first), first.get('time') or '00:00'), extra=' data-next-countdown')}
         <p class="next-msg" data-next-msg hidden></p>
       </div>
 
       <div class="hero-actions">
-        <a class="btn btn-accent" href="#ceremonies">सभी कार्यक्रम देखें</a>
-        <a class="btn btn-ghost" href="#venue">स्थल · Venue</a>
+        <a class="btn btn-accent" href="#ceremonies">{T("सभी कार्यक्रम देखें", "See all ceremonies")}</a>
+        <a class="btn btn-ghost" href="#venue">{T("स्थल · Venue", "Venue")}</a>
       </div>
     </div>
 
@@ -876,11 +922,6 @@ def build_home():
         <div class="invite-card reveal rv-zoom">
           <p class="small-ganesh hi reveal">श्री गणेशाय नमः</p>
           <p class="shloka hi reveal">विघ्न हरण मंगल करण, गौरी पुत्र गणेश।<br>प्रथम निमंत्रण आपको, ब्रह्मा विष्णु महेश॥</p>
-
-          <input class="lang-input" type="checkbox" id="lang-en" role="switch" aria-label="Read in English">
-          <label class="lang-toggle reveal" for="lang-en">
-            <span class="lt-opt lt-hi hi">हिंदी</span><span class="lt-opt lt-en">English</span>
-          </label>
 
           <div class="ic-body">
             <h2 class="section-title reveal rv-blur">
@@ -936,19 +977,19 @@ def build_home():
     <section class="section ceremonies xp" id="ceremonies">
       <div class="container">
         <p class="shloka hi reveal">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</p>
-        <h2 class="section-title reveal rv-blur"><span class="hi">वैवाहिक मांगलिक कार्यक्रम</span>The Ceremonies</h2>
+        <h2 class="section-title reveal rv-blur"><span class="hi l-hi">वैवाहिक मांगलिक कार्यक्रम</span><span class="kick-en l-en">Nine days of celebration</span>The Ceremonies</h2>
 
         <ol class="track reveal" aria-label="उत्सव यात्रा">
           <li class="track-line" aria-hidden="true"><span></span></li>
           {track}
         </ol>
-        <p class="cp-hint hi reveal">पूरी जानकारी के लिए किसी भी कार्यक्रम पर टैप करें · Tap a ceremony to see the details</p>
+        <p class="cp-hint hi reveal">{T("पूरी जानकारी के लिए किसी भी कार्यक्रम पर टैप करें · Tap a ceremony to see the details", "Tap a ceremony to see the details")}</p>
 
         <div class="cp-list">
         {panels}
         </div>
 
-        <p class="mamera hi reveal">( मामेरा प्रथा बंद है )</p>
+        <p class="mamera hi reveal">{T("( मामेरा प्रथा बंद है )", "( The mamera custom is discontinued )")}</p>
       </div>
     </section>
 
@@ -956,19 +997,19 @@ def build_home():
     <section class="section venue xp theme-home" id="venue">
       {deco_top("lights")}
       <div class="container">
-        <h2 class="section-title light reveal rv-blur"><span class="hi">कार्यक्रम स्थल</span>{E(main['hi'])}</h2>
+        <h2 class="section-title light reveal rv-blur"><span class="hi l-hi">कार्यक्रम स्थल</span><span class="kick-en l-en">The venue</span>{T(main['hi'], main['en_full'])}</h2>
 
         <div class="venue-grid single">
           <div class="venue-info reveal rv-zoom">
-            <p class="vi-date hd">{E(date_hi(d_of(main)))}</p>
-            <p class="vi-time hi">{E(main['time_hi'])}</p>
-            <h3 class="hd">{E(garden['hi'])}</h3>
-            <p class="vi-sub hi">{E(garden['sub_hi'])}</p>
-            <p class="vi-en">{E(garden['en'])}, {E(garden['sub_en'])}</p>
+            <p class="vi-date hd">{T(date_hi(d_of(main)), date_en(d_of(main)))}</p>
+            <p class="vi-time hi">{T(main['time_hi'], main['time_en'])}</p>
+            <h3 class="hd">{T(garden['hi'], garden['en'])}</h3>
+            <p class="vi-sub hi">{T(garden['sub_hi'], garden['sub_en'])}</p>
+            <p class="vi-en l-hi">{E(garden['en'])}, {E(garden['sub_en'])}</p>
             <div class="vi-actions">
-              <a class="btn btn-accent" href="{maps_dir(garden)}" target="_blank" rel="noopener">{PIN_SVG}रास्ता देखें</a>
+              <a class="btn btn-accent" href="{maps_dir(garden)}" target="_blank" rel="noopener">{PIN_SVG}{T("रास्ता देखें", "Get directions")}</a>
             </div>
-            <p class="vi-note hi">{E(main['notes'][0][0])}</p>
+            <p class="vi-note hi">{T(main['notes'][0][0], main['notes'][0][1])}</p>
           </div>
         </div>
       </div>
@@ -978,10 +1019,10 @@ def build_home():
     <!-- ============ FAMILY ============ -->
     <section class="section family xp" id="family">
       <div class="container narrow">
-        <h2 class="section-title reveal rv-blur"><span class="hi">स्नेह निमंत्रण</span>With love from the family</h2>
+        <h2 class="section-title reveal rv-blur"><span class="hi l-hi">स्नेह निमंत्रण</span><span class="kick-en l-en">A warm invitation</span>With love from the family</h2>
         <div class="family-grid">
           <div class="fam-card reveal rv-zoom">
-            <h3 class="hd">प्रेषक</h3>
+            <h3 class="hd">{T("प्रेषक", "Invited by")}</h3>
             {senders}
           </div>
         </div>
@@ -992,14 +1033,14 @@ def build_home():
     <!-- ============ SAVE THE DATE ============ -->
     <section class="section save xp" id="save-the-date">
       <div class="container narrow">
-        <h2 class="section-title light reveal rv-blur"><span class="hi">तारीख याद रखें</span>Save the Date</h2>
-        <p class="save-text reveal">{E(main['hi'])} की तारीख अपने कैलेंडर में जोड़ें और निमंत्रण परिवार व मित्रों के साथ साझा करें।<br>
-          <span class="en-sub">Add the reception to your calendar and share the invitation.</span></p>
+        <h2 class="section-title light reveal rv-blur"><span class="hi l-hi">तारीख याद रखें</span><span class="kick-en l-en">Mark your calendar</span>Save the Date</h2>
+        <p class="save-text reveal">{T(main['hi'] + " की तारीख अपने कैलेंडर में जोड़ें और निमंत्रण परिवार व मित्रों के साथ साझा करें।", "Add the reception to your calendar and share the invitation.")}<br class="l-hi">
+          <span class="en-sub l-hi">Add the reception to your calendar and share the invitation.</span></p>
         <div class="save-actions reveal">
           <!-- Google Calendar link; js/main.js switches it to the .ics file on iPhone, iPad and Mac -->
           <a class="btn btn-accent" href="{E(gcal_link(main))}" data-ics="assets/calendar/{main['slug']}.ics"
-            target="_blank" rel="noopener">{CAL_SVG}कैलेंडर में जोड़ें · आशीर्वाद समारोह</a>
-          {share_buttons(share_text_home(), "")}
+            target="_blank" rel="noopener">{CAL_SVG}{T("कैलेंडर में जोड़ें · आशीर्वाद समारोह", "Add to calendar · Reception")}</a>
+          {share_buttons(share_text_home(), "", text_en=share_text_home_en())}
         </div>
       </div>
     </section>
@@ -1169,13 +1210,23 @@ def build_events_js():
         d = d_of(ev)
         data.append({
             "slug": ev["slug"], "hi": ev["hi"], "short": short_hi(ev), "en": ev["en"], "page": link_of(ev),
-            "dateHi": date_hi(d), "timeHi": ev.get("time_hi"),
+            "dateHi": date_hi(d), "timeHi": ev.get("time_hi"), "dateEn": date_en(d), "timeEn": ev.get("time_en"),
             "start": ms(d, ev.get("time") or "00:00"), "dayStart": ms(d), "dayEnd": ms(d + dt.timedelta(days=1)),
             "hasTime": bool(ev.get("time")),
         })
+    prelude = []
+    for ev in NEXT_PRELUDE:
+        d = d_of(ev)
+        prelude.append({
+            "slug": ev["slug"], "hi": ev["hi"], "en": ev["en"], "page": "#ceremonies",
+            "dateHi": date_hi(d), "timeHi": None, "dateEn": date_en(d), "timeEn": None,
+            "start": ms(d), "dayStart": ms(d), "dayEnd": ms(d + dt.timedelta(days=1)), "hasTime": False,
+        })
     return ("/* Generated by tools/build.py – edit EVENTS there, not here. */\n"
             f"window.SITE_URL = {json.dumps(SITE_URL)};\n"
-            f"window.WEDDING_EVENTS = {json.dumps(data, ensure_ascii=False, indent=2)};\n")
+            f"window.WEDDING_EVENTS = {json.dumps(data, ensure_ascii=False, indent=2)};\n"
+            "/* Shown first in the hero's next-ceremony countdown only (NEXT_PRELUDE in build.py). */\n"
+            f"window.NEXT_PRELUDE = {json.dumps(prelude, ensure_ascii=False, indent=2)};\n")
 
 
 def ics_escape(s):

@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Poppins:wght@300;400;500&family=Tiro+Devanagari+Hindi&family=Yatra+One&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/themes.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('lang')==='en'){document.documentElement.classList.add('lang-en');document.documentElement.lang='en'}}catch(e){}</script>
 </head>
 <body class="home theme-home has-cover">
 
@@ -40,12 +40,12 @@
           <text x="84" y="74" text-anchor="middle" font-family="Great Vibes, cursive" font-size="44" fill="#fff4e6">B</text>
           <path d="M60 70C52 64 53 56 57.5 56C59 56 60 57.5 60 58.5C60 57.5 61 56 62.5 56C67 56 68 64 60 70Z" fill="#fb923c"/></svg>
       </div>
-      <p class="mangal hd">मंगल परिणय</p>
-      <p class="cover-names hd">रोहित <span>संग</span> बुलबुल</p>
-      <p class="cover-sub hi">आप सपरिवार सादर आमंत्रित हैं</p>
+      <p class="mangal hd"><span class="l-hi">मंगल परिणय</span><span class="l-en" lang="en">The Wedding of</span></p>
+      <p class="cover-names hd"><span class="l-hi">रोहित <span>संग</span> बुलबुल</span><span class="l-en" lang="en">Rohit <span>&amp;</span> Bulbul</span></p>
+      <p class="cover-sub hi"><span class="l-hi">आप सपरिवार सादर आमंत्रित हैं</span><span class="l-en" lang="en">You and your family are warmly invited</span></p>
       <button class="btn btn-accent cover-open" id="open-invite" type="button"
-        onclick="if(!window.__openInvite){document.getElementById('cover').remove();}">💌 निमंत्रण खोलें</button>
-      <p class="cover-hint"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg> संगीत के साथ · Tap to open</p>
+        onclick="if(!window.__openInvite){document.getElementById('cover').remove();}">💌 <span class="l-hi">निमंत्रण खोलें</span><span class="l-en" lang="en">Open the invitation</span></button>
+      <p class="cover-hint"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg> <span class="l-hi">संगीत के साथ · Tap to open</span><span class="l-en" lang="en">With music · Tap to open</span></p>
     </div>
   </div>
 
@@ -56,45 +56,45 @@
 
     <div class="hero-inner">
       <p class="ganesh hi">ॐ श्री गणेशाय नमः</p>
-      <p class="mangal hd">मंगल परिणय</p>
+      <p class="mangal hd"><span class="l-hi">मंगल परिणय</span><span class="l-en" lang="en">The Wedding of</span></p>
       <h1 class="names">
         <span class="name">Rohit</span>
         <span class="weds">weds</span>
         <span class="name">Bulbul</span>
       </h1>
-      <p class="names-hi hd">रोहित <span>संग</span> बुलबुल</p>
+      <p class="names-hi hd l-hi">रोहित <span>संग</span> बुलबुल</p>
 
       <img class="divider" src="assets/flourish.svg" alt="" aria-hidden="true">
 
       <div class="key-dates">
         <a class="kd theme-shubh-lagna" href="#c-shubh-lagna">
-          <span class="kd-label hd">शुभलग्न</span>
-          <span class="kd-date">16 फरवरी 2027</span>
-          <span class="kd-sub hi">मंगलवार · बारात सुबह 7 बजे</span>
+          <span class="kd-label hd"><span class="l-hi">शुभलग्न</span><span class="l-en" lang="en">The Wedding</span></span>
+          <span class="kd-date"><span class="l-hi">16 फरवरी 2027</span><span class="l-en" lang="en">16 February 2027</span></span>
+          <span class="kd-sub hi"><span class="l-hi">मंगलवार · बारात सुबह 7 बजे</span><span class="l-en" lang="en">Tuesday · Baraat 7 AM</span></span>
         </a>
         <a class="kd theme-ashirwad-samaroh" href="#c-ashirwad-samaroh">
-          <span class="kd-label hd">आशीर्वाद समारोह</span>
-          <span class="kd-date">18 फरवरी 2027</span>
-          <span class="kd-sub hi">गुरुवार · शाम 4 बजे से</span>
+          <span class="kd-label hd"><span class="l-hi">आशीर्वाद समारोह</span><span class="l-en" lang="en">Reception</span></span>
+          <span class="kd-date"><span class="l-hi">18 फरवरी 2027</span><span class="l-en" lang="en">18 February 2027</span></span>
+          <span class="kd-sub hi"><span class="l-hi">गुरुवार · शाम 4 बजे से</span><span class="l-en" lang="en">Thursday · from 4 PM</span></span>
         </a>
       </div>
 
       <div class="next" id="next-event">
-        <p class="next-label"><span class="hi">अगला कार्यक्रम</span> · Next ceremony</p>
-        <a class="next-name hd" href="#c-mata-poojan" data-next-link>माता पूजन</a>
-        <p class="next-date hi" data-next-date>मंगलवार, 9 फरवरी 2027</p>
-        <div class="countdown" data-target="1802111400000" data-next-countdown>
-          <div class="cd-box"><span class="cd-num" data-unit="days">--</span><span class="cd-label">दिन</span></div>
-          <div class="cd-box"><span class="cd-num" data-unit="hours">--</span><span class="cd-label">घंटे</span></div>
-          <div class="cd-box"><span class="cd-num" data-unit="minutes">--</span><span class="cd-label">मिनट</span></div>
-          <div class="cd-box"><span class="cd-num" data-unit="seconds">--</span><span class="cd-label">सेकंड</span></div>
+        <p class="next-label"><span class="l-hi"><span class="hi">अगला कार्यक्रम</span> · Next ceremony</span><span class="l-en" lang="en">Next ceremony</span></p>
+        <a class="next-name hd" href="#ceremonies" data-next-link><span class="l-hi">शुभारंभ</span><span class="l-en" lang="en">Shubharambh</span></a>
+        <p class="next-date hi" data-next-date><span class="l-hi">सोमवार, 8 फरवरी 2027</span><span class="l-en" lang="en">Monday, 8 February 2027</span></p>
+        <div class="countdown" data-target="1802025000000" data-next-countdown>
+          <div class="cd-box"><span class="cd-num" data-unit="days">--</span><span class="cd-label"><span class="l-hi">दिन</span><span class="l-en" lang="en">Days</span></span></div>
+          <div class="cd-box"><span class="cd-num" data-unit="hours">--</span><span class="cd-label"><span class="l-hi">घंटे</span><span class="l-en" lang="en">Hours</span></span></div>
+          <div class="cd-box"><span class="cd-num" data-unit="minutes">--</span><span class="cd-label"><span class="l-hi">मिनट</span><span class="l-en" lang="en">Min</span></span></div>
+          <div class="cd-box"><span class="cd-num" data-unit="seconds">--</span><span class="cd-label"><span class="l-hi">सेकंड</span><span class="l-en" lang="en">Sec</span></span></div>
         </div>
         <p class="next-msg" data-next-msg hidden></p>
       </div>
 
       <div class="hero-actions">
-        <a class="btn btn-accent" href="#ceremonies">सभी कार्यक्रम देखें</a>
-        <a class="btn btn-ghost" href="#venue">स्थल · Venue</a>
+        <a class="btn btn-accent" href="#ceremonies"><span class="l-hi">सभी कार्यक्रम देखें</span><span class="l-en" lang="en">See all ceremonies</span></a>
+        <a class="btn btn-ghost" href="#venue"><span class="l-hi">स्थल · Venue</span><span class="l-en" lang="en">Venue</span></a>
       </div>
     </div>
 
@@ -108,11 +108,6 @@
         <div class="invite-card reveal rv-zoom">
           <p class="small-ganesh hi reveal">श्री गणेशाय नमः</p>
           <p class="shloka hi reveal">विघ्न हरण मंगल करण, गौरी पुत्र गणेश।<br>प्रथम निमंत्रण आपको, ब्रह्मा विष्णु महेश॥</p>
-
-          <input class="lang-input" type="checkbox" id="lang-en" role="switch" aria-label="Read in English">
-          <label class="lang-toggle reveal" for="lang-en">
-            <span class="lt-opt lt-hi hi">हिंदी</span><span class="lt-opt lt-en">English</span>
-          </label>
 
           <div class="ic-body">
             <h2 class="section-title reveal rv-blur">
@@ -169,7 +164,7 @@
         <div class="g-grid">
           <button class="g-item g-main rv-zoom reveal" type="button" data-lb="0" data-src="assets/photos/couple.jpg" data-cap="रोहित संग बुलबुल">
             <img src="assets/photos/couple.jpg" alt="रोहित संग बुलबुल" loading="lazy">
-            <span class="g-cap hi">रोहित संग बुलबुल</span>
+            <span class="g-cap hi"><span class="l-hi">रोहित संग बुलबुल</span><span class="l-en" lang="en">Rohit &amp; Bulbul</span></span>
           </button><button class="g-item rv-zoom reveal" type="button" data-lb="1" data-src="assets/photos/gallery-1.jpg" data-cap="">
             <img src="assets/photos/gallery-1.jpg" alt="तस्वीर" loading="lazy">
             
@@ -197,13 +192,13 @@
     <section class="section ceremonies xp" id="ceremonies">
       <div class="container">
         <p class="shloka hi reveal">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</p>
-        <h2 class="section-title reveal rv-blur"><span class="hi">वैवाहिक मांगलिक कार्यक्रम</span>The Ceremonies</h2>
+        <h2 class="section-title reveal rv-blur"><span class="hi l-hi">वैवाहिक मांगलिक कार्यक्रम</span><span class="kick-en l-en">Nine days of celebration</span>The Ceremonies</h2>
 
         <ol class="track reveal" aria-label="उत्सव यात्रा">
           <li class="track-line" aria-hidden="true"><span></span></li>
-          <li data-ev="mata-poojan" class="theme-mata-poojan"><a href="#c-mata-poojan" title="माता पूजन – मंगलवार, 9 फरवरी 2027"><span class="tr-dot"></span><span class="tr-day">9</span><span class="tr-name hi">माता पूजन</span></a></li><li data-ev="ganesh-poojan" class="theme-ganesh-poojan"><a href="#c-ganesh-poojan" title="गणेश पूजन – बुधवार, 10 फरवरी 2027"><span class="tr-dot"></span><span class="tr-day">10</span><span class="tr-name hi">गणेश पूजन</span></a></li><li data-ev="haldi" class="theme-haldi"><a href="#c-haldi" title="हल्दी – शुक्रवार, 12 फरवरी 2027"><span class="tr-dot"></span><span class="tr-day">12</span><span class="tr-name hi">हल्दी</span></a></li><li data-ev="mehndi" class="theme-mehndi"><a href="#c-mehndi" title="मेहंदी – शनिवार, 13 फरवरी 2027"><span class="tr-dot"></span><span class="tr-day">13</span><span class="tr-name hi">मेहंदी</span></a></li><li data-ev="mandap-chhaya" class="theme-mandap-chhaya"><a href="#c-mandap-chhaya" title="मण्डप छाया – रविवार, 14 फरवरी 2027"><span class="tr-dot"></span><span class="tr-day">14</span><span class="tr-name hi">मण्डप छाया</span></a></li><li data-ev="ghar-vivah" class="theme-ghar-vivah"><a href="#c-ghar-vivah" title="घर विवाह – सोमवार, 15 फरवरी 2027"><span class="tr-dot"></span><span class="tr-day">15</span><span class="tr-name hi">घर विवाह</span></a></li><li data-ev="shubh-lagna" class="theme-shubh-lagna"><a href="#c-shubh-lagna" title="शुभलग्न – मंगलवार, 16 फरवरी 2027"><span class="tr-dot"></span><span class="tr-day">16</span><span class="tr-name hi">शुभलग्न</span></a></li><li data-ev="sangeet" class="theme-sangeet"><a href="#c-sangeet" title="संगीत संध्या – बुधवार, 17 फरवरी 2027"><span class="tr-dot"></span><span class="tr-day">17</span><span class="tr-name hi">संगीत संध्या</span></a></li><li data-ev="ashirwad-samaroh" class="theme-ashirwad-samaroh"><a href="#c-ashirwad-samaroh" title="आशीर्वाद समारोह एवं स्वरुचिभोज – गुरुवार, 18 फरवरी 2027"><span class="tr-dot"></span><span class="tr-day">18</span><span class="tr-name hi">आशीर्वाद समारोह</span></a></li>
+          <li data-ev="mata-poojan" class="theme-mata-poojan"><a href="#c-mata-poojan" title="माता पूजन – मंगलवार, 9 फरवरी 2027"><span class="tr-dot"></span><span class="tr-day">9</span><span class="tr-name hi"><span class="l-hi">माता पूजन</span><span class="l-en" lang="en">Mata Poojan</span></span></a></li><li data-ev="ganesh-poojan" class="theme-ganesh-poojan"><a href="#c-ganesh-poojan" title="गणेश पूजन – बुधवार, 10 फरवरी 2027"><span class="tr-dot"></span><span class="tr-day">10</span><span class="tr-name hi"><span class="l-hi">गणेश पूजन</span><span class="l-en" lang="en">Ganesh Poojan</span></span></a></li><li data-ev="haldi" class="theme-haldi"><a href="#c-haldi" title="हल्दी – शुक्रवार, 12 फरवरी 2027"><span class="tr-dot"></span><span class="tr-day">12</span><span class="tr-name hi"><span class="l-hi">हल्दी</span><span class="l-en" lang="en">Haldi</span></span></a></li><li data-ev="mehndi" class="theme-mehndi"><a href="#c-mehndi" title="मेहंदी – शनिवार, 13 फरवरी 2027"><span class="tr-dot"></span><span class="tr-day">13</span><span class="tr-name hi"><span class="l-hi">मेहंदी</span><span class="l-en" lang="en">Mehndi</span></span></a></li><li data-ev="mandap-chhaya" class="theme-mandap-chhaya"><a href="#c-mandap-chhaya" title="मण्डप छाया – रविवार, 14 फरवरी 2027"><span class="tr-dot"></span><span class="tr-day">14</span><span class="tr-name hi"><span class="l-hi">मण्डप छाया</span><span class="l-en" lang="en">Mandap Chhaya</span></span></a></li><li data-ev="ghar-vivah" class="theme-ghar-vivah"><a href="#c-ghar-vivah" title="घर विवाह – सोमवार, 15 फरवरी 2027"><span class="tr-dot"></span><span class="tr-day">15</span><span class="tr-name hi"><span class="l-hi">घर विवाह</span><span class="l-en" lang="en">Ghar Vivah</span></span></a></li><li data-ev="shubh-lagna" class="theme-shubh-lagna"><a href="#c-shubh-lagna" title="शुभलग्न – मंगलवार, 16 फरवरी 2027"><span class="tr-dot"></span><span class="tr-day">16</span><span class="tr-name hi"><span class="l-hi">शुभलग्न</span><span class="l-en" lang="en">Shubh Lagna</span></span></a></li><li data-ev="sangeet" class="theme-sangeet"><a href="#c-sangeet" title="संगीत संध्या – बुधवार, 17 फरवरी 2027"><span class="tr-dot"></span><span class="tr-day">17</span><span class="tr-name hi"><span class="l-hi">संगीत संध्या</span><span class="l-en" lang="en">Sangeet</span></span></a></li><li data-ev="ashirwad-samaroh" class="theme-ashirwad-samaroh"><a href="#c-ashirwad-samaroh" title="आशीर्वाद समारोह एवं स्वरुचिभोज – गुरुवार, 18 फरवरी 2027"><span class="tr-dot"></span><span class="tr-day">18</span><span class="tr-name hi"><span class="l-hi">आशीर्वाद समारोह</span><span class="l-en" lang="en">Ashirwad Samaroh</span></span></a></li>
         </ol>
-        <p class="cp-hint hi reveal">पूरी जानकारी के लिए किसी भी कार्यक्रम पर टैप करें · Tap a ceremony to see the details</p>
+        <p class="cp-hint hi reveal"><span class="l-hi">पूरी जानकारी के लिए किसी भी कार्यक्रम पर टैप करें · Tap a ceremony to see the details</span><span class="l-en" lang="en">Tap a ceremony to see the details</span></p>
 
         <div class="cp-list">
         <article class="cp reveal theme-mata-poojan" id="c-mata-poojan" data-ev="mata-poojan">
@@ -223,21 +218,21 @@
 <path class="kd" d="M33 74H87M35 86H85"/>
 <circle class="d" cx="42" cy="80" r="2"/><circle class="d" cx="51" cy="80" r="2"/><circle class="d" cx="60" cy="80" r="2"/><circle class="d" cx="69" cy="80" r="2"/><circle class="d" cx="78" cy="80" r="2"/>
 <path class="d" d="M60 92l4 6-4 6-4-6z"/></svg>
-            <span class="cp-titles"><span class="cp-hi hd">माता पूजन</span><span class="cp-en">Mata Poojan</span></span>
-            <span class="cp-when"><span class="cp-day">9</span><span class="cp-mon hi">फरवरी</span><span class="cp-wd hi">मंगलवार</span><span class="cp-chev" aria-hidden="true"></span></span>
+            <span class="cp-titles"><span class="cp-hi hd"><span class="l-hi">माता पूजन</span><span class="l-en" lang="en">Mata Poojan</span></span><span class="cp-en l-hi">Mata Poojan</span></span>
+            <span class="cp-when"><span class="cp-day">9</span><span class="cp-mon hi"><span class="l-hi">फरवरी</span><span class="l-en" lang="en">Feb</span></span><span class="cp-wd hi"><span class="l-hi">मंगलवार</span><span class="l-en" lang="en">Tue</span></span><span class="cp-chev" aria-hidden="true"></span></span>
             <span class="badge" data-badge></span>
           </button>
           <div class="cp-body" id="cpb-mata-poojan">
             <div class="cp-inner">
               
               <p class="cp-tag">Worship of the Kuldevi</p>
-              <p class="cp-about hi">विवाह के मांगलिक कार्यों का शुभारंभ कुलदेवी एवं माता रानी के पूजन से होता है। परिवार माँ से आशीर्वाद माँगता है कि आगे के सभी कार्य निर्विघ्न और मंगलमय रूप से सम्पन्न हों।</p>
-              <p class="cp-about-en">The wedding rituals begin with worship of the Kuldevi, the family goddess. The family seeks her blessings so that every ceremony ahead is auspicious and goes smoothly.</p>
+              <p class="cp-about hi"><span class="l-hi">विवाह के मांगलिक कार्यों का शुभारंभ कुलदेवी एवं माता रानी के पूजन से होता है। परिवार माँ से आशीर्वाद माँगता है कि आगे के सभी कार्य निर्विघ्न और मंगलमय रूप से सम्पन्न हों।</span><span class="l-en" lang="en">The wedding rituals begin with worship of the Kuldevi, the family goddess. The family seeks her blessings so that every ceremony ahead is auspicious and goes smoothly.</span></p>
+              <p class="cp-about-en l-hi">The wedding rituals begin with worship of the Kuldevi, the family goddess. The family seeks her blessings so that every ceremony ahead is auspicious and goes smoothly.</p>
               <ul class="cp-facts">
-                <li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg></span><span class="cf-k hi">दिनांक</span>
-                <span class="cf-v hi">मंगलवार, 9 फरवरी 2027<span class="cf-sub">मिती माघ, सुदी 3</span></span></li><li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span class="cf-k hi">स्थान</span>
-                <span class="cf-v hi"><a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener">निवास स्थान, माकड़ोन</a><span class="cf-sub">जिला उज्जैन (म.प्र.) · <a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener">मैप देखें ↗</a></span></span></li><li class="cf cf-dress"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 3a2.5 2.5 0 0 0-2.5 2.5h2A.5.5 0 1 1 12 6c-.55 0-1 .45-1 1v2.1l-7.6 5.3A1.4 1.4 0 0 0 4.2 17h15.6a1.4 1.4 0 0 0 .8-2.6L13 9.1V7.9A2.5 2.5 0 0 0 12 3zm0 8.1 6.3 4.4H5.7z"/></svg></span><span class="cf-k hi">वेशभूषा</span>
-                <span class="cf-v hi"><span class="sw" aria-hidden="true"><i style="background:#c1121f"></i><i style="background:#f77f00"></i></span>पारंपरिक परिधान — लाल / केसरिया<span class="cf-sub">Traditional — red or saffron</span></span></li>
+                <li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg></span><span class="cf-k hi"><span class="l-hi">दिनांक</span><span class="l-en" lang="en">Date</span></span>
+                <span class="cf-v hi"><span class="l-hi">मंगलवार, 9 फरवरी 2027</span><span class="l-en" lang="en">Tuesday, 9 February 2027</span><span class="cf-sub"><span class="l-hi">मिती माघ, सुदी 3</span><span class="l-en" lang="en">Magh, Shukla 3</span></span></span></li><li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span class="cf-k hi"><span class="l-hi">स्थान</span><span class="l-en" lang="en">Place</span></span>
+                <span class="cf-v hi"><a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener"><span class="l-hi">निवास स्थान, माकड़ोन</span><span class="l-en" lang="en">Family home, Makdon</span></a><span class="cf-sub"><span class="l-hi">जिला उज्जैन (म.प्र.)</span><span class="l-en" lang="en">District Ujjain, Madhya Pradesh</span> · <a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener"><span class="l-hi">मैप देखें ↗</span><span class="l-en" lang="en">View map ↗</span></a></span></span></li><li class="cf cf-dress"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 3a2.5 2.5 0 0 0-2.5 2.5h2A.5.5 0 1 1 12 6c-.55 0-1 .45-1 1v2.1l-7.6 5.3A1.4 1.4 0 0 0 4.2 17h15.6a1.4 1.4 0 0 0 .8-2.6L13 9.1V7.9A2.5 2.5 0 0 0 12 3zm0 8.1 6.3 4.4H5.7z"/></svg></span><span class="cf-k hi"><span class="l-hi">वेशभूषा</span><span class="l-en" lang="en">Dress code</span></span>
+                <span class="cf-v hi"><span class="sw" aria-hidden="true"><i style="background:#c1121f"></i><i style="background:#f77f00"></i></span><span class="l-hi">पारंपरिक परिधान — लाल / केसरिया</span><span class="l-en" lang="en">Traditional — red or saffron</span><span class="cf-sub l-hi">Traditional — red or saffron</span></span></li>
               </ul>
               
               
@@ -257,21 +252,21 @@
 <g transform="translate(44 100)"><path class="b" d="M0 -14C5 -8 11 0 10 6C8 11 -8 11 -10 6C-11 0 -5 -8 0 -14Z"/><path class="kd" d="M0 -12V8M-5 -5Q-6 2-6 8M5 -5Q6 2 6 8"/></g>
 <g transform="translate(76 100)"><path class="b" d="M0 -14C5 -8 11 0 10 6C8 11 -8 11 -10 6C-11 0 -5 -8 0 -14Z"/><path class="kd" d="M0 -12V8M-5 -5Q-6 2-6 8M5 -5Q6 2 6 8"/></g>
 <g transform="translate(60 97) scale(1.15)"><path class="b" d="M0 -14C5 -8 11 0 10 6C8 11 -8 11 -10 6C-11 0 -5 -8 0 -14Z"/><path class="kd" d="M0 -12V8M-5 -5Q-6 2-6 8M5 -5Q6 2 6 8"/></g></svg>
-            <span class="cp-titles"><span class="cp-hi hd">गणेश पूजन</span><span class="cp-en">Ganesh Poojan</span></span>
-            <span class="cp-when"><span class="cp-day">10</span><span class="cp-mon hi">फरवरी</span><span class="cp-wd hi">बुधवार</span><span class="cp-chev" aria-hidden="true"></span></span>
+            <span class="cp-titles"><span class="cp-hi hd"><span class="l-hi">गणेश पूजन</span><span class="l-en" lang="en">Ganesh Poojan</span></span><span class="cp-en l-hi">Ganesh Poojan</span></span>
+            <span class="cp-when"><span class="cp-day">10</span><span class="cp-mon hi"><span class="l-hi">फरवरी</span><span class="l-en" lang="en">Feb</span></span><span class="cp-wd hi"><span class="l-hi">बुधवार</span><span class="l-en" lang="en">Wed</span></span><span class="cp-chev" aria-hidden="true"></span></span>
             <span class="badge" data-badge></span>
           </button>
           <div class="cp-body" id="cpb-ganesh-poojan">
             <div class="cp-inner">
               
               <p class="cp-tag">Invoking Lord Ganesha</p>
-              <p class="cp-about hi">प्रथम पूज्य श्री गणेश जी का पूजन कर उन्हें विवाह का प्रथम निमंत्रण दिया जाता है — “प्रथम निमंत्रण आपको” — ताकि विघ्नहर्ता की कृपा से सभी कार्य शुभ हों।</p>
-              <p class="cp-about-en">Lord Ganesha, who is worshipped first at every auspicious beginning, receives the first invitation to the wedding, so that the remover of obstacles blesses every ceremony.</p>
+              <p class="cp-about hi"><span class="l-hi">प्रथम पूज्य श्री गणेश जी का पूजन कर उन्हें विवाह का प्रथम निमंत्रण दिया जाता है — “प्रथम निमंत्रण आपको” — ताकि विघ्नहर्ता की कृपा से सभी कार्य शुभ हों।</span><span class="l-en" lang="en">Lord Ganesha, who is worshipped first at every auspicious beginning, receives the first invitation to the wedding, so that the remover of obstacles blesses every ceremony.</span></p>
+              <p class="cp-about-en l-hi">Lord Ganesha, who is worshipped first at every auspicious beginning, receives the first invitation to the wedding, so that the remover of obstacles blesses every ceremony.</p>
               <ul class="cp-facts">
-                <li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg></span><span class="cf-k hi">दिनांक</span>
-                <span class="cf-v hi">बुधवार, 10 फरवरी 2027<span class="cf-sub">मिती माघ, सुदी 4</span></span></li><li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span class="cf-k hi">स्थान</span>
-                <span class="cf-v hi"><a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener">निवास स्थान, माकड़ोन</a><span class="cf-sub">जिला उज्जैन (म.प्र.) · <a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener">मैप देखें ↗</a></span></span></li><li class="cf cf-dress"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 3a2.5 2.5 0 0 0-2.5 2.5h2A.5.5 0 1 1 12 6c-.55 0-1 .45-1 1v2.1l-7.6 5.3A1.4 1.4 0 0 0 4.2 17h15.6a1.4 1.4 0 0 0 .8-2.6L13 9.1V7.9A2.5 2.5 0 0 0 12 3zm0 8.1 6.3 4.4H5.7z"/></svg></span><span class="cf-k hi">वेशभूषा</span>
-                <span class="cf-v hi"><span class="sw" aria-hidden="true"><i style="background:#f77f00"></i><i style="background:#fcbf49"></i></span>पारंपरिक परिधान — केसरिया / पीला<span class="cf-sub">Traditional — saffron or yellow</span></span></li>
+                <li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg></span><span class="cf-k hi"><span class="l-hi">दिनांक</span><span class="l-en" lang="en">Date</span></span>
+                <span class="cf-v hi"><span class="l-hi">बुधवार, 10 फरवरी 2027</span><span class="l-en" lang="en">Wednesday, 10 February 2027</span><span class="cf-sub"><span class="l-hi">मिती माघ, सुदी 4</span><span class="l-en" lang="en">Magh, Shukla 4</span></span></span></li><li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span class="cf-k hi"><span class="l-hi">स्थान</span><span class="l-en" lang="en">Place</span></span>
+                <span class="cf-v hi"><a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener"><span class="l-hi">निवास स्थान, माकड़ोन</span><span class="l-en" lang="en">Family home, Makdon</span></a><span class="cf-sub"><span class="l-hi">जिला उज्जैन (म.प्र.)</span><span class="l-en" lang="en">District Ujjain, Madhya Pradesh</span> · <a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener"><span class="l-hi">मैप देखें ↗</span><span class="l-en" lang="en">View map ↗</span></a></span></span></li><li class="cf cf-dress"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 3a2.5 2.5 0 0 0-2.5 2.5h2A.5.5 0 1 1 12 6c-.55 0-1 .45-1 1v2.1l-7.6 5.3A1.4 1.4 0 0 0 4.2 17h15.6a1.4 1.4 0 0 0 .8-2.6L13 9.1V7.9A2.5 2.5 0 0 0 12 3zm0 8.1 6.3 4.4H5.7z"/></svg></span><span class="cf-k hi"><span class="l-hi">वेशभूषा</span><span class="l-en" lang="en">Dress code</span></span>
+                <span class="cf-v hi"><span class="sw" aria-hidden="true"><i style="background:#f77f00"></i><i style="background:#fcbf49"></i></span><span class="l-hi">पारंपरिक परिधान — केसरिया / पीला</span><span class="l-en" lang="en">Traditional — saffron or yellow</span><span class="cf-sub l-hi">Traditional — saffron or yellow</span></span></li>
               </ul>
               
               
@@ -293,21 +288,21 @@
 <ellipse class="ty" cx="60" cy="62" rx="38" ry="9"/>
 <path class="kd" d="M28 75C44 82 76 82 92 75"/>
 <rect class="a" x="47" y="99" width="26" height="7" rx="3.5"/></svg>
-            <span class="cp-titles"><span class="cp-hi hd">हल्दी</span><span class="cp-en">Haldi</span></span>
-            <span class="cp-when"><span class="cp-day">12</span><span class="cp-mon hi">फरवरी</span><span class="cp-wd hi">शुक्रवार</span><span class="cp-chev" aria-hidden="true"></span></span>
+            <span class="cp-titles"><span class="cp-hi hd"><span class="l-hi">हल्दी</span><span class="l-en" lang="en">Haldi</span></span><span class="cp-en l-hi">Haldi</span></span>
+            <span class="cp-when"><span class="cp-day">12</span><span class="cp-mon hi"><span class="l-hi">फरवरी</span><span class="l-en" lang="en">Feb</span></span><span class="cp-wd hi"><span class="l-hi">शुक्रवार</span><span class="l-en" lang="en">Fri</span></span><span class="cp-chev" aria-hidden="true"></span></span>
             <span class="badge" data-badge></span>
           </button>
           <div class="cp-body" id="cpb-haldi">
             <div class="cp-inner">
               
               <p class="cp-tag">The turmeric ceremony</p>
-              <p class="cp-about hi">हल्दी की रस्म में परिवारजन दूल्हे को हल्दी का उबटन लगाते हैं — शुभता, निखार और ढेर सारी हँसी-ठिठोली के साथ। पीले रंग में रंगा आँगन खुशियों से भर उठता है।</p>
-              <p class="cp-about-en">Family members apply turmeric paste to the groom, a bright and joyful ritual for good luck and a radiant glow, full of laughter and colour.</p>
+              <p class="cp-about hi"><span class="l-hi">हल्दी की रस्म में परिवारजन दूल्हे को हल्दी का उबटन लगाते हैं — शुभता, निखार और ढेर सारी हँसी-ठिठोली के साथ। पीले रंग में रंगा आँगन खुशियों से भर उठता है।</span><span class="l-en" lang="en">Family members apply turmeric paste to the groom, a bright and joyful ritual for good luck and a radiant glow, full of laughter and colour.</span></p>
+              <p class="cp-about-en l-hi">Family members apply turmeric paste to the groom, a bright and joyful ritual for good luck and a radiant glow, full of laughter and colour.</p>
               <ul class="cp-facts">
-                <li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg></span><span class="cf-k hi">दिनांक</span>
-                <span class="cf-v hi">शुक्रवार, 12 फरवरी 2027</span></li><li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span class="cf-k hi">स्थान</span>
-                <span class="cf-v hi"><a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener">निवास स्थान, माकड़ोन</a><span class="cf-sub">जिला उज्जैन (म.प्र.) · <a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener">मैप देखें ↗</a></span></span></li><li class="cf cf-dress"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 3a2.5 2.5 0 0 0-2.5 2.5h2A.5.5 0 1 1 12 6c-.55 0-1 .45-1 1v2.1l-7.6 5.3A1.4 1.4 0 0 0 4.2 17h15.6a1.4 1.4 0 0 0 .8-2.6L13 9.1V7.9A2.5 2.5 0 0 0 12 3zm0 8.1 6.3 4.4H5.7z"/></svg></span><span class="cf-k hi">वेशभूषा</span>
-                <span class="cf-v hi"><span class="sw" aria-hidden="true"><i style="background:#ffd60a"></i><i style="background:#ffc300"></i></span>पीला — ऐसे कपड़े पहनें जिन पर हल्दी लगने की चिंता न हो<span class="cf-sub">Yellow — wear something you won&#x27;t mind getting haldi on</span></span></li>
+                <li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg></span><span class="cf-k hi"><span class="l-hi">दिनांक</span><span class="l-en" lang="en">Date</span></span>
+                <span class="cf-v hi"><span class="l-hi">शुक्रवार, 12 फरवरी 2027</span><span class="l-en" lang="en">Friday, 12 February 2027</span></span></li><li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span class="cf-k hi"><span class="l-hi">स्थान</span><span class="l-en" lang="en">Place</span></span>
+                <span class="cf-v hi"><a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener"><span class="l-hi">निवास स्थान, माकड़ोन</span><span class="l-en" lang="en">Family home, Makdon</span></a><span class="cf-sub"><span class="l-hi">जिला उज्जैन (म.प्र.)</span><span class="l-en" lang="en">District Ujjain, Madhya Pradesh</span> · <a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener"><span class="l-hi">मैप देखें ↗</span><span class="l-en" lang="en">View map ↗</span></a></span></span></li><li class="cf cf-dress"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 3a2.5 2.5 0 0 0-2.5 2.5h2A.5.5 0 1 1 12 6c-.55 0-1 .45-1 1v2.1l-7.6 5.3A1.4 1.4 0 0 0 4.2 17h15.6a1.4 1.4 0 0 0 .8-2.6L13 9.1V7.9A2.5 2.5 0 0 0 12 3zm0 8.1 6.3 4.4H5.7z"/></svg></span><span class="cf-k hi"><span class="l-hi">वेशभूषा</span><span class="l-en" lang="en">Dress code</span></span>
+                <span class="cf-v hi"><span class="sw" aria-hidden="true"><i style="background:#ffd60a"></i><i style="background:#ffc300"></i></span><span class="l-hi">पीला — ऐसे कपड़े पहनें जिन पर हल्दी लगने की चिंता न हो</span><span class="l-en" lang="en">Yellow — wear something you won&#x27;t mind getting haldi on</span><span class="cf-sub l-hi">Yellow — wear something you won&#x27;t mind getting haldi on</span></span></li>
               </ul>
               
               
@@ -335,21 +330,21 @@
 <path class="hn" d="M39 38H46M39 44H46M51.5 34H58.5M51.5 40H58.5M64 36H71M64 42H71M76 44H82M76 50H82"/>
 <path class="hn" d="M45 58C49 64 46 70 49 76M75 58C71 64 74 70 71 76M48 94C54 98 66 98 72 94"/>
 <path class="hn" d="M46 106H74"/><circle class="hnf" cx="50" cy="111" r="1.5"/><circle class="hnf" cx="56" cy="111" r="1.5"/><circle class="hnf" cx="64" cy="111" r="1.5"/><circle class="hnf" cx="70" cy="111" r="1.5"/></svg>
-            <span class="cp-titles"><span class="cp-hi hd">मेहंदी</span><span class="cp-en">Mehndi</span></span>
-            <span class="cp-when"><span class="cp-day">13</span><span class="cp-mon hi">फरवरी</span><span class="cp-wd hi">शनिवार</span><span class="cp-chev" aria-hidden="true"></span></span>
+            <span class="cp-titles"><span class="cp-hi hd"><span class="l-hi">मेहंदी</span><span class="l-en" lang="en">Mehndi</span></span><span class="cp-en l-hi">Mehndi</span></span>
+            <span class="cp-when"><span class="cp-day">13</span><span class="cp-mon hi"><span class="l-hi">फरवरी</span><span class="l-en" lang="en">Feb</span></span><span class="cp-wd hi"><span class="l-hi">शनिवार</span><span class="l-en" lang="en">Sat</span></span><span class="cp-chev" aria-hidden="true"></span></span>
             <span class="badge" data-badge></span>
           </button>
           <div class="cp-body" id="cpb-mehndi">
             <div class="cp-inner">
               
               <p class="cp-tag">The henna celebration</p>
-              <p class="cp-about hi">हाथों पर रचती मेहंदी और घर में गूँजते मंगल गीत — मेहंदी की रंगत के साथ उत्सव का माहौल और भी रंगीन हो जाता है।</p>
-              <p class="cp-about-en">Hands are adorned with henna while the house fills with wedding songs. As the colour deepens, so does the celebration.</p>
+              <p class="cp-about hi"><span class="l-hi">हाथों पर रचती मेहंदी और घर में गूँजते मंगल गीत — मेहंदी की रंगत के साथ उत्सव का माहौल और भी रंगीन हो जाता है।</span><span class="l-en" lang="en">Hands are adorned with henna while the house fills with wedding songs. As the colour deepens, so does the celebration.</span></p>
+              <p class="cp-about-en l-hi">Hands are adorned with henna while the house fills with wedding songs. As the colour deepens, so does the celebration.</p>
               <ul class="cp-facts">
-                <li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg></span><span class="cf-k hi">दिनांक</span>
-                <span class="cf-v hi">शनिवार, 13 फरवरी 2027</span></li><li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span class="cf-k hi">स्थान</span>
-                <span class="cf-v hi"><a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener">निवास स्थान, माकड़ोन</a><span class="cf-sub">जिला उज्जैन (म.प्र.) · <a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener">मैप देखें ↗</a></span></span></li><li class="cf cf-dress"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 3a2.5 2.5 0 0 0-2.5 2.5h2A.5.5 0 1 1 12 6c-.55 0-1 .45-1 1v2.1l-7.6 5.3A1.4 1.4 0 0 0 4.2 17h15.6a1.4 1.4 0 0 0 .8-2.6L13 9.1V7.9A2.5 2.5 0 0 0 12 3zm0 8.1 6.3 4.4H5.7z"/></svg></span><span class="cf-k hi">वेशभूषा</span>
-                <span class="cf-v hi"><span class="sw" aria-hidden="true"><i style="background:#2d6a4f"></i><i style="background:#80b918"></i></span>हरा<span class="cf-sub">Green</span></span></li>
+                <li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg></span><span class="cf-k hi"><span class="l-hi">दिनांक</span><span class="l-en" lang="en">Date</span></span>
+                <span class="cf-v hi"><span class="l-hi">शनिवार, 13 फरवरी 2027</span><span class="l-en" lang="en">Saturday, 13 February 2027</span></span></li><li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span class="cf-k hi"><span class="l-hi">स्थान</span><span class="l-en" lang="en">Place</span></span>
+                <span class="cf-v hi"><a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener"><span class="l-hi">निवास स्थान, माकड़ोन</span><span class="l-en" lang="en">Family home, Makdon</span></a><span class="cf-sub"><span class="l-hi">जिला उज्जैन (म.प्र.)</span><span class="l-en" lang="en">District Ujjain, Madhya Pradesh</span> · <a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener"><span class="l-hi">मैप देखें ↗</span><span class="l-en" lang="en">View map ↗</span></a></span></span></li><li class="cf cf-dress"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 3a2.5 2.5 0 0 0-2.5 2.5h2A.5.5 0 1 1 12 6c-.55 0-1 .45-1 1v2.1l-7.6 5.3A1.4 1.4 0 0 0 4.2 17h15.6a1.4 1.4 0 0 0 .8-2.6L13 9.1V7.9A2.5 2.5 0 0 0 12 3zm0 8.1 6.3 4.4H5.7z"/></svg></span><span class="cf-k hi"><span class="l-hi">वेशभूषा</span><span class="l-en" lang="en">Dress code</span></span>
+                <span class="cf-v hi"><span class="sw" aria-hidden="true"><i style="background:#2d6a4f"></i><i style="background:#80b918"></i></span><span class="l-hi">हरा</span><span class="l-en" lang="en">Green</span><span class="cf-sub l-hi">Green</span></span></li>
               </ul>
               
               
@@ -375,21 +370,21 @@
 <circle class="mg" cx="21.7" cy="59.5" r="3.4"/><circle class="mg" cx="37.0" cy="59.5" r="3.4"/><circle class="mg" cx="52.3" cy="59.5" r="3.4"/><circle class="mg" cx="67.7" cy="59.5" r="3.4"/><circle class="mg" cx="83.0" cy="59.5" r="3.4"/><circle class="mg" cx="98.3" cy="59.5" r="3.4"/>
 <rect class="b" x="10" y="98" width="100" height="9" rx="3"/>
 <rect class="a" x="18" y="106" width="84" height="6" rx="2"/></svg>
-            <span class="cp-titles"><span class="cp-hi hd">मण्डप छाया</span><span class="cp-en">Mandap Chhaya</span></span>
-            <span class="cp-when"><span class="cp-day">14</span><span class="cp-mon hi">फरवरी</span><span class="cp-wd hi">रविवार</span><span class="cp-chev" aria-hidden="true"></span></span>
+            <span class="cp-titles"><span class="cp-hi hd"><span class="l-hi">मण्डप छाया</span><span class="l-en" lang="en">Mandap Chhaya</span></span><span class="cp-en l-hi">Mandap Chhaya</span></span>
+            <span class="cp-when"><span class="cp-day">14</span><span class="cp-mon hi"><span class="l-hi">फरवरी</span><span class="l-en" lang="en">Feb</span></span><span class="cp-wd hi"><span class="l-hi">रविवार</span><span class="l-en" lang="en">Sun</span></span><span class="cp-chev" aria-hidden="true"></span></span>
             <span class="badge" data-badge></span>
           </button>
           <div class="cp-body" id="cpb-mandap-chhaya">
             <div class="cp-inner">
               
               <p class="cp-tag">Raising the wedding mandap</p>
-              <p class="cp-about hi">आँगन में विवाह मण्डप की छाया की जाती है — आम के पत्तों और फूलों से सजा मण्डप आगे होने वाले सभी वैवाहिक संस्कारों का साक्षी बनता है।</p>
-              <p class="cp-about-en">The wedding mandap is raised in the courtyard and decorated with mango leaves and flowers. It shelters the sacred rites that follow.</p>
+              <p class="cp-about hi"><span class="l-hi">आँगन में विवाह मण्डप की छाया की जाती है — आम के पत्तों और फूलों से सजा मण्डप आगे होने वाले सभी वैवाहिक संस्कारों का साक्षी बनता है।</span><span class="l-en" lang="en">The wedding mandap is raised in the courtyard and decorated with mango leaves and flowers. It shelters the sacred rites that follow.</span></p>
+              <p class="cp-about-en l-hi">The wedding mandap is raised in the courtyard and decorated with mango leaves and flowers. It shelters the sacred rites that follow.</p>
               <ul class="cp-facts">
-                <li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg></span><span class="cf-k hi">दिनांक</span>
-                <span class="cf-v hi">रविवार, 14 फरवरी 2027<span class="cf-sub">मिती माघ, सुदी 8</span></span></li><li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span class="cf-k hi">स्थान</span>
-                <span class="cf-v hi"><a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener">निवास स्थान, माकड़ोन</a><span class="cf-sub">जिला उज्जैन (म.प्र.) · <a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener">मैप देखें ↗</a></span></span></li><li class="cf cf-dress"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 3a2.5 2.5 0 0 0-2.5 2.5h2A.5.5 0 1 1 12 6c-.55 0-1 .45-1 1v2.1l-7.6 5.3A1.4 1.4 0 0 0 4.2 17h15.6a1.4 1.4 0 0 0 .8-2.6L13 9.1V7.9A2.5 2.5 0 0 0 12 3zm0 8.1 6.3 4.4H5.7z"/></svg></span><span class="cf-k hi">वेशभूषा</span>
-                <span class="cf-v hi"><span class="sw" aria-hidden="true"><i style="background:#2a9d8f"></i><i style="background:#e9c46a"></i></span>पारंपरिक परिधान<span class="cf-sub">Traditional wear</span></span></li>
+                <li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg></span><span class="cf-k hi"><span class="l-hi">दिनांक</span><span class="l-en" lang="en">Date</span></span>
+                <span class="cf-v hi"><span class="l-hi">रविवार, 14 फरवरी 2027</span><span class="l-en" lang="en">Sunday, 14 February 2027</span><span class="cf-sub"><span class="l-hi">मिती माघ, सुदी 8</span><span class="l-en" lang="en">Magh, Shukla 8</span></span></span></li><li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span class="cf-k hi"><span class="l-hi">स्थान</span><span class="l-en" lang="en">Place</span></span>
+                <span class="cf-v hi"><a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener"><span class="l-hi">निवास स्थान, माकड़ोन</span><span class="l-en" lang="en">Family home, Makdon</span></a><span class="cf-sub"><span class="l-hi">जिला उज्जैन (म.प्र.)</span><span class="l-en" lang="en">District Ujjain, Madhya Pradesh</span> · <a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener"><span class="l-hi">मैप देखें ↗</span><span class="l-en" lang="en">View map ↗</span></a></span></span></li><li class="cf cf-dress"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 3a2.5 2.5 0 0 0-2.5 2.5h2A.5.5 0 1 1 12 6c-.55 0-1 .45-1 1v2.1l-7.6 5.3A1.4 1.4 0 0 0 4.2 17h15.6a1.4 1.4 0 0 0 .8-2.6L13 9.1V7.9A2.5 2.5 0 0 0 12 3zm0 8.1 6.3 4.4H5.7z"/></svg></span><span class="cf-k hi"><span class="l-hi">वेशभूषा</span><span class="l-en" lang="en">Dress code</span></span>
+                <span class="cf-v hi"><span class="sw" aria-hidden="true"><i style="background:#2a9d8f"></i><i style="background:#e9c46a"></i></span><span class="l-hi">पारंपरिक परिधान</span><span class="l-en" lang="en">Traditional wear</span><span class="cf-sub l-hi">Traditional wear</span></span></li>
               </ul>
               
               
@@ -413,21 +408,21 @@
 <rect class="b" x="44" y="104" width="32" height="5" rx="1.5"/>
 <path class="b" d="M6 106Q15 115 24 106Z"/><path class="f2 flame" d="M15 104C12 100 14 96 15 92C16 96 18 100 15 104Z"/>
 <path class="b" d="M96 106Q105 115 114 106Z"/><path class="f2 flame" d="M105 104C102 100 104 96 105 92C106 96 108 100 105 104Z"/></svg>
-            <span class="cp-titles"><span class="cp-hi hd">घर विवाह</span><span class="cp-en">Ghar Vivah</span></span>
-            <span class="cp-when"><span class="cp-day">15</span><span class="cp-mon hi">फरवरी</span><span class="cp-wd hi">सोमवार</span><span class="cp-chev" aria-hidden="true"></span></span>
+            <span class="cp-titles"><span class="cp-hi hd"><span class="l-hi">घर विवाह</span><span class="l-en" lang="en">Ghar Vivah</span></span><span class="cp-en l-hi">Ghar Vivah</span></span>
+            <span class="cp-when"><span class="cp-day">15</span><span class="cp-mon hi"><span class="l-hi">फरवरी</span><span class="l-en" lang="en">Feb</span></span><span class="cp-wd hi"><span class="l-hi">सोमवार</span><span class="l-en" lang="en">Mon</span></span><span class="cp-chev" aria-hidden="true"></span></span>
             <span class="badge" data-badge></span>
           </button>
           <div class="cp-body" id="cpb-ghar-vivah">
             <div class="cp-inner">
               
               <p class="cp-tag">Wedding rites at home</p>
-              <p class="cp-about hi">घर पर परिवार और समाज के साथ पारंपरिक वैवाहिक रस्में निभाई जाती हैं, जिनमें बड़ों का आशीर्वाद और अपनों का स्नेह शामिल रहता है।</p>
-              <p class="cp-about-en">Traditional wedding rites are performed at home with family and community, surrounded by the blessings of elders and the warmth of loved ones.</p>
+              <p class="cp-about hi"><span class="l-hi">घर पर परिवार और समाज के साथ पारंपरिक वैवाहिक रस्में निभाई जाती हैं, जिनमें बड़ों का आशीर्वाद और अपनों का स्नेह शामिल रहता है।</span><span class="l-en" lang="en">Traditional wedding rites are performed at home with family and community, surrounded by the blessings of elders and the warmth of loved ones.</span></p>
+              <p class="cp-about-en l-hi">Traditional wedding rites are performed at home with family and community, surrounded by the blessings of elders and the warmth of loved ones.</p>
               <ul class="cp-facts">
-                <li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg></span><span class="cf-k hi">दिनांक</span>
-                <span class="cf-v hi">सोमवार, 15 फरवरी 2027<span class="cf-sub">मिती माघ, सुदी 9</span></span></li><li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span class="cf-k hi">स्थान</span>
-                <span class="cf-v hi"><a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener">निवास स्थान, माकड़ोन</a><span class="cf-sub">जिला उज्जैन (म.प्र.) · <a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener">मैप देखें ↗</a></span></span></li><li class="cf cf-dress"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 3a2.5 2.5 0 0 0-2.5 2.5h2A.5.5 0 1 1 12 6c-.55 0-1 .45-1 1v2.1l-7.6 5.3A1.4 1.4 0 0 0 4.2 17h15.6a1.4 1.4 0 0 0 .8-2.6L13 9.1V7.9A2.5 2.5 0 0 0 12 3zm0 8.1 6.3 4.4H5.7z"/></svg></span><span class="cf-k hi">वेशभूषा</span>
-                <span class="cf-v hi"><span class="sw" aria-hidden="true"><i style="background:#e75480"></i><i style="background:#ffb3c6"></i></span>गुलाबी<span class="cf-sub">Pink</span></span></li>
+                <li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg></span><span class="cf-k hi"><span class="l-hi">दिनांक</span><span class="l-en" lang="en">Date</span></span>
+                <span class="cf-v hi"><span class="l-hi">सोमवार, 15 फरवरी 2027</span><span class="l-en" lang="en">Monday, 15 February 2027</span><span class="cf-sub"><span class="l-hi">मिती माघ, सुदी 9</span><span class="l-en" lang="en">Magh, Shukla 9</span></span></span></li><li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span class="cf-k hi"><span class="l-hi">स्थान</span><span class="l-en" lang="en">Place</span></span>
+                <span class="cf-v hi"><a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener"><span class="l-hi">निवास स्थान, माकड़ोन</span><span class="l-en" lang="en">Family home, Makdon</span></a><span class="cf-sub"><span class="l-hi">जिला उज्जैन (म.प्र.)</span><span class="l-en" lang="en">District Ujjain, Madhya Pradesh</span> · <a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener"><span class="l-hi">मैप देखें ↗</span><span class="l-en" lang="en">View map ↗</span></a></span></span></li><li class="cf cf-dress"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 3a2.5 2.5 0 0 0-2.5 2.5h2A.5.5 0 1 1 12 6c-.55 0-1 .45-1 1v2.1l-7.6 5.3A1.4 1.4 0 0 0 4.2 17h15.6a1.4 1.4 0 0 0 .8-2.6L13 9.1V7.9A2.5 2.5 0 0 0 12 3zm0 8.1 6.3 4.4H5.7z"/></svg></span><span class="cf-k hi"><span class="l-hi">वेशभूषा</span><span class="l-en" lang="en">Dress code</span></span>
+                <span class="cf-v hi"><span class="sw" aria-hidden="true"><i style="background:#e75480"></i><i style="background:#ffb3c6"></i></span><span class="l-hi">गुलाबी</span><span class="l-en" lang="en">Pink</span><span class="cf-sub l-hi">Pink</span></span></li>
               </ul>
               
               
@@ -452,37 +447,37 @@
 <rect class="b" x="18" y="92" width="84" height="8"/>
 <rect class="a" x="12" y="100" width="96" height="10" rx="1.5"/>
 <circle class="d" cx="40" cy="85" r="2"/><circle class="d" cx="50" cy="85" r="2"/><circle class="d" cx="60" cy="85" r="2"/><circle class="d" cx="70" cy="85" r="2"/><circle class="d" cx="80" cy="85" r="2"/></svg>
-            <span class="cp-titles"><span class="cp-hi hd">शुभलग्न</span><span class="cp-en">Shubh Lagna</span></span>
-            <span class="cp-when"><span class="cp-day">16</span><span class="cp-mon hi">फरवरी</span><span class="cp-wd hi">मंगलवार</span><span class="cp-chev" aria-hidden="true"></span></span>
+            <span class="cp-titles"><span class="cp-hi hd"><span class="l-hi">शुभलग्न</span><span class="l-en" lang="en">Shubh Lagna</span></span><span class="cp-en l-hi">Shubh Lagna</span></span>
+            <span class="cp-when"><span class="cp-day">16</span><span class="cp-mon hi"><span class="l-hi">फरवरी</span><span class="l-en" lang="en">Feb</span></span><span class="cp-wd hi"><span class="l-hi">मंगलवार</span><span class="l-en" lang="en">Tue</span></span><span class="cp-chev" aria-hidden="true"></span></span>
             <span class="badge" data-badge></span>
           </button>
           <div class="cp-body" id="cpb-shubh-lagna">
             <div class="cp-inner">
               
               <p class="cp-tag">The wedding · Baraat</p>
-              <p class="cp-about hi">शुभ मुहूर्त में बारात दुल्हन के घर जाएगी, जहाँ अग्नि को साक्षी मानकर सात फेरों के साथ रोहित और बुलबुल जीवन भर के पवित्र बंधन में बंधेंगे।</p>
-              <p class="cp-about-en">The baraat sets out for the bride&#x27;s home, where, with the sacred fire as witness, Rohit and Bulbul take the seven pheras and begin their life together.</p>
+              <p class="cp-about hi"><span class="l-hi">शुभ मुहूर्त में बारात दुल्हन के घर जाएगी, जहाँ अग्नि को साक्षी मानकर सात फेरों के साथ रोहित और बुलबुल जीवन भर के पवित्र बंधन में बंधेंगे।</span><span class="l-en" lang="en">The baraat sets out for the bride&#x27;s home, where, with the sacred fire as witness, Rohit and Bulbul take the seven pheras and begin their life together.</span></p>
+              <p class="cp-about-en l-hi">The baraat sets out for the bride&#x27;s home, where, with the sacred fire as witness, Rohit and Bulbul take the seven pheras and begin their life together.</p>
               <ul class="cp-facts">
-                <li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg></span><span class="cf-k hi">दिनांक</span>
-                <span class="cf-v hi">मंगलवार, 16 फरवरी 2027<span class="cf-sub">मिती माघ, सुदी 10</span></span></li><li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5v5.4l4 2.3-1 1.7-5-2.9V7z"/></svg></span><span class="cf-k hi">समय</span>
-                <span class="cf-v hi">बारात प्रस्थान: सुबह 07:00 बजे<span class="cf-sub">Baraat departs at 7:00 AM</span></span></li><li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span class="cf-k hi">स्थान</span>
-                <span class="cf-v hi">श्री भागीरथ जी पाटीदार का निवास<span class="cf-sub">लसूड़िया कुलमी (बाँध)</span></span></li><li class="cf cf-dress"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 3a2.5 2.5 0 0 0-2.5 2.5h2A.5.5 0 1 1 12 6c-.55 0-1 .45-1 1v2.1l-7.6 5.3A1.4 1.4 0 0 0 4.2 17h15.6a1.4 1.4 0 0 0 .8-2.6L13 9.1V7.9A2.5 2.5 0 0 0 12 3zm0 8.1 6.3 4.4H5.7z"/></svg></span><span class="cf-k hi">वेशभूषा</span>
-                <span class="cf-v hi"><span class="sw" aria-hidden="true"><i style="background:#9d0208"></i><i style="background:#6a040f"></i><i style="background:#d4a017"></i></span>पारंपरिक — लाल / मैरून / सुनहरा<span class="cf-sub">Traditional — red, maroon, gold</span></span></li>
+                <li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg></span><span class="cf-k hi"><span class="l-hi">दिनांक</span><span class="l-en" lang="en">Date</span></span>
+                <span class="cf-v hi"><span class="l-hi">मंगलवार, 16 फरवरी 2027</span><span class="l-en" lang="en">Tuesday, 16 February 2027</span><span class="cf-sub"><span class="l-hi">मिती माघ, सुदी 10</span><span class="l-en" lang="en">Magh, Shukla 10</span></span></span></li><li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5v5.4l4 2.3-1 1.7-5-2.9V7z"/></svg></span><span class="cf-k hi"><span class="l-hi">समय</span><span class="l-en" lang="en">Time</span></span>
+                <span class="cf-v hi"><span class="l-hi">बारात प्रस्थान: सुबह 07:00 बजे</span><span class="l-en" lang="en">Baraat departs at 7:00 AM</span><span class="cf-sub l-hi">Baraat departs at 7:00 AM</span></span></li><li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span class="cf-k hi"><span class="l-hi">स्थान</span><span class="l-en" lang="en">Place</span></span>
+                <span class="cf-v hi"><span class="l-hi">श्री भागीरथ जी पाटीदार का निवास</span><span class="l-en" lang="en">Residence of Shri Bhagirath ji Patidar</span><span class="cf-sub"><span class="l-hi">लसूड़िया कुलमी (बाँध)</span><span class="l-en" lang="en">Lasudiya Kulmi (Bandh)</span></span></span></li><li class="cf cf-dress"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 3a2.5 2.5 0 0 0-2.5 2.5h2A.5.5 0 1 1 12 6c-.55 0-1 .45-1 1v2.1l-7.6 5.3A1.4 1.4 0 0 0 4.2 17h15.6a1.4 1.4 0 0 0 .8-2.6L13 9.1V7.9A2.5 2.5 0 0 0 12 3zm0 8.1 6.3 4.4H5.7z"/></svg></span><span class="cf-k hi"><span class="l-hi">वेशभूषा</span><span class="l-en" lang="en">Dress code</span></span>
+                <span class="cf-v hi"><span class="sw" aria-hidden="true"><i style="background:#9d0208"></i><i style="background:#6a040f"></i><i style="background:#d4a017"></i></span><span class="l-hi">पारंपरिक — लाल / मैरून / सुनहरा</span><span class="l-en" lang="en">Traditional — red, maroon, gold</span><span class="cf-sub l-hi">Traditional — red, maroon, gold</span></span></li>
               </ul>
               <div class="baraat">
-              <p class="baraat-title hd">बारात कार्यक्रम <span>· Baraat plan</span></p>
+              <p class="baraat-title hd"><span class="l-hi">बारात कार्यक्रम</span><span class="l-en" lang="en">Baraat plan</span> <span class="l-hi">· Baraat plan</span></p>
               <ol class="steps">
-                <li><span class="st-time">सुबह 06:30</span><span class="st-what hi">बारातियों का एकत्रीकरण</span>
-                  <span class="st-where hi"><a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener">निवास स्थान, माकड़ोन ↗</a></span></li>
-                <li><span class="st-time">सुबह 07:00</span><span class="st-what hi">बारात प्रस्थान</span>
-                  <span class="st-where hi">लसूड़िया कुलमी (बाँध) की ओर</span></li>
-                <li><span class="st-time">🔥</span><span class="st-what hi">शुभलग्न एवं फेरे</span>
-                  <span class="st-where hi">श्री भागीरथ जी पाटीदार का निवास</span></li>
+                <li><span class="st-time"><span class="l-hi">सुबह 06:30</span><span class="l-en" lang="en">6:30 AM</span></span><span class="st-what hi"><span class="l-hi">बारातियों का एकत्रीकरण</span><span class="l-en" lang="en">Baraatis gather</span></span>
+                  <span class="st-where hi"><a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener"><span class="l-hi">निवास स्थान, माकड़ोन</span><span class="l-en" lang="en">Family home, Makdon</span> ↗</a></span></li>
+                <li><span class="st-time"><span class="l-hi">सुबह 07:00</span><span class="l-en" lang="en">7:00 AM</span></span><span class="st-what hi"><span class="l-hi">बारात प्रस्थान</span><span class="l-en" lang="en">Baraat departs</span></span>
+                  <span class="st-where hi"><span class="l-hi">लसूड़िया कुलमी (बाँध) की ओर</span><span class="l-en" lang="en">towards Lasudiya Kulmi (Bandh)</span></span></li>
+                <li><span class="st-time">🔥</span><span class="st-what hi"><span class="l-hi">शुभलग्न एवं फेरे</span><span class="l-en" lang="en">Shubh Lagna &amp; pheras</span></span>
+                  <span class="st-where hi"><span class="l-hi">श्री भागीरथ जी पाटीदार का निवास</span><span class="l-en" lang="en">Residence of Shri Bhagirath ji Patidar</span></span></li>
               </ol>
-              <p class="baraat-note hi"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h12v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-8l-2.08-5.99zM6.5 16a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM5 11l1.5-4.5h11L19 11H5z"/></svg>बारातियों के लिए बस/कार की व्यवस्था की गई है।</p>
-              <p class="baraat-en">Assemble at 6:30 AM at the family home, Makdon; the baraat leaves at 7:00 AM. Bus/car transport has been arranged for the baraatis.</p>
+              <p class="baraat-note hi"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h12v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-8l-2.08-5.99zM6.5 16a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM5 11l1.5-4.5h11L19 11H5z"/></svg><span class="l-hi">बारातियों के लिए बस/कार की व्यवस्था की गई है।</span><span class="l-en" lang="en">Bus/car transport has been arranged for the baraatis.</span></p>
+              <p class="baraat-en l-hi">Assemble at 6:30 AM at the family home, Makdon; the baraat leaves at 7:00 AM. Bus/car transport has been arranged for the baraatis.</p>
             </div>
-              <div class="cp-note"><p class="hi">बारात 16 फरवरी मंगलवार को सुबह 07:00 बजे श्री भागीरथ जी पाटीदार, पिता स्व. श्री हीरालाल जी पाटीदार, लसूड़िया कुलमी (बाँध) के यहाँ जाएगी।</p><p class="cp-note-en">The baraat will leave at 7:00 AM on Tuesday, 16 February for the home of Shri Bhagirath ji Patidar (son of Late Shri Hiralal ji Patidar), Lasudiya Kulmi (Bandh).</p></div>
+              <div class="cp-note"><p class="hi l-hi">बारात 16 फरवरी मंगलवार को सुबह 07:00 बजे श्री भागीरथ जी पाटीदार, पिता स्व. श्री हीरालाल जी पाटीदार, लसूड़िया कुलमी (बाँध) के यहाँ जाएगी।</p><p class="cp-note-en">The baraat will leave at 7:00 AM on Tuesday, 16 February for the home of Shri Bhagirath ji Patidar (son of Late Shri Hiralal ji Patidar), Lasudiya Kulmi (Bandh).</p></div>
               
             </div>
           </div>
@@ -500,21 +495,21 @@
 <ellipse class="s" cx="28" cy="70" rx="8" ry="20"/><ellipse class="s" cx="92" cy="70" rx="8" ry="20"/>
 <ellipse class="kd" cx="28" cy="70" rx="5" ry="15"/><ellipse class="kd" cx="92" cy="70" rx="5" ry="15"/>
 <circle class="b" cx="44" cy="100" r="3"/><circle class="b" cx="60" cy="102" r="3"/><circle class="b" cx="76" cy="100" r="3"/></svg>
-            <span class="cp-titles"><span class="cp-hi hd">संगीत संध्या</span><span class="cp-en">Sangeet</span></span>
-            <span class="cp-when"><span class="cp-day">17</span><span class="cp-mon hi">फरवरी</span><span class="cp-wd hi">बुधवार</span><span class="cp-chev" aria-hidden="true"></span></span>
+            <span class="cp-titles"><span class="cp-hi hd"><span class="l-hi">संगीत संध्या</span><span class="l-en" lang="en">Sangeet</span></span><span class="cp-en l-hi">Sangeet</span></span>
+            <span class="cp-when"><span class="cp-day">17</span><span class="cp-mon hi"><span class="l-hi">फरवरी</span><span class="l-en" lang="en">Feb</span></span><span class="cp-wd hi"><span class="l-hi">बुधवार</span><span class="l-en" lang="en">Wed</span></span><span class="cp-chev" aria-hidden="true"></span></span>
             <span class="badge" data-badge></span>
           </button>
           <div class="cp-body" id="cpb-sangeet">
             <div class="cp-inner">
               
               <p class="cp-tag">An evening of music &amp; dance</p>
-              <p class="cp-about hi">ढोलक की थाप, गीतों की मिठास और नृत्य की उमंग — संगीत संध्या में पूरा परिवार मिलकर इस खुशी को गीत-संगीत के साथ मनाएगा।</p>
-              <p class="cp-about-en">Dholak beats, folk songs and dancing: an evening when the whole family celebrates together.</p>
+              <p class="cp-about hi"><span class="l-hi">ढोलक की थाप, गीतों की मिठास और नृत्य की उमंग — संगीत संध्या में पूरा परिवार मिलकर इस खुशी को गीत-संगीत के साथ मनाएगा।</span><span class="l-en" lang="en">Dholak beats, folk songs and dancing: an evening when the whole family celebrates together.</span></p>
+              <p class="cp-about-en l-hi">Dholak beats, folk songs and dancing: an evening when the whole family celebrates together.</p>
               <ul class="cp-facts">
-                <li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg></span><span class="cf-k hi">दिनांक</span>
-                <span class="cf-v hi">बुधवार, 17 फरवरी 2027</span></li><li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span class="cf-k hi">स्थान</span>
-                <span class="cf-v hi"><a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener">निवास स्थान, माकड़ोन</a><span class="cf-sub">जिला उज्जैन (म.प्र.) · <a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener">मैप देखें ↗</a></span></span></li><li class="cf cf-dress"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 3a2.5 2.5 0 0 0-2.5 2.5h2A.5.5 0 1 1 12 6c-.55 0-1 .45-1 1v2.1l-7.6 5.3A1.4 1.4 0 0 0 4.2 17h15.6a1.4 1.4 0 0 0 .8-2.6L13 9.1V7.9A2.5 2.5 0 0 0 12 3zm0 8.1 6.3 4.4H5.7z"/></svg></span><span class="cf-k hi">वेशभूषा</span>
-                <span class="cf-v hi"><span class="sw" aria-hidden="true"><i style="background:#ff5fae"></i><i style="background:#7b2cbf"></i><i style="background:#ffd166"></i><i style="background:#06d6a0"></i></span>रंग-बिरंगा / इंडो-वेस्टर्न<span class="cf-sub">Colourful or Indo-western</span></span></li>
+                <li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg></span><span class="cf-k hi"><span class="l-hi">दिनांक</span><span class="l-en" lang="en">Date</span></span>
+                <span class="cf-v hi"><span class="l-hi">बुधवार, 17 फरवरी 2027</span><span class="l-en" lang="en">Wednesday, 17 February 2027</span></span></li><li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span class="cf-k hi"><span class="l-hi">स्थान</span><span class="l-en" lang="en">Place</span></span>
+                <span class="cf-v hi"><a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener"><span class="l-hi">निवास स्थान, माकड़ोन</span><span class="l-en" lang="en">Family home, Makdon</span></a><span class="cf-sub"><span class="l-hi">जिला उज्जैन (म.प्र.)</span><span class="l-en" lang="en">District Ujjain, Madhya Pradesh</span> · <a href="https://maps.app.goo.gl/Mqtom5b8pBmG8JNH7" target="_blank" rel="noopener"><span class="l-hi">मैप देखें ↗</span><span class="l-en" lang="en">View map ↗</span></a></span></span></li><li class="cf cf-dress"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 3a2.5 2.5 0 0 0-2.5 2.5h2A.5.5 0 1 1 12 6c-.55 0-1 .45-1 1v2.1l-7.6 5.3A1.4 1.4 0 0 0 4.2 17h15.6a1.4 1.4 0 0 0 .8-2.6L13 9.1V7.9A2.5 2.5 0 0 0 12 3zm0 8.1 6.3 4.4H5.7z"/></svg></span><span class="cf-k hi"><span class="l-hi">वेशभूषा</span><span class="l-en" lang="en">Dress code</span></span>
+                <span class="cf-v hi"><span class="sw" aria-hidden="true"><i style="background:#ff5fae"></i><i style="background:#7b2cbf"></i><i style="background:#ffd166"></i><i style="background:#06d6a0"></i></span><span class="l-hi">रंग-बिरंगा / इंडो-वेस्टर्न</span><span class="l-en" lang="en">Colourful or Indo-western</span><span class="cf-sub l-hi">Colourful or Indo-western</span></span></li>
               </ul>
               
               
@@ -537,32 +532,32 @@
 <path class="a" d="M43 78C47 91 73 91 77 78Z"/><path class="a" d="M74 78L88 73L79 85Z"/>
 <circle class="mg" cx="27" cy="86" r="6"/><circle class="my" cx="93" cy="86" r="6"/><circle class="my" cx="38" cy="93" r="4.5"/><circle class="mg" cx="82" cy="93" r="4.5"/>
 <circle class="kum" cx="60" cy="94" r="4"/></svg>
-            <span class="cp-titles"><span class="cp-hi hd">आशीर्वाद समारोह</span><span class="cp-en">Ashirwad Samaroh</span></span>
-            <span class="cp-when"><span class="cp-day">18</span><span class="cp-mon hi">फरवरी</span><span class="cp-wd hi">गुरुवार</span><span class="cp-chev" aria-hidden="true"></span></span>
+            <span class="cp-titles"><span class="cp-hi hd"><span class="l-hi">आशीर्वाद समारोह</span><span class="l-en" lang="en">Ashirwad Samaroh</span></span><span class="cp-en l-hi">Ashirwad Samaroh</span></span>
+            <span class="cp-when"><span class="cp-day">18</span><span class="cp-mon hi"><span class="l-hi">फरवरी</span><span class="l-en" lang="en">Feb</span></span><span class="cp-wd hi"><span class="l-hi">गुरुवार</span><span class="l-en" lang="en">Thu</span></span><span class="cp-chev" aria-hidden="true"></span></span>
             <span class="badge" data-badge></span>
           </button>
           <div class="cp-body" id="cpb-ashirwad-samaroh">
             <div class="cp-inner">
-              <p class="cp-full hd">आशीर्वाद समारोह एवं स्वरुचिभोज</p>
+              <p class="cp-full hd"><span class="l-hi">आशीर्वाद समारोह एवं स्वरुचिभोज</span><span class="l-en" lang="en">Ashirwad Samaroh &amp; Dinner</span></p>
               <p class="cp-tag">Blessing ceremony &amp; dinner</p>
-              <p class="cp-about hi">नवदम्पति को आशीर्वाद देने हेतु आप सपरिवार सादर आमंत्रित हैं। स्वरुचिभोज के साथ इस मंगल अवसर पर पधारकर हमारी खुशियों को दोगुना करें।</p>
-              <p class="cp-about-en">You and your family are warmly invited to bless the newlyweds, followed by dinner (swaruchi bhoj). Your presence will make the occasion complete.</p>
+              <p class="cp-about hi"><span class="l-hi">नवदम्पति को आशीर्वाद देने हेतु आप सपरिवार सादर आमंत्रित हैं। स्वरुचिभोज के साथ इस मंगल अवसर पर पधारकर हमारी खुशियों को दोगुना करें।</span><span class="l-en" lang="en">You and your family are warmly invited to bless the newlyweds, followed by dinner (swaruchi bhoj). Your presence will make the occasion complete.</span></p>
+              <p class="cp-about-en l-hi">You and your family are warmly invited to bless the newlyweds, followed by dinner (swaruchi bhoj). Your presence will make the occasion complete.</p>
               <ul class="cp-facts">
-                <li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg></span><span class="cf-k hi">दिनांक</span>
-                <span class="cf-v hi">गुरुवार, 18 फरवरी 2027</span></li><li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5v5.4l4 2.3-1 1.7-5-2.9V7z"/></svg></span><span class="cf-k hi">समय</span>
-                <span class="cf-v hi">शाम 04:00 बजे से आपके आगमन तक<span class="cf-sub">From 4:00 PM onwards</span></span></li><li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span class="cf-k hi">स्थान</span>
-                <span class="cf-v hi"><a href="https://maps.app.goo.gl/egrfGFivVz89nwz58" target="_blank" rel="noopener">श्री वैदेव गार्डन, माकड़ोन</a><span class="cf-sub">जिला उज्जैन (म.प्र.) · <a href="https://maps.app.goo.gl/egrfGFivVz89nwz58" target="_blank" rel="noopener">मैप देखें ↗</a></span></span></li><li class="cf cf-dress"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 3a2.5 2.5 0 0 0-2.5 2.5h2A.5.5 0 1 1 12 6c-.55 0-1 .45-1 1v2.1l-7.6 5.3A1.4 1.4 0 0 0 4.2 17h15.6a1.4 1.4 0 0 0 .8-2.6L13 9.1V7.9A2.5 2.5 0 0 0 12 3zm0 8.1 6.3 4.4H5.7z"/></svg></span><span class="cf-k hi">वेशभूषा</span>
-                <span class="cf-v hi"><span class="sw" aria-hidden="true"><i style="background:#7b1626"></i><i style="background:#d4a017"></i></span>पारंपरिक / एथनिक — मैरून व सुनहरा<span class="cf-sub">Ethnic — maroon &amp; gold</span></span></li>
+                <li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg></span><span class="cf-k hi"><span class="l-hi">दिनांक</span><span class="l-en" lang="en">Date</span></span>
+                <span class="cf-v hi"><span class="l-hi">गुरुवार, 18 फरवरी 2027</span><span class="l-en" lang="en">Thursday, 18 February 2027</span></span></li><li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5v5.4l4 2.3-1 1.7-5-2.9V7z"/></svg></span><span class="cf-k hi"><span class="l-hi">समय</span><span class="l-en" lang="en">Time</span></span>
+                <span class="cf-v hi"><span class="l-hi">शाम 04:00 बजे से आपके आगमन तक</span><span class="l-en" lang="en">From 4:00 PM onwards</span><span class="cf-sub l-hi">From 4:00 PM onwards</span></span></li><li class="cf"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span class="cf-k hi"><span class="l-hi">स्थान</span><span class="l-en" lang="en">Place</span></span>
+                <span class="cf-v hi"><a href="https://maps.app.goo.gl/egrfGFivVz89nwz58" target="_blank" rel="noopener"><span class="l-hi">श्री वैदेव गार्डन, माकड़ोन</span><span class="l-en" lang="en">Shri Vaidev Garden, Makdon</span></a><span class="cf-sub"><span class="l-hi">जिला उज्जैन (म.प्र.)</span><span class="l-en" lang="en">District Ujjain, Madhya Pradesh</span> · <a href="https://maps.app.goo.gl/egrfGFivVz89nwz58" target="_blank" rel="noopener"><span class="l-hi">मैप देखें ↗</span><span class="l-en" lang="en">View map ↗</span></a></span></span></li><li class="cf cf-dress"><span class="cf-ico"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 3a2.5 2.5 0 0 0-2.5 2.5h2A.5.5 0 1 1 12 6c-.55 0-1 .45-1 1v2.1l-7.6 5.3A1.4 1.4 0 0 0 4.2 17h15.6a1.4 1.4 0 0 0 .8-2.6L13 9.1V7.9A2.5 2.5 0 0 0 12 3zm0 8.1 6.3 4.4H5.7z"/></svg></span><span class="cf-k hi"><span class="l-hi">वेशभूषा</span><span class="l-en" lang="en">Dress code</span></span>
+                <span class="cf-v hi"><span class="sw" aria-hidden="true"><i style="background:#7b1626"></i><i style="background:#d4a017"></i></span><span class="l-hi">पारंपरिक / एथनिक — मैरून व सुनहरा</span><span class="l-en" lang="en">Ethnic — maroon &amp; gold</span><span class="cf-sub l-hi">Ethnic — maroon &amp; gold</span></span></li>
               </ul>
               
-              <div class="cp-note"><p class="hi">मामेरा प्रथा बंद है।</p><p class="cp-note-en">Note: the mamera custom is discontinued.</p></div>
+              <div class="cp-note"><p class="hi l-hi">मामेरा प्रथा बंद है।</p><p class="cp-note-en">Note: the mamera custom is discontinued.</p></div>
               
             </div>
           </div>
         </article>
         </div>
 
-        <p class="mamera hi reveal">( मामेरा प्रथा बंद है )</p>
+        <p class="mamera hi reveal"><span class="l-hi">( मामेरा प्रथा बंद है )</span><span class="l-en" lang="en">( The mamera custom is discontinued )</span></p>
       </div>
     </section>
 
@@ -570,19 +565,19 @@
     <section class="section venue xp theme-home" id="venue">
       <div class="deco-top deco-lights" aria-hidden="true"></div>
       <div class="container">
-        <h2 class="section-title light reveal rv-blur"><span class="hi">कार्यक्रम स्थल</span>आशीर्वाद समारोह एवं स्वरुचिभोज</h2>
+        <h2 class="section-title light reveal rv-blur"><span class="hi l-hi">कार्यक्रम स्थल</span><span class="kick-en l-en">The venue</span><span class="l-hi">आशीर्वाद समारोह एवं स्वरुचिभोज</span><span class="l-en" lang="en">Ashirwad Samaroh &amp; Dinner</span></h2>
 
         <div class="venue-grid single">
           <div class="venue-info reveal rv-zoom">
-            <p class="vi-date hd">गुरुवार, 18 फरवरी 2027</p>
-            <p class="vi-time hi">शाम 04:00 बजे से आपके आगमन तक</p>
-            <h3 class="hd">श्री वैदेव गार्डन, माकड़ोन</h3>
-            <p class="vi-sub hi">जिला उज्जैन (म.प्र.)</p>
-            <p class="vi-en">Shri Vaidev Garden, Makdon, District Ujjain, Madhya Pradesh</p>
+            <p class="vi-date hd"><span class="l-hi">गुरुवार, 18 फरवरी 2027</span><span class="l-en" lang="en">Thursday, 18 February 2027</span></p>
+            <p class="vi-time hi"><span class="l-hi">शाम 04:00 बजे से आपके आगमन तक</span><span class="l-en" lang="en">From 4:00 PM onwards</span></p>
+            <h3 class="hd"><span class="l-hi">श्री वैदेव गार्डन, माकड़ोन</span><span class="l-en" lang="en">Shri Vaidev Garden, Makdon</span></h3>
+            <p class="vi-sub hi"><span class="l-hi">जिला उज्जैन (म.प्र.)</span><span class="l-en" lang="en">District Ujjain, Madhya Pradesh</span></p>
+            <p class="vi-en l-hi">Shri Vaidev Garden, Makdon, District Ujjain, Madhya Pradesh</p>
             <div class="vi-actions">
-              <a class="btn btn-accent" href="https://www.google.com/maps/dir/?api=1&destination=23.505071,76.0816637" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>रास्ता देखें</a>
+              <a class="btn btn-accent" href="https://www.google.com/maps/dir/?api=1&destination=23.505071,76.0816637" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span class="l-hi">रास्ता देखें</span><span class="l-en" lang="en">Get directions</span></a>
             </div>
-            <p class="vi-note hi">कुँवासी आमंत्रण: कृपया 18.02.2027, गुरुवार दोपहर 01:00 बजे कुँवासी को साथ लेकर पधारें।</p>
+            <p class="vi-note hi"><span class="l-hi">कुँवासी आमंत्रण: कृपया 18.02.2027, गुरुवार दोपहर 01:00 बजे कुँवासी को साथ लेकर पधारें।</span><span class="l-en" lang="en">Kunwasi invitation: please come with the kunwasi at 1:00 PM on Thursday, 18 February.</span></p>
           </div>
         </div>
       </div>
@@ -590,13 +585,13 @@
 
     <section class="section contact xp" id="contact">
       <div class="container">
-        <h2 class="section-title sm reveal rv-blur"><span class="hi">संपर्क / हेल्पलाइन</span>Need Help?</h2>
+        <h2 class="section-title sm reveal rv-blur"><span class="hi l-hi">संपर्क / हेल्पलाइन</span><span class="kick-en l-en">Helpline</span>Need Help?</h2>
         <div class="ct-grid"><div class="ct reveal rv-left"><span class="ct-avatar">P</span>
-            <div class="ct-text"><p class="ct-name hd">प्रकाश बढ़िया</p><p class="ct-phone">+91 79993 60391</p></div>
+            <div class="ct-text"><p class="ct-name hd"><span class="l-hi">प्रकाश बढ़िया</span><span class="l-en" lang="en">Prakash Badiya</span></p><p class="ct-phone">+91 79993 60391</p></div>
             <div class="ct-btns"><a class="ct-ic ct-call" href="tel:+917999360391" aria-label="प्रकाश बढ़िया को कॉल करें" title="कॉल करें"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg></a><a class="ct-ic ct-wa" href="https://wa.me/917999360391?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%F0%9F%99%8F%20%E0%A4%B0%E0%A5%8B%E0%A4%B9%E0%A4%BF%E0%A4%A4%20%E0%A4%B8%E0%A4%82%E0%A4%97%20%E0%A4%AC%E0%A5%81%E0%A4%B2%E0%A4%AC%E0%A5%81%E0%A4%B2%20%E0%A4%95%E0%A5%87%20%E0%A4%B5%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B9%20%E0%A4%95%E0%A5%87%20%E0%A4%B8%E0%A4%82%E0%A4%AC%E0%A4%82%E0%A4%A7%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener" aria-label="प्रकाश बढ़िया को WhatsApp करें" title="WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a></div></div><div class="ct reveal "><span class="ct-avatar">R</span>
-            <div class="ct-text"><p class="ct-name hd">राहुल बढ़िया</p><p class="ct-phone">+91 97528 48898</p></div>
+            <div class="ct-text"><p class="ct-name hd"><span class="l-hi">राहुल बढ़िया</span><span class="l-en" lang="en">Rahul Badiya</span></p><p class="ct-phone">+91 97528 48898</p></div>
             <div class="ct-btns"><a class="ct-ic ct-call" href="tel:+919752848898" aria-label="राहुल बढ़िया को कॉल करें" title="कॉल करें"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg></a><a class="ct-ic ct-wa" href="https://wa.me/919752848898?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%F0%9F%99%8F%20%E0%A4%B0%E0%A5%8B%E0%A4%B9%E0%A4%BF%E0%A4%A4%20%E0%A4%B8%E0%A4%82%E0%A4%97%20%E0%A4%AC%E0%A5%81%E0%A4%B2%E0%A4%AC%E0%A5%81%E0%A4%B2%20%E0%A4%95%E0%A5%87%20%E0%A4%B5%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B9%20%E0%A4%95%E0%A5%87%20%E0%A4%B8%E0%A4%82%E0%A4%AC%E0%A4%82%E0%A4%A7%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener" aria-label="राहुल बढ़िया को WhatsApp करें" title="WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a></div></div><div class="ct reveal rv-right"><span class="ct-avatar">R</span>
-            <div class="ct-text"><p class="ct-name hd">रोहित बढ़िया</p><p class="ct-phone">+91 95892 71324</p></div>
+            <div class="ct-text"><p class="ct-name hd"><span class="l-hi">रोहित बढ़िया</span><span class="l-en" lang="en">Rohit Badiya</span></p><p class="ct-phone">+91 95892 71324</p></div>
             <div class="ct-btns"><a class="ct-ic ct-call" href="tel:+919589271324" aria-label="रोहित बढ़िया को कॉल करें" title="कॉल करें"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg></a><a class="ct-ic ct-wa" href="https://wa.me/919589271324?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%F0%9F%99%8F%20%E0%A4%B0%E0%A5%8B%E0%A4%B9%E0%A4%BF%E0%A4%A4%20%E0%A4%B8%E0%A4%82%E0%A4%97%20%E0%A4%AC%E0%A5%81%E0%A4%B2%E0%A4%AC%E0%A5%81%E0%A4%B2%20%E0%A4%95%E0%A5%87%20%E0%A4%B5%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B9%20%E0%A4%95%E0%A5%87%20%E0%A4%B8%E0%A4%82%E0%A4%AC%E0%A4%82%E0%A4%A7%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener" aria-label="रोहित बढ़िया को WhatsApp करें" title="WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a></div></div></div>
       </div>
     </section>
@@ -604,11 +599,11 @@
     <!-- ============ FAMILY ============ -->
     <section class="section family xp" id="family">
       <div class="container narrow">
-        <h2 class="section-title reveal rv-blur"><span class="hi">स्नेह निमंत्रण</span>With love from the family</h2>
+        <h2 class="section-title reveal rv-blur"><span class="hi l-hi">स्नेह निमंत्रण</span><span class="kick-en l-en">A warm invitation</span>With love from the family</h2>
         <div class="family-grid">
           <div class="fam-card reveal rv-zoom">
-            <h3 class="hd">प्रेषक</h3>
-            <div class="sender"><p class="hi">प. अनोखीलाल बढ़िया<br>प. मनोहरलाल बढ़िया<br>प. कमलकिशोर बढ़िया<br>प. कैलाशचंद्र बढ़िया</p><p class="sender-place hi">निवासी – माकड़ोन, जिला उज्जैन (म.प्र.)</p></div>
+            <h3 class="hd"><span class="l-hi">प्रेषक</span><span class="l-en" lang="en">Invited by</span></h3>
+            <div class="sender"><p class="hi"><span class="l-hi">प. अनोखीलाल बढ़िया<br>प. मनोहरलाल बढ़िया<br>प. कमलकिशोर बढ़िया<br>प. कैलाशचंद्र बढ़िया</span><span class="l-en" lang="en">Shri Anokhilal Badiya<br>Shri Manoharlal Badiya<br>Shri Kamalkishor Badiya<br>Shri Kailashchandra Badiya</span></p><p class="sender-place hi"><span class="l-hi">निवासी – माकड़ोन, जिला उज्जैन (म.प्र.)</span><span class="l-en" lang="en">Makdon, District Ujjain (MP)</span></p></div>
           </div>
         </div>
       </div>
@@ -619,8 +614,8 @@
         <div class="al-card reveal rv-zoom">
           <div class="al-film" aria-hidden="true"></div>
           <span class="al-ico"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 3 7.17 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.17L15 3H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span>
-          <h2 class="al-title"><span class="hd">फ़ोटो और वीडियो</span>Photos &amp; Videos</h2>
-          <p class="al-v hi">विवाह के बाद सभी फ़ोटो और वीडियो यहीं देख सकेंगे।</p><p class="al-en">After the wedding, all photos &amp; videos will be shared right here.</p><span class="al-soon hd">जल्द आ रहा है · Coming soon</span>
+          <h2 class="al-title"><span class="hd l-hi">फ़ोटो और वीडियो</span>Photos &amp; Videos</h2>
+          <p class="al-v hi"><span class="l-hi">विवाह के बाद सभी फ़ोटो और वीडियो यहीं देख सकेंगे।</span><span class="l-en" lang="en">After the wedding, all photos &amp; videos will be shared right here.</span></p><p class="al-en l-hi">After the wedding, all photos &amp; videos will be shared right here.</p><span class="al-soon hd"><span class="l-hi">जल्द आ रहा है · Coming soon</span><span class="l-en" lang="en">Coming soon</span></span>
         </div>
       </div>
     </section>
@@ -628,24 +623,31 @@
     <!-- ============ SAVE THE DATE ============ -->
     <section class="section save xp" id="save-the-date">
       <div class="container narrow">
-        <h2 class="section-title light reveal rv-blur"><span class="hi">तारीख याद रखें</span>Save the Date</h2>
-        <p class="save-text reveal">आशीर्वाद समारोह एवं स्वरुचिभोज की तारीख अपने कैलेंडर में जोड़ें और निमंत्रण परिवार व मित्रों के साथ साझा करें।<br>
-          <span class="en-sub">Add the reception to your calendar and share the invitation.</span></p>
+        <h2 class="section-title light reveal rv-blur"><span class="hi l-hi">तारीख याद रखें</span><span class="kick-en l-en">Mark your calendar</span>Save the Date</h2>
+        <p class="save-text reveal"><span class="l-hi">आशीर्वाद समारोह एवं स्वरुचिभोज की तारीख अपने कैलेंडर में जोड़ें और निमंत्रण परिवार व मित्रों के साथ साझा करें।</span><span class="l-en" lang="en">Add the reception to your calendar and share the invitation.</span><br class="l-hi">
+          <span class="en-sub l-hi">Add the reception to your calendar and share the invitation.</span></p>
         <div class="save-actions reveal">
           <!-- Google Calendar link; js/main.js switches it to the .ics file on iPhone, iPad and Mac -->
           <a class="btn btn-accent" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%E0%A4%86%E0%A4%B6%E0%A5%80%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%E0%A4%B8%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8B%E0%A4%B9%20%E0%A4%8F%E0%A4%B5%E0%A4%82%20%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A5%81%E0%A4%9A%E0%A4%BF%E0%A4%AD%E0%A5%8B%E0%A4%9C%20%28Ashirwad%20Samaroh%29%20%E2%80%93%20%E0%A4%B0%E0%A5%8B%E0%A4%B9%E0%A4%BF%E0%A4%A4%20%E0%A4%B8%E0%A4%82%E0%A4%97%20%E0%A4%AC%E0%A5%81%E0%A4%B2%E0%A4%AC%E0%A5%81%E0%A4%B2&amp;dates=20270218T103000Z%2F20270218T153000Z&amp;location=%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80%20%E0%A4%B5%E0%A5%88%E0%A4%A6%E0%A5%87%E0%A4%B5%20%E0%A4%97%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A1%E0%A4%A8%2C%20%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%A1%E0%A4%BC%E0%A5%8B%E0%A4%A8%2C%20%E0%A4%9C%E0%A4%BF%E0%A4%B2%E0%A4%BE%20%E0%A4%89%E0%A4%9C%E0%A5%8D%E0%A4%9C%E0%A5%88%E0%A4%A8%20%28%E0%A4%AE.%E0%A4%AA%E0%A5%8D%E0%A4%B0.%29&amp;details=%E0%A4%A8%E0%A4%B5%E0%A4%A6%E0%A4%AE%E0%A5%8D%E0%A4%AA%E0%A4%A4%E0%A4%BF%20%E0%A4%95%E0%A5%8B%20%E0%A4%86%E0%A4%B6%E0%A5%80%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%E0%A4%A6%E0%A5%87%E0%A4%A8%E0%A5%87%20%E0%A4%B9%E0%A5%87%E0%A4%A4%E0%A5%81%20%E0%A4%86%E0%A4%AA%20%E0%A4%B8%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0%20%E0%A4%B8%E0%A4%BE%E0%A4%A6%E0%A4%B0%20%E0%A4%86%E0%A4%AE%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%A4%20%E0%A4%B9%E0%A5%88%E0%A4%82%E0%A5%A4%20%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A5%81%E0%A4%9A%E0%A4%BF%E0%A4%AD%E0%A5%8B%E0%A4%9C%20%E0%A4%95%E0%A5%87%20%E0%A4%B8%E0%A4%BE%E0%A4%A5%20%E0%A4%87%E0%A4%B8%20%E0%A4%AE%E0%A4%82%E0%A4%97%E0%A4%B2%20%E0%A4%85%E0%A4%B5%E0%A4%B8%E0%A4%B0%20%E0%A4%AA%E0%A4%B0%20%E0%A4%AA%E0%A4%A7%E0%A4%BE%E0%A4%B0%E0%A4%95%E0%A4%B0%20%E0%A4%B9%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%96%E0%A5%81%E0%A4%B6%E0%A4%BF%E0%A4%AF%E0%A5%8B%E0%A4%82%20%E0%A4%95%E0%A5%8B%20%E0%A4%A6%E0%A5%8B%E0%A4%97%E0%A5%81%E0%A4%A8%E0%A4%BE%20%E0%A4%95%E0%A4%B0%E0%A5%87%E0%A4%82%E0%A5%A4%0A%0A%E0%A4%B2%E0%A5%8B%E0%A4%95%E0%A5%87%E0%A4%B6%E0%A4%A8%3A%20https%3A%2F%2Fmaps.app.goo.gl%2FegrfGFivVz89nwz58%0Ahttps%3A%2F%2Frohitshadi.badiya.in%2Fashirwad-samaroh.html" data-ics="assets/calendar/ashirwad-samaroh.ics"
-            target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg>कैलेंडर में जोड़ें · आशीर्वाद समारोह</a>
+            target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg><span class="l-hi">कैलेंडर में जोड़ें · आशीर्वाद समारोह</span><span class="l-en" lang="en">Add to calendar · Reception</span></a>
           <a class="btn btn-wa" data-share-wa data-text="🙏 मंगल परिणय – रोहित संग बुलबुल
 🔥 शुभलग्न: मंगलवार, 16 फरवरी 2027
 🌼 आशीर्वाद समारोह एवं स्वरुचिभोज: गुरुवार, 18 फरवरी 2027, शाम 04:00 बजे से आपके आगमन तक
 📍 श्री वैदेव गार्डन, माकड़ोन
-आप सपरिवार सादर आमंत्रित हैं।" data-path="" href="https://wa.me/?text=%F0%9F%99%8F%20%E0%A4%AE%E0%A4%82%E0%A4%97%E0%A4%B2%20%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%A3%E0%A4%AF%20%E2%80%93%20%E0%A4%B0%E0%A5%8B%E0%A4%B9%E0%A4%BF%E0%A4%A4%20%E0%A4%B8%E0%A4%82%E0%A4%97%20%E0%A4%AC%E0%A5%81%E0%A4%B2%E0%A4%AC%E0%A5%81%E0%A4%B2%0A%F0%9F%94%A5%20%E0%A4%B6%E0%A5%81%E0%A4%AD%E0%A4%B2%E0%A4%97%E0%A5%8D%E0%A4%A8%3A%20%E0%A4%AE%E0%A4%82%E0%A4%97%E0%A4%B2%E0%A4%B5%E0%A4%BE%E0%A4%B0%2C%2016%20%E0%A4%AB%E0%A4%B0%E0%A4%B5%E0%A4%B0%E0%A5%80%202027%0A%F0%9F%8C%BC%20%E0%A4%86%E0%A4%B6%E0%A5%80%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%E0%A4%B8%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8B%E0%A4%B9%20%E0%A4%8F%E0%A4%B5%E0%A4%82%20%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A5%81%E0%A4%9A%E0%A4%BF%E0%A4%AD%E0%A5%8B%E0%A4%9C%3A%20%E0%A4%97%E0%A5%81%E0%A4%B0%E0%A5%81%E0%A4%B5%E0%A4%BE%E0%A4%B0%2C%2018%20%E0%A4%AB%E0%A4%B0%E0%A4%B5%E0%A4%B0%E0%A5%80%202027%2C%20%E0%A4%B6%E0%A4%BE%E0%A4%AE%2004%3A00%20%E0%A4%AC%E0%A4%9C%E0%A5%87%20%E0%A4%B8%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20%E0%A4%86%E0%A4%97%E0%A4%AE%E0%A4%A8%20%E0%A4%A4%E0%A4%95%0A%F0%9F%93%8D%20%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80%20%E0%A4%B5%E0%A5%88%E0%A4%A6%E0%A5%87%E0%A4%B5%20%E0%A4%97%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A1%E0%A4%A8%2C%20%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%A1%E0%A4%BC%E0%A5%8B%E0%A4%A8%0A%E0%A4%86%E0%A4%AA%20%E0%A4%B8%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0%20%E0%A4%B8%E0%A4%BE%E0%A4%A6%E0%A4%B0%20%E0%A4%86%E0%A4%AE%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%A4%20%E0%A4%B9%E0%A5%88%E0%A4%82%E0%A5%A4%0A%0Ahttps%3A//rohitshadi.badiya.in/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>WhatsApp पर भेजें</a>
-          <button class="btn btn-ghost" type="button" data-copy data-path=""><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10.6 13.4a1 1 0 0 1 0-1.4l3.4-3.4a3 3 0 1 1 4.2 4.2l-2 2-1.4-1.4 2-2a1 1 0 0 0-1.4-1.4L12 13.4a1 1 0 0 1-1.4 0zm2.8-2.8a1 1 0 0 1 0 1.4L10 15.4a3 3 0 1 1-4.2-4.2l2-2 1.4 1.4-2 2a1 1 0 0 0 1.4 1.4l3.4-3.4a1 1 0 0 1 1.4 0z"/></svg>लिंक कॉपी करें</button>
+आप सपरिवार सादर आमंत्रित हैं।" data-text-en="🙏 Wedding of Rohit &amp; Bulbul
+🔥 Shubh Lagna (wedding): Tuesday, 16 February 2027
+🌼 Ashirwad Samaroh &amp; dinner: Thursday, 18 February 2027, From 4:00 PM onwards
+📍 Shri Vaidev Garden, Makdon, District Ujjain, Madhya Pradesh
+You and your family are warmly invited." data-path="" href="https://wa.me/?text=%F0%9F%99%8F%20%E0%A4%AE%E0%A4%82%E0%A4%97%E0%A4%B2%20%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%A3%E0%A4%AF%20%E2%80%93%20%E0%A4%B0%E0%A5%8B%E0%A4%B9%E0%A4%BF%E0%A4%A4%20%E0%A4%B8%E0%A4%82%E0%A4%97%20%E0%A4%AC%E0%A5%81%E0%A4%B2%E0%A4%AC%E0%A5%81%E0%A4%B2%0A%F0%9F%94%A5%20%E0%A4%B6%E0%A5%81%E0%A4%AD%E0%A4%B2%E0%A4%97%E0%A5%8D%E0%A4%A8%3A%20%E0%A4%AE%E0%A4%82%E0%A4%97%E0%A4%B2%E0%A4%B5%E0%A4%BE%E0%A4%B0%2C%2016%20%E0%A4%AB%E0%A4%B0%E0%A4%B5%E0%A4%B0%E0%A5%80%202027%0A%F0%9F%8C%BC%20%E0%A4%86%E0%A4%B6%E0%A5%80%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%A6%20%E0%A4%B8%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8B%E0%A4%B9%20%E0%A4%8F%E0%A4%B5%E0%A4%82%20%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A5%81%E0%A4%9A%E0%A4%BF%E0%A4%AD%E0%A5%8B%E0%A4%9C%3A%20%E0%A4%97%E0%A5%81%E0%A4%B0%E0%A5%81%E0%A4%B5%E0%A4%BE%E0%A4%B0%2C%2018%20%E0%A4%AB%E0%A4%B0%E0%A4%B5%E0%A4%B0%E0%A5%80%202027%2C%20%E0%A4%B6%E0%A4%BE%E0%A4%AE%2004%3A00%20%E0%A4%AC%E0%A4%9C%E0%A5%87%20%E0%A4%B8%E0%A5%87%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20%E0%A4%86%E0%A4%97%E0%A4%AE%E0%A4%A8%20%E0%A4%A4%E0%A4%95%0A%F0%9F%93%8D%20%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80%20%E0%A4%B5%E0%A5%88%E0%A4%A6%E0%A5%87%E0%A4%B5%20%E0%A4%97%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A1%E0%A4%A8%2C%20%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%A1%E0%A4%BC%E0%A5%8B%E0%A4%A8%0A%E0%A4%86%E0%A4%AA%20%E0%A4%B8%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0%20%E0%A4%B8%E0%A4%BE%E0%A4%A6%E0%A4%B0%20%E0%A4%86%E0%A4%AE%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%A4%20%E0%A4%B9%E0%A5%88%E0%A4%82%E0%A5%A4%0A%0Ahttps%3A//rohitshadi.badiya.in/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg><span class="l-hi">WhatsApp पर भेजें</span><span class="l-en" lang="en">Share on WhatsApp</span></a>
+          <button class="btn btn-ghost" type="button" data-copy data-path=""><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10.6 13.4a1 1 0 0 1 0-1.4l3.4-3.4a3 3 0 1 1 4.2 4.2l-2 2-1.4-1.4 2-2a1 1 0 0 0-1.4-1.4L12 13.4a1 1 0 0 1-1.4 0zm2.8-2.8a1 1 0 0 1 0 1.4L10 15.4a3 3 0 1 1-4.2-4.2l2-2 1.4 1.4-2 2a1 1 0 0 0 1.4 1.4l3.4-3.4a1 1 0 0 1 1.4 0z"/></svg><span class="l-hi">लिंक कॉपी करें</span><span class="l-en" lang="en">Copy link</span></button>
         </div>
       </div>
     </section>
   </main>
 
+  <button class="lang-switch" id="lang-switch" type="button" aria-pressed="false" aria-label="English / हिंदी">
+    <span class="ls-opt ls-hi">हिंदी</span><span class="ls-opt ls-en">English</span>
+  </button>
   <audio id="bg-music" src="assets/music/shehnai.wav" loop preload="none"></audio>
   <button class="music-btn" id="music-btn" type="button" aria-pressed="false" aria-label="संगीत चालू / बंद करें" hidden>
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -659,11 +661,11 @@
 
   <footer class="footer">
     <div class="footer-mandala" aria-hidden="true"></div>
-    <p class="footer-mangal hd reveal">मंगल परिणय</p>
+    <p class="footer-mangal hd reveal"><span class="l-hi">मंगल परिणय</span><span class="l-en" lang="en">The Wedding</span></p>
     <p class="footer-names reveal rv-zoom">Rohit <span class="amp">&amp;</span> Bulbul</p>
     <p class="hashtag reveal">#RohitWedsBulbul</p>
-    <p class="hi footer-hi reveal">दर्शनाभिलाषी – समस्त बढ़िया परिवार, मेवासा एवं माकड़ोन</p>
-    <p class="footer-small reveal">09 – 18 फरवरी 2027 &nbsp;·&nbsp; माकड़ोन, जिला उज्जैन (म.प्र.)</p>
+    <p class="hi footer-hi reveal"><span class="l-hi">दर्शनाभिलाषी – समस्त बढ़िया परिवार, मेवासा एवं माकड़ोन</span><span class="l-en" lang="en">With love, the whole Badiya family, Mewasa &amp; Makdon</span></p>
+    <p class="footer-small reveal"><span class="l-hi">09 – 18 फरवरी 2027 &nbsp;·&nbsp; माकड़ोन, जिला उज्जैन (म.प्र.)</span><span class="l-en" lang="en">9 – 18 February 2027 &nbsp;·&nbsp; Makdon, District Ujjain (MP)</span></p>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

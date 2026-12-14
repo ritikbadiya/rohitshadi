@@ -5,6 +5,8 @@
   'use strict';
 
   var EVENTS = window.WEDDING_EVENTS || [];
+  // the hero's next-ceremony box starts with the prelude (शुभारंभ), then the ceremonies
+  var NEXT_LIST = (window.NEXT_PRELUDE || []).concat(EVENTS);
   var SITE_URL = window.SITE_URL || 'https://rohitshadi.badiya.in/';
   var DAY = 86400000;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,6 +19,8 @@
   function setText(el, text) { if (el && el.textContent !== text) el.textContent = text; }
   function pad(n) { return n < 10 ? '0' + n : String(n); }
   function store(key, val) { try { if (val === undefined) return localStorage.getItem(key); localStorage.setItem(key, val); } catch (e) { return null; } }
+  function isEn() { return document.documentElement.classList.contains('lang-en'); }
+  function L(hi, en) { return isEn() ? en : hi; }
   function session(key, val) { try { if (val === undefined) return sessionStorage.getItem(key); sessionStorage.setItem(key, val); } catch (e) { return null; } }
 
   /* ========================================================== music */
@@ -128,11 +132,11 @@
   }
   function badgeText(ev, now, next) {
     var st = statusOf(ev, now);
-    if (st === 'done') return 'सम्पन्न ✓';
-    if (st === 'today') return 'आज 🎉';
+    if (st === 'done') return L('सम्पन्न ✓', 'Done ✓');
+    if (st === 'today') return L('आज 🎉', 'Today 🎉');
     var days = Math.ceil((ev.dayStart - now) / DAY);
-    if (next && next.slug === ev.slug) return days === 1 ? 'अगला · कल' : 'अगला · ' + days + ' दिन शेष';
-    return days === 1 ? 'कल' : days + ' दिन शेष';
+    var left = days === 1 ? L('कल', 'Tomorrow') : L(days + ' दिन शेष', days + ' days to go');
+    return next && next.slug === ev.slug ? L('अगला · ', 'Next · ') + left : left;
   }
   function fillCountdown(el, target, now) {
     var s = Math.max(0, Math.floor((target - now) / 1000));
@@ -158,7 +162,7 @@
       el.classList.toggle('is-next', !!next && next.slug === ev.slug && st === 'upcoming');
       el.classList.toggle('is-current', ev.slug === currentSlug);
       var badge = $('[data-badge]', el);
-      if (badge) setText(badge, ev.slug === currentSlug && el.classList.contains('mini') ? 'आप यहाँ हैं' : badgeText(ev, now, next));
+      if (badge) setText(badge, ev.slug === currentSlug && el.classList.contains('mini') ? L('आप यहाँ हैं', 'You are here') : badgeText(ev, now, next));
     });
     if (trackLine && EVENTS.length > 1) {
       var reached = -1;
@@ -169,7 +173,8 @@
 
   function updateNext(now) {
     if (!nextBox) return;
-    var ev = nextEvent(now);
+    var ev = null;
+    for (var i = 0; i < NEXT_LIST.length; i++) if (statusOf(NEXT_LIST[i], now) !== 'done') { ev = NEXT_LIST[i]; break; }
     var link = $('[data-next-link]', nextBox);
     var date = $('[data-next-date]', nextBox);
     var cd = $('[data-next-countdown]', nextBox);
@@ -178,22 +183,22 @@
     if (!ev) {
       label.hidden = true; link.hidden = true; date.hidden = true; cd.hidden = true;
       msg.hidden = false;
-      setText(msg, 'विवाह सम्पन्न हुआ 🙏 आपके आशीर्वाद के लिए हृदय से धन्यवाद');
+      setText(msg, L('विवाह सम्पन्न हुआ 🙏 आपके आशीर्वाद के लिए हृदय से धन्यवाद',
+                     'The wedding is complete 🙏 Thank you from our hearts for your blessings'));
       return;
     }
-    setText(link, ev.hi);
+    setText(link, L(ev.hi, ev.en));
     link.setAttribute('href', ev.page);
-    setText(date, ev.dateHi + (ev.timeHi ? ' · ' + ev.timeHi : ''));
+    setText(date, L(ev.dateHi + (ev.timeHi ? ' · ' + ev.timeHi : ''), ev.dateEn + (ev.timeEn ? ' · ' + ev.timeEn : '')));
     var st = statusOf(ev, now);
+    var todayLabel = L('<span class="hi">आज का कार्यक्रम</span> · Today', 'Today');
     if (st === 'today' && !(ev.hasTime && now < ev.start)) {
-      label.innerHTML = '<span class="hi">आज का कार्यक्रम</span> · Today';
+      label.innerHTML = todayLabel;
       cd.hidden = true;
       msg.hidden = false;
-      setText(msg, 'आज है! आइए, खुशियों में शामिल हों 🎉');
+      setText(msg, L('आज है! आइए, खुशियों में शामिल हों 🎉', 'It\'s today! Come and join the celebrations 🎉'));
     } else {
-      label.innerHTML = st === 'today'
-        ? '<span class="hi">आज का कार्यक्रम</span> · Today'
-        : '<span class="hi">अगला कार्यक्रम</span> · Next ceremony';
+      label.innerHTML = st === 'today' ? todayLabel : L('<span class="hi">अगला कार्यक्रम</span> · Next ceremony', 'Next ceremony');
       msg.hidden = true;
       cd.hidden = false;
       cd.setAttribute('data-target', ev.start);
@@ -209,13 +214,13 @@
     var cd = $('.countdown', statusBox);
     var msg = $('[data-st-msg]', statusBox);
     if (st === 'upcoming' || (st === 'today' && ev.hasTime && now < ev.start)) {
-      setText(label, st === 'today' ? 'आज · शुरू होने में' : 'कार्यक्रम में शेष समय');
+      setText(label, st === 'today' ? L('आज · शुरू होने में', 'Today · starts in') : L('कार्यक्रम में शेष समय', 'Time to go'));
       label.hidden = false; cd.hidden = false; msg.hidden = true;
     } else {
       label.hidden = true; cd.hidden = true; msg.hidden = false;
       setText(msg, st === 'today'
-        ? 'आज है! आइए, खुशियों में शामिल हों 🎉'
-        : 'यह कार्यक्रम सम्पन्न हुआ 🙏 आपके आशीर्वाद के लिए धन्यवाद');
+        ? L('आज है! आइए, खुशियों में शामिल हों 🎉', 'It\'s today! Come and join the celebrations 🎉')
+        : L('यह कार्यक्रम सम्पन्न हुआ 🙏 आपके आशीर्वाद के लिए धन्यवाद', 'This ceremony is complete 🙏 Thank you for your blessings'));
     }
   }
 
@@ -421,7 +426,7 @@
     var show = function (i) {
       idx = (i + shots.length) % shots.length;
       lbImg.src = shots[idx].getAttribute('data-src');
-      lbImg.alt = shots[idx].getAttribute('data-cap') || 'तस्वीर';
+      lbImg.alt = shots[idx].getAttribute('data-cap') || L('तस्वीर', 'Photo');
       setText(lbCap, shots[idx].getAttribute('data-cap') || '');
     };
     var openLb = function (i) { lastFocus = document.activeElement; show(i); lb.hidden = false; $('.lb-close', lb).focus(); };
@@ -456,10 +461,34 @@
     }
     return SITE_URL + path;
   }
-  $all('[data-share-wa]').forEach(function (a) {
-    var text = a.getAttribute('data-text') || '';
-    a.href = 'https://wa.me/?text=' + encodeURIComponent(text + '\n\n' + urlFor(a.getAttribute('data-path')));
-  });
+  function setShareLinks() {
+    $all('[data-share-wa]').forEach(function (a) {
+      var text = (isEn() && a.getAttribute('data-text-en')) || a.getAttribute('data-text') || '';
+      a.href = 'https://wa.me/?text=' + encodeURIComponent(text + '\n\n' + urlFor(a.getAttribute('data-path')));
+    });
+  }
+  setShareLinks();
+
+  /* ========================================================== हिंदी / English switch (whole site) */
+  var langBtn = $('#lang-switch');
+  function applyLang(en, animate) {
+    var root = document.documentElement;
+    if (animate && !reduceMotion) {
+      root.classList.add('lang-anim');
+      setTimeout(function () { root.classList.remove('lang-anim'); }, 600);
+    }
+    root.classList.toggle('lang-en', en);
+    root.lang = en ? 'en' : 'hi';
+    if (langBtn) langBtn.setAttribute('aria-pressed', en ? 'true' : 'false');
+    store('lang', en ? 'en' : 'hi');
+    setShareLinks();
+    lastMinute = -1;               // redraw badges and the next-ceremony box in this language
+    tick();
+  }
+  if (langBtn) {
+    langBtn.setAttribute('aria-pressed', isEn() ? 'true' : 'false');
+    langBtn.addEventListener('click', function () { applyLang(!isEn(), true); });
+  }
 
   var toast = $('#toast');
   var toastTimer = null;
@@ -486,7 +515,7 @@
   $all('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var url = urlFor(btn.getAttribute('data-path'));
-      var done = function () { showToast('लिंक कॉपी हो गया!'); };
+      var done = function () { showToast(L('लिंक कॉपी हो गया!', 'Link copied!')); };
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(url).then(done, function () { if (fallbackCopy(url)) done(); else showToast(url); });
       } else if (fallbackCopy(url)) { done(); } else { showToast(url); }

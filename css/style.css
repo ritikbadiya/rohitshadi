@@ -495,22 +495,43 @@ a { color: inherit; }
 .ln-v { color: var(--text); }
 .sang { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--gold-dark); font-size: 1.4rem; }
 
-/* हिंदी / English switch: swaps the invitation text in place */
-.lang-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-.lang-toggle {
-  position: relative;
-  display: inline-grid;
+/* ---------- हिंदी / English: one switch for the whole site ----------
+   Every text is written twice (.l-hi / .l-en); html.lang-en shows the English one in the same place.
+   Only hiding rules, so each element keeps its own display. */
+html:not(.lang-en) .l-en, html.lang-en .l-hi { display: none !important; }
+html.lang-anim .l-hi, html.lang-anim .l-en { animation: lang-in .5s ease both; }
+@keyframes lang-in { from { opacity: 0; } }
+/* English in Latin type: serif for headings, Poppins for running text */
+.hd .l-en, .l-en.hd { font-family: var(--font-serif); font-weight: 600; letter-spacing: .01em; font-variant-numeric: lining-nums; }
+.hi .l-en, .l-en.hi, .btn .l-en { font-family: var(--font-sans); }
+/* text the script writes in English (no .l-en wrapper) */
+html.lang-en .next-name { font-family: var(--font-serif); font-weight: 600; }
+html.lang-en .next-date { font-family: var(--font-sans); }
+.cover-names .l-en, .footer-mangal .l-en { font-family: var(--font-script); font-weight: 400; }
+.cover-names .l-en { font-size: 1.35em; }
+html.lang-en .mangal { font-family: var(--font-serif); font-style: italic; letter-spacing: .02em; }
+.cp-hi .l-en { font-size: .92em; }
+html.lang-en .cp-wd, html.lang-en .cp-mon { letter-spacing: .04em; }
+
+.lang-switch {
+  position: fixed;
+  left: 16px;
+  bottom: 18px;
+  z-index: 210;                       /* above the opening screen too */
+  display: none;
   grid-template-columns: 1fr 1fr;
-  margin: 0 auto 1.6rem;
   padding: 4px;
+  border: 1px solid rgba(242, 164, 109, .7);
   border-radius: 999px;
-  background: rgba(242, 164, 109, .14);
-  border: 1px solid rgba(242, 164, 109, .6);
+  background: rgba(255, 250, 244, .92);
+  -webkit-backdrop-filter: blur(8px);
+          backdrop-filter: blur(8px);
+  box-shadow: 0 8px 22px rgba(31, 78, 107, .18);
+  font: inherit;
   cursor: pointer;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
 }
-.lang-toggle::before {
+.js .lang-switch { display: inline-grid; }
+.lang-switch::before {
   content: "";
   position: absolute;
   top: 4px;
@@ -522,18 +543,13 @@ a { color: inherit; }
   box-shadow: 0 4px 12px rgba(31, 78, 107, .3);
   transition: transform .45s cubic-bezier(.3, 1.35, .5, 1);
 }
-.lang-input:checked + .lang-toggle::before { transform: translateX(100%); }
-.lt-opt { position: relative; z-index: 1; min-width: 5.6em; padding: .4em 1em; text-align: center; font-size: .92rem; line-height: 1.3; color: var(--gold-dark); transition: color .3s ease; }
-.lt-en { font-family: var(--font-sans); letter-spacing: .04em; }
-.lang-input:not(:checked) + .lang-toggle .lt-hi,
-.lang-input:checked + .lang-toggle .lt-en { color: #fff; }
-.lang-input:focus-visible + .lang-toggle { outline: 2px solid var(--maroon); outline-offset: 3px; }
-.ic-body .l-en { display: none; }
-.lang-input:checked ~ .ic-body .l-hi { display: none; }
-.lang-input:checked ~ .ic-body .l-en { display: revert; }
-.ic-body .l-hi, .ic-body .l-en { animation: lang-in .6s ease both; }
-@keyframes lang-in { from { opacity: 0; filter: blur(5px); } }
-.ic-body .lead .l-en { font-family: var(--font-serif); font-size: 1.22rem; line-height: 1.75; }
+html.lang-en .lang-switch::before { transform: translateX(100%); }
+.ls-opt { position: relative; z-index: 1; min-width: 4.4em; padding: .42em .8em; text-align: center; font-size: .86rem; line-height: 1.25; color: var(--gold-dark); transition: color .3s ease; }
+.ls-hi { font-family: var(--font-hi); }
+.ls-en { font-family: var(--font-sans); letter-spacing: .03em; }
+html:not(.lang-en) .ls-hi, html.lang-en .ls-en { color: #fff; }
+.lang-switch:focus-visible { outline: 2px solid var(--ocean); outline-offset: 3px; }
+.ic-body .lead .l-en, .cp-about .l-en { font-family: var(--font-serif); font-size: 1.22rem; line-height: 1.75; }
 .ic-body .lineage.l-en { font-family: var(--font-serif); font-size: 1.08rem; }
 .person h3 .en-name { font: 400 1.25em/1.2 var(--font-script); }
 .sang .en-sang { font: italic 500 1.5rem/1 var(--font-serif); }
