@@ -78,7 +78,8 @@ PLACES = {
 # acink = text on accent buttons, hink = hero text, soft = soft hero text/ornaments,
 # surface = light section background, deep = headings on light sections.
 THEMES = {
-    "home":             dict(t1="#a32739", t2="#5c0f1c", t3="#2a050b", ac="#e9c46a", ac2="#f3d78f", acink="#3a0710", hink="#fff8ee", soft="#f3d78f", surface="#fff8ee", deep="#7b1626"),
+    # page-wide theme: warm light (ivory centre, coral accents) with cool sky edges and ocean ink
+    "home":             dict(t1="#fffaf2", t2="#e6f4fb", t3="#cfe6f3", ac="#c8502c", ac2="#f4a261", acink="#ffffff", hink="#1d3b53", soft="#2a7f8f", surface="#fffaf4", deep="#1f4e6b"),
     "mata-poojan":      dict(t1="#b5172a", t2="#7a0c18", t3="#3d050b", ac="#ffb703", ac2="#fb8500", acink="#3d050b", hink="#fff6e6", soft="#ffd58a", surface="#fff4ec", deep="#8f1020"),
     "ganesh-poojan":    dict(t1="#ef6c1a", t2="#b8420b", t3="#5c1a04", ac="#ffe066", ac2="#ffc93c", acink="#5c1a04", hink="#fff8ec", soft="#ffe3a3", surface="#fff6ec", deep="#9a3412"),
     "haldi":            dict(t1="#ffe36e", t2="#fbbf24", t3="#ea8a0c", ac="#b9380a", ac2="#e85d04", acink="#fffbea", hink="#4a2300", soft="#7c3a03", surface="#fffbe9", deep="#92400e"),
@@ -694,10 +695,10 @@ def cover_html():
     <div class="cover-content">
       <p class="ganesh hi">ॐ श्री गणेशाय नमः</p>
       <div class="cover-seal" aria-hidden="true">
-        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#8e1b2c" stroke="#e9c46a" stroke-width="3"/>
-          <circle cx="60" cy="60" r="47" fill="none" stroke="#e9c46a" stroke-width="1.5" stroke-dasharray="3 4"/>
-          <text x="38" y="74" text-anchor="middle" font-family="Great Vibes, cursive" font-size="44" fill="#f3d78f">R</text>
-          <text x="84" y="74" text-anchor="middle" font-family="Great Vibes, cursive" font-size="44" fill="#f3d78f">B</text>
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#1f6f8b" stroke="#f4a261" stroke-width="3"/>
+          <circle cx="60" cy="60" r="47" fill="none" stroke="#ffd9bc" stroke-width="1.5" stroke-dasharray="3 4"/>
+          <text x="38" y="74" text-anchor="middle" font-family="Great Vibes, cursive" font-size="44" fill="#fff4e6">R</text>
+          <text x="84" y="74" text-anchor="middle" font-family="Great Vibes, cursive" font-size="44" fill="#fff4e6">B</text>
           <path d="M60 70C52 64 53 56 57.5 56C59 56 60 57.5 60 58.5C60 57.5 61 56 62.5 56C67 56 68 64 60 70Z" fill="#fb923c"/></svg>
       </div>
       <p class="mangal hd">मंगल परिणय</p>
@@ -952,7 +953,7 @@ def build_home():
     </section>
 
     <!-- ============ MAIN EVENT + VENUE ============ -->
-    <section class="section venue xp theme-{main['slug']}" id="venue">
+    <section class="section venue xp theme-home" id="venue">
       {deco_top("lights")}
       <div class="container">
         <h2 class="section-title light reveal rv-blur"><span class="hi">कार्यक्रम स्थल</span>{E(main['hi'])}</h2>
@@ -1335,9 +1336,9 @@ def make_placeholders(force=False):
         sys.exit("Chrome/Edge not found: cannot render placeholder photos.")
     from PIL import Image
     root_url = "file:///" + ROOT.replace("\\", "/").replace(" ", "%20") + "/"
-    specs = [(PHOTOS["groom"], 600, 600, "home", "letter", "R", "रोहित"),
+    specs = [(PHOTOS["groom"], 600, 600, "mandap-chhaya", "letter", "R", "रोहित"),
              (PHOTOS["bride"], 600, 600, "ghar-vivah", "letter", "B", "बुलबुल"),
-             (COUPLE_PHOTO, 1000, 1000, "home", "couple", "", "रोहित संग बुलबुल")]
+             (COUPLE_PHOTO, 1000, 1000, "mandap-chhaya", "couple", "", "रोहित संग बुलबुल")]
     looks = [("mehndi", "hand"), ("sangeet", "dholak"), ("haldi", "haldi"), ("shubh-lagna", "havan"),
              ("mandap-chhaya", "mandap"), ("ashirwad-samaroh", "thali")]
     for i, (src, _) in enumerate(GALLERY):
