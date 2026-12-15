@@ -103,6 +103,10 @@ landscape, vector) and a 300 dpi `.png`: a white page with bunting, confetti and
 made for an ordinary colour printer (nothing within 9 mm of the edges, print-safe colours). Print it at
 "Actual size / 100%", landscape, best quality.
 
+**Poster templates:** `python tools/make_poster_templates.py` writes `print/Rohit-Bulbul-Vehicle-Poster-Templates.pdf`,
+six A4 landscape styles between the two posters above (marigold & bells, rangoli corners, festive band, royal arch,
+sunburst badge, split panel), plus one 300 dpi PNG per page in `print/poster-templates/`.
+
 ## Privacy
 - The long family lists from the patrika (दर्शनाभिलाषी, मामा पक्ष, ननिहाल पक्ष …) are **left off** the site on
   purpose. Only the couple's grandparents, parents and the प्रेषक names are shown.
