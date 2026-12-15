@@ -99,8 +99,9 @@ committed, so it is also online at https://rohitwedsbulbul.badiya.in/print/Rohit
 Run the command again after any change and commit the new PDF.
 
 **Vehicle poster:** `python tools/make_vehicle_poster.py` writes `print/Rohit-Bulbul-Vehicle-Poster.pdf` (A4
-landscape, vector, for printing) and a 300 dpi `.png` of it: "Rohit weds Bulbul" on one colourful page for
-the wedding cars.
+landscape, vector) and a 300 dpi `.png`: a white page with bunting, confetti and very large ROHIT / weds / BULBUL,
+made for an ordinary colour printer (nothing within 9 mm of the edges, print-safe colours). Print it at
+"Actual size / 100%", landscape, best quality.
 
 ## Privacy
 - The long family lists from the patrika (दर्शनाभिलाषी, मामा पक्ष, ननिहाल पक्ष …) are **left off** the site on
