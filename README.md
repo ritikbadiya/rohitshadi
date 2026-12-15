@@ -98,6 +98,10 @@ for colleagues (reception details, the 14–18 Feb schedule, venue map and websi
 committed, so it is also online at https://rohitwedsbulbul.badiya.in/print/Rohit-Bulbul-Wedding-Invitation.pdf.
 Run the command again after any change and commit the new PDF.
 
+**Vehicle poster:** `python tools/make_vehicle_poster.py` writes `print/Rohit-Bulbul-Vehicle-Poster.pdf` (A4
+landscape, vector, for printing) and a 300 dpi `.png` of it: "Rohit weds Bulbul" on one colourful page for
+the wedding cars.
+
 ## Privacy
 - The long family lists from the patrika (दर्शनाभिलाषी, मामा पक्ष, ननिहाल पक्ष …) are **left off** the site on
   purpose. Only the couple's grandparents, parents and the प्रेषक names are shown.
