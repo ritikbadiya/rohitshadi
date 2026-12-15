@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-Six vehicle-poster templates (A4 landscape), each a different style between the fully filled
-traditional poster and the white minimal one. One page per template.
+Twelve vehicle-poster templates (A4 landscape), one style per page, between the fully filled
+traditional poster and the white minimal one. Pages 1-6 are English with Hindi lines; pages 7-12
+are entirely in Hindi (Devanagari numerals too).
 
     python tools/make_poster_templates.py
-      -> print/Rohit-Bulbul-Vehicle-Poster-Templates.pdf   (6 pages, vector)
-      -> print/poster-templates/template-1.png … template-6.png   (300 dpi each)
+      -> print/Rohit-Bulbul-Vehicle-Poster-Templates.pdf   (12 pages, vector)
+      -> print/poster-templates/template-1.png … template-12.png   (300 dpi each)
 
 Every page is one SVG drawn in millimetres. Designs run to the edges (an ordinary printer leaves a
 thin white rim). Needs Chrome or Edge, and PyMuPDF for the PNGs.
@@ -34,7 +35,19 @@ DATE_HI = f"{WED.day} {B.MONTHS_HI[WED.month - 1]} {WED.year}"
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Anton"
          "&family=Kalam:wght@700&family=Lobster&family=Playfair+Display:ital,wght@1,900&family=Rozha+One"
-         "&family=Teko:wght@600&family=Yeseva+One&display=block")
+         "&family=Teko:wght@600&family=Yeseva+One"
+         "&family=Amita:wght@700&family=Modak&family=Laila:wght@700&family=Sarpanch:wght@900&family=Khand:wght@600;700"
+         "&family=Eczar:wght@600;800&family=Palanquin+Dark:wght@600;700&display=block")
+
+
+def hi_digits(s):
+    """Western digits -> Devanagari digits (१६ फरवरी २०२७)."""
+    return "".join("०१२३४५६७८९"[int(c)] if c.isdigit() else c for c in s)
+
+
+DATE_HI_DEV = hi_digits(DATE_HI)                    # १६ फरवरी २०२७
+DATE_DOT_DEV = hi_digits(DATE_DOT)                  # १६ . ०२ . २०२७
+WEEKDAY_HI = B.WEEKDAYS_HI[WED.weekday()]           # मंगलवार
 
 
 def svg(body, bg="#ffffff"):
@@ -255,7 +268,218 @@ def t6_split():
     return svg(body)
 
 
-TEMPLATES = [t1_marigold, t2_rangoli, t3_band, t4_arch, t5_sunburst, t6_split]
+# ---------------------------------------------------------------------------------- Hindi motifs
+def swastik(x, y, a, color="#c62828", w=1.6):
+    d = (f"M{x} {y} V{y - a} H{x + a} M{x} {y} H{x + a} V{y + a} M{x} {y} V{y + a} H{x - a} "
+         f"M{x} {y} H{x - a} V{y - a}")
+    dots = "".join(f'<circle cx="{x + dx * a * .5:.1f}" cy="{y + dy * a * .5:.1f}" r="{w * .6:.2f}" fill="{color}"/>'
+                   for dx, dy in [(-1, -1), (1, -1), (1, 1), (-1, 1)])
+    return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{w}" stroke-linecap="square"/>' + dots
+
+
+def kalash(x, y, s=1.0):
+    """A kalash: copper pot, mango leaves, coconut. (x, y) is the bottom centre."""
+    leaves = "".join(leaf(0, -25, 15, 180 + a, "#2e7d32" if i % 2 else "#43a047") for i, a in enumerate([-62, -32, 0, 32, 62]))
+    return (f'<g transform="translate({x:.1f} {y:.1f}) scale({s})">'
+            '<ellipse cx="0" cy="0" rx="10" ry="2" fill="#b45309" opacity=".35"/>'
+            + leaves +
+            '<ellipse cx="0" cy="-32" rx="6.2" ry="7.4" fill="#8d5524"/>'
+            '<path d="M-2 -39 L0 -43 L2 -39" fill="none" stroke="#5d3a1a" stroke-width=".8"/>'
+            '<path d="M-12 0 C-17 -6 -17 -16 -9 -21 L-7 -24 L7 -24 L9 -21 C17 -16 17 -6 12 0 Z" fill="#e07b1a" stroke="#92400e" stroke-width=".7"/>'
+            '<rect x="-8" y="-27" width="16" height="3.4" rx="1" fill="#b45309"/>'
+            '<path d="M-15 -12 H15" stroke="#c62828" stroke-width="1.6"/>'
+            '<path d="M-15.4 -8.6 H15.4" stroke="#fde68a" stroke-width=".7" stroke-dasharray="1.2 1.2"/>'
+            +
+            '<circle cx="0" cy="-17" r="2" fill="#fde68a"/><circle cx="0" cy="-17" r=".9" fill="#c62828"/>'
+            '</g>')
+
+
+def lotus(x, y, s=1.0, color="#ec407a", light="#f8bbd0"):
+    petal = "M0 0 C-5 -6 -5.5 -15 0 -22 C5.5 -15 5 -6 0 0Z"
+    back = "".join(f'<path d="{petal}" fill="{light}" transform="rotate({a})"/>' for a in (-48, -16, 16, 48))
+    front = "".join(f'<path d="{petal}" fill="{color}" stroke="#ffffff" stroke-width=".5" transform="rotate({a}) scale({.85 if a else 1})"/>'
+                    for a in (-66, -33, 33, 66, 0))
+    return (f'<g transform="translate({x:.1f} {y:.1f}) scale({s})">{back}{front}'
+            '<ellipse cx="0" cy="1" rx="7" ry="1.8" fill="#2e7d32"/></g>')
+
+
+def lily_pad(x, y, rx, color="#2e7d32"):
+    ry = rx * .3
+    return (f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="{color}"/>'
+            f'<path d="M{x:.1f} {y:.1f} L{x + rx * .9:.1f} {y - ry * .5:.1f} L{x + rx * .9:.1f} {y + ry * .2:.1f}Z" fill="#e0f2f1"/>'
+            f'<path d="M{x:.1f} {y:.1f} L{x - rx * .7:.1f} {y - ry * .3:.1f} M{x:.1f} {y:.1f} L{x - rx * .4:.1f} {y + ry * .8:.1f}" '
+            'stroke="#1b5e20" stroke-width=".4"/>')
+
+
+def flower5(x, y, r, color, center="#ffd60a"):
+    petals = "".join(f'<circle cx="{x + r * .62 * math.cos(2 * math.pi * k / 5 - math.pi / 2):.1f}" '
+                     f'cy="{y + r * .62 * math.sin(2 * math.pi * k / 5 - math.pi / 2):.1f}" r="{r * .48:.2f}" fill="{color}" '
+                     'stroke="#111" stroke-width=".45"/>' for k in range(5))
+    return petals + f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r * .34:.2f}" fill="{center}" stroke="#111" stroke-width=".45"/>'
+
+
+def heart_path(x, y, s):
+    return (f'M{x} {y + 9 * s} C{x - 3 * s} {y + 5 * s} {x - 10 * s} {y + 3 * s} {x - 10 * s} {y - 2 * s} '
+            f'C{x - 10 * s} {y - 6.5 * s} {x - 6.6 * s} {y - 9 * s} {x - 3.4 * s} {y - 9 * s} '
+            f'C{x - 1.2 * s} {y - 9 * s} {x} {y - 7.5 * s} {x} {y - 6.3 * s} '
+            f'C{x} {y - 7.5 * s} {x + 1.2 * s} {y - 9 * s} {x + 3.4 * s} {y - 9 * s} '
+            f'C{x + 6.6 * s} {y - 9 * s} {x + 10 * s} {y - 6.5 * s} {x + 10 * s} {y - 2 * s} '
+            f'C{x + 10 * s} {y + 3 * s} {x + 3 * s} {y + 5 * s} {x} {y + 9 * s}Z')
+
+
+# ---------------------------------------------------------------------------------- Hindi templates
+def t7_shubh_labh():
+    """Cream page, swastik and शुभ / लाभ at the top, two kalash at the bottom; calligraphic red names."""
+    red, gold = "#a4161a", "#c48a12"
+    corner = lambda x, word: (f'<circle cx="{x}" cy="24" r="15" fill="#fff1d6" stroke="{red}" stroke-width="1.2"/>'   # noqa: E731
+                              + text(x, 29.5, word, "'Amita', cursive", 13, red, extra='font-weight="700"'))
+    body = (f'<rect x="5" y="5" width="{W - 10}" height="{H - 10}" fill="none" stroke="{gold}" stroke-width=".9"/>'
+            f'<rect x="7.5" y="7.5" width="{W - 15}" height="{H - 15}" fill="none" stroke="{red}" stroke-width=".5" stroke-dasharray="2 1.5"/>'
+            + corner(30, "शुभ") + corner(W - 30, "लाभ")
+            + swastik(CX, 22, 6.5, red, 1.7)
+            + text(CX, 37, "॥ श्री गणेशाय नमः ॥", "'Amita', cursive", 8.5, gold, extra='font-weight="700"')
+            + shadowed(CX, 96, "रोहित", "'Amita', cursive", 48, red, "#f2c46b", 1, 1, extra='font-weight="700"')
+            + text(CX, 117, "संग", "'Amita', cursive", 16, gold, extra='font-weight="700"')
+            + shadowed(CX, 160, "बुलबुल", "'Amita', cursive", 48, red, "#f2c46b", 1, 1, extra='font-weight="700"')
+            + kalash(38, 196, 1.15) + kalash(W - 38, 196, 1.15)
+            + text(CX, 199, f"शुभ विवाह · {DATE_HI_DEV}", "'Amita', cursive", 9.5, "#5b2c06", extra='font-weight="700"'))
+    return svg(body, "#fff8ec")
+
+
+def t8_bubbly():
+    """White page with big soft colour circles; bubbly Modak names and a heart."""
+    blobs = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" opacity="{o}"/>' for x, y, r, c, o in [
+        (8, 12, 38, "#ff80ab", .35), (44, -6, 22, "#ffd54f", .45), (-6, 70, 20, "#4dd0e1", .35),
+        (W - 6, 18, 34, "#b388ff", .35), (W - 46, -8, 20, "#ff8a65", .4), (W + 4, 80, 18, "#ffd54f", .45),
+        (10, H - 8, 34, "#4dd0e1", .35), (48, H + 6, 20, "#ff80ab", .4), (W - 10, H - 6, 38, "#ffd54f", .4),
+        (W - 50, H + 8, 22, "#b388ff", .35), (W + 2, H - 64, 16, "#ff80ab", .35)])
+    body = (blobs
+            + text(CX, 30, "शुभ विवाह", "'Modak', cursive", 14, "#7c3aed")
+            + shadowed(CX, 94, "रोहित", "'Modak', cursive", 56, "#ec407a", "#880e4f", 1.3, 1.5)
+            + f'<path d="{heart_path(CX, 111, 1.1)}" fill="#ef5350"/>'
+            + shadowed(CX, 164, "बुलबुल", "'Modak', cursive", 56, "#00acc1", "#004d61", 1.3, 1.5)
+            + text(CX, 201, DATE_HI_DEV, "'Eczar', serif", 10, "#455a64", extra='font-weight="800" letter-spacing=".4"'))
+    return svg(body)
+
+
+def t9_royal():
+    """Deep green page with a gold double frame and corner ornaments; gold names."""
+    gold = "#e8c171"
+    def corner(cx, cy, sx, sy):
+        return (f'<path d="M{cx} {cy + sy * 26} V{cy} H{cx + sx * 26}" fill="none" stroke="{gold}" stroke-width="1.2"/>'
+                f'<path d="M{cx + sx * 4} {cy + sy * 18} Q{cx + sx * 4} {cy + sy * 4} {cx + sx * 18} {cy + sy * 4}" fill="none" stroke="{gold}" stroke-width=".7"/>'
+                f'<path d="M{cx + sx * 8} {cy + sy * 8} l{sx * 3} {sy * -3} l{sx * 3} {sy * 3} l{sx * -3} {sy * 3}Z" fill="{gold}"/>')
+    body = ('<defs><radialGradient id="rg9" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#14684f"/>'
+            '<stop offset="1" stop-color="#062b20"/></radialGradient>'
+            '<linearGradient id="gold9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c1"/>'
+            '<stop offset=".55" stop-color="#e8c171"/><stop offset="1" stop-color="#b9862c"/></linearGradient></defs>'
+            f'<rect width="{W}" height="{H}" fill="url(#rg9)"/>'
+            f'<rect x="9" y="9" width="{W - 18}" height="{H - 18}" fill="none" stroke="{gold}" stroke-width="1.4"/>'
+            f'<rect x="13" y="13" width="{W - 26}" height="{H - 26}" fill="none" stroke="{gold}" stroke-width=".5"/>'
+            + corner(9, 9, 1, 1) + corner(W - 9, 9, -1, 1) + corner(9, H - 9, 1, -1) + corner(W - 9, H - 9, -1, -1)
+            + text(CX, 38, "॥ मंगल परिणय ॥", "'Eczar', serif", 11, gold, extra='font-weight="600"')
+            + shadowed(CX, 96, "रोहित", "'Rozha One', serif", 58, "url(#gold9)", "rgba(0,0,0,.35)", 1.2, 1.4)
+            + f'<path d="M{CX - 60} 114 H{CX - 18} M{CX + 18} 114 H{CX + 60}" stroke="{gold}" stroke-width=".6"/>'
+            + text(CX, 119, "संग", "'Eczar', serif", 15, "#fdf6e3", extra='font-weight="600"')
+            + shadowed(CX, 164, "बुलबुल", "'Rozha One', serif", 58, "url(#gold9)", "rgba(0,0,0,.35)", 1.2, 1.4)
+            + text(CX, 196, f"शुभ विवाह  ·  {WEEKDAY_HI}, {DATE_HI_DEV}", "'Eczar', serif", 8.6, "#fdf6e3", extra='font-weight="600"'))
+    return svg(body)
+
+
+def t10_lotus():
+    """Light aqua page with a lotus pond along the bottom; the names on one line."""
+    ripples = "".join(f'<path d="M{x} {y} q4 -1.6 8 0 t8 0" fill="none" stroke="#80deea" stroke-width=".6"/>'
+                      for x, y in [(20, 168), (70, 176), (130, 170), (190, 178), (240, 168), (95, 194), (165, 198), (225, 192), (35, 198)])
+    pond = (f'<path d="M0 150 C60 142 120 158 180 150 C230 144 270 152 {W} 148 V{H} H0Z" fill="#b2ebf2" opacity=".7"/>'
+            + ripples
+            + "".join(lily_pad(x, y, r) for x, y, r in [(26, 186, 15), (88, 166, 11), (150, 192, 16), (212, 170, 12), (268, 188, 15), (120, 204, 10)])
+            + "".join(lotus(x, y, s) for x, y, s in [(40, 182, 1.25), (112, 162, .9), (178, 188, 1.3), (238, 164, .95), (282, 182, 1.1)]))
+    body = ('<defs><linearGradient id="aqua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/>'
+            '<stop offset="1" stop-color="#e0f7fa"/></linearGradient></defs>'
+            f'<rect width="{W}" height="{H}" fill="url(#aqua)"/>' + pond
+            + lotus(CX, 30, .7)
+            + text(CX, 47, "॥ शुभ विवाह ॥", "'Laila', serif", 13, "#ad1457", extra='font-weight="700"')
+            + shadowed(119, 104, "रोहित", "'Laila', serif", 46, "#00695c", "#b2dfdb", 1.1, 1.1, anchor="end", extra='font-weight="700"')
+            + text(133.5, 99, "संग", "'Laila', serif", 15, "#ec407a", extra='font-weight="700"')
+            + shadowed(148, 104, "बुलबुल", "'Laila', serif", 46, "#ad1457", "#f8bbd0", 1.1, 1.1, anchor="start", extra='font-weight="700"')
+            + text(CX, 132, f"{WEEKDAY_HI}, {DATE_HI_DEV}", "'Laila', serif", 11, "#37474f", extra='font-weight="700"'))
+    return svg(body)
+
+
+def lantern(x, length, color, light, s=1.0):
+    """A paper lantern hanging on a string from the top edge, with a soft glow."""
+    y = length
+    gid = f"glow{int(x * 10)}"
+    ribs = "".join(f'<path d="M{dx * s:.2f} {-7.6 * s:.2f} Q{dx * 1.5 * s:.2f} 0 {dx * s:.2f} {7.6 * s:.2f}" fill="none" '
+                   f'stroke="{light}" stroke-width="{.35 * s:.2f}" opacity=".8"/>' for dx in (-4.2, -2, 0, 2, 4.2))
+    return (f'<defs><radialGradient id="{gid}"><stop offset="0" stop-color="{light}" stop-opacity=".55"/>'
+            f'<stop offset="1" stop-color="{light}" stop-opacity="0"/></radialGradient></defs>'
+            f'<line x1="{x}" y1="0" x2="{x}" y2="{y - 10 * s:.1f}" stroke="#c9b8ff" stroke-width=".4"/>'
+            f'<circle cx="{x}" cy="{y:.1f}" r="{20 * s:.1f}" fill="url(#{gid})"/>'
+            f'<g transform="translate({x} {y:.1f})">'
+            f'<rect x="{-3.2 * s:.2f}" y="{-10.6 * s:.2f}" width="{6.4 * s:.2f}" height="{2.6 * s:.2f}" rx=".6" fill="#f5c451"/>'
+            f'<ellipse cx="0" cy="0" rx="{7.4 * s:.2f}" ry="{8.6 * s:.2f}" fill="{color}"/>' + ribs +
+            f'<rect x="{-3.2 * s:.2f}" y="{8 * s:.2f}" width="{6.4 * s:.2f}" height="{2.4 * s:.2f}" rx=".6" fill="#f5c451"/>'
+            f'<path d="M{-1.4 * s:.2f} {10.4 * s:.2f} L{-2.2 * s:.2f} {17 * s:.2f} M0 {10.4 * s:.2f} L0 {17.6 * s:.2f} '
+            f'M{1.4 * s:.2f} {10.4 * s:.2f} L{2.2 * s:.2f} {17 * s:.2f}" stroke="#f5c451" stroke-width="{.55 * s:.2f}" stroke-linecap="round"/>'
+            '</g>')
+
+
+def sparkle(x, y, r, color="#fff7d6"):
+    return (f'<path d="M{x} {y - r} Q{x + r * .18} {y - r * .18} {x + r} {y} Q{x + r * .18} {y + r * .18} {x} {y + r} '
+            f'Q{x - r * .18} {y + r * .18} {x - r} {y} Q{x - r * .18} {y - r * .18} {x} {y - r}Z" fill="{color}"/>')
+
+
+def t11_lanterns():
+    """Night sky: colourful glowing paper lanterns at the top, stars, warm white names."""
+    rnd = random.Random(11)
+    hanging = [(16, 38, "#ef4444", "#fecaca", 1.15), (46, 24, "#f59e0b", "#fde68a", .95), (78, 33, "#ec4899", "#fbcfe8", 1.05),
+               (110, 22, "#14b8a6", "#99f6e4", .9), (187, 22, "#a855f7", "#e9d5ff", .9), (219, 33, "#f97316", "#fed7aa", 1.05),
+               (251, 24, "#22c55e", "#bbf7d0", .95), (281, 38, "#e11d48", "#fecdd3", 1.15)]
+    lanterns = "".join(lantern(x, l, c, lt, sc) for x, l, c, lt, sc in hanging)
+    stars = []
+    while len(stars) < 34:
+        x, y = rnd.uniform(6, W - 6), rnd.uniform(56, H - 6)
+        if 40 < x < W - 40 and 44 < y < H - 18:
+            continue
+        stars.append(sparkle(x, y, rnd.uniform(.9, 2.2), rnd.choice(["#fff7d6", "#fde68a", "#c4b5fd"])))
+    tiny = "".join(f'<circle cx="{rnd.uniform(4, W - 4):.1f}" cy="{rnd.uniform(4, H - 4):.1f}" r="{rnd.uniform(.25, .55):.2f}" fill="#ffffff" opacity=".7"/>'
+                   for _ in range(70))
+    font = "'Palanquin Dark', sans-serif"
+    body = ('<defs><linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1b4b"/>'
+            '<stop offset=".6" stop-color="#312e81"/><stop offset="1" stop-color="#4c1d95"/></linearGradient>'
+            '<linearGradient id="warmwhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/>'
+            '<stop offset="1" stop-color="#ffe2a8"/></linearGradient></defs>'
+            f'<rect width="{W}" height="{H}" fill="url(#night)"/>' + tiny + "".join(stars) + lanterns
+            + text(CX, 40, "॥ शुभ विवाह ॥", font, 12, "#fde68a", extra='font-weight="700"')
+            + shadowed(CX, 100, "रोहित", font, 54, "url(#warmwhite)", "rgba(10,5,40,.55)", 1.2, 1.5, extra='font-weight="700"')
+            + f'<path d="M{CX - 58} 116 H{CX - 18} M{CX + 18} 116 H{CX + 58}" stroke="#fde68a" stroke-width=".6"/>'
+            + text(CX, 121, "संग", font, 15, "#f9a8d4", extra='font-weight="700"')
+            + shadowed(CX, 166, "बुलबुल", font, 54, "url(#warmwhite)", "rgba(10,5,40,.55)", 1.2, 1.5, extra='font-weight="700"')
+            + text(CX, 197, f"{WEEKDAY_HI}, {DATE_HI_DEV}", "'Eczar', serif", 10, "#fde68a", extra='font-weight="800" letter-spacing=".3"'))
+    return svg(body)
+
+
+def t12_typography():
+    """White page; huge रोहित / बुलबुल on the left, the date big on the right."""
+    col = 226
+    body = (f'<path d="{heart_path(104, 106, 9.4)}" fill="#fde4ec"/>'
+            + text(18, 92, "रोहित", "'Khand', sans-serif", 80, "#e64a19", anchor="start", extra='font-weight="700"')
+            + f'<path d="M20 113 H44" stroke="#c2185b" stroke-width="1"/>'
+            + text(48, 117, "संग", "'Khand', sans-serif", 17, "#c2185b", anchor="start", extra='font-weight="700"')
+            + text(18, 178, "बुलबुल", "'Khand', sans-serif", 80, "#3949ab", anchor="start", extra='font-weight="700"')
+            + f'<rect x="{col - 12}" y="34" width="1" height="142" fill="#e0e0e0"/>'
+            + text(col + 32, 60, "शुभ विवाह", "'Khand', sans-serif", 17, "#c2185b", extra='font-weight="700"')
+            + text(col + 32, 122, hi_digits(str(WED.day)), "'Eczar', serif", 60, "#e64a19", extra='font-weight="800"')
+            + text(col + 32, 142, hi_digits(f"फरवरी {WED.year}"), "'Eczar', serif", 13, "#3949ab", extra='font-weight="800"')
+            + text(col + 32, 158, WEEKDAY_HI, "'Khand', sans-serif", 12, "#757575", extra='font-weight="600"')
+            + f'<rect x="0" y="{H - 5}" width="{W / 3}" height="5" fill="#e64a19"/><rect x="{W / 3}" y="{H - 5}" width="{W / 3}" height="5" fill="#c2185b"/>'
+              f'<rect x="{2 * W / 3}" y="{H - 5}" width="{W / 3}" height="5" fill="#3949ab"/>')
+    return svg(body)
+
+
+TEMPLATES = [t1_marigold, t2_rangoli, t3_band, t4_arch, t5_sunburst, t6_split,          # English + Hindi
+             t7_shubh_labh, t8_bubbly, t9_royal, t10_lotus, t11_lanterns, t12_typography]    # all Hindi
 
 
 def main():
@@ -286,7 +510,7 @@ def main():
     for i, page in enumerate(pymupdf.open(OUT), 1):
         path = os.path.join(PNG_DIR, f"template-{i}.png")
         page.get_pixmap(dpi=300).save(path)
-    print("wrote", os.path.relpath(PNG_DIR, ROOT) + os.sep + "template-1…6.png (300 dpi)")
+    print("wrote", os.path.relpath(PNG_DIR, ROOT) + os.sep + f"template-1…{len(TEMPLATES)}.png (300 dpi)")
 
 
 if __name__ == "__main__":
