@@ -2,7 +2,7 @@
 """
 Twelve vehicle-poster templates (A4 landscape), one style per page, between the fully filled
 traditional poster and the white minimal one. Pages 1-6 are English with Hindi lines; pages 7-12
-are entirely in Hindi (Devanagari numerals too).
+are entirely in Hindi (dates in English digits: 16 फरवरी 2027).
 
     python tools/make_poster_templates.py
       -> print/Rohit-Bulbul-Vehicle-Poster-Templates.pdf   (12 pages, vector)
@@ -40,13 +40,6 @@ FONTS = ("https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Sla
          "&family=Eczar:wght@600;800&family=Palanquin+Dark:wght@600;700&display=block")
 
 
-def hi_digits(s):
-    """Western digits -> Devanagari digits (१६ फरवरी २०२७)."""
-    return "".join("०१२३४५६७८९"[int(c)] if c.isdigit() else c for c in s)
-
-
-DATE_HI_DEV = hi_digits(DATE_HI)                    # १६ फरवरी २०२७
-DATE_DOT_DEV = hi_digits(DATE_DOT)                  # १६ . ०२ . २०२७
 WEEKDAY_HI = B.WEEKDAYS_HI[WED.weekday()]           # मंगलवार
 
 
@@ -342,7 +335,7 @@ def t7_shubh_labh():
             + text(CX, 117, "संग", "'Amita', cursive", 16, gold, extra='font-weight="700"')
             + shadowed(CX, 160, "बुलबुल", "'Amita', cursive", 48, red, "#f2c46b", 1, 1, extra='font-weight="700"')
             + kalash(38, 196, 1.15) + kalash(W - 38, 196, 1.15)
-            + text(CX, 199, f"शुभ विवाह · {DATE_HI_DEV}", "'Amita', cursive", 9.5, "#5b2c06", extra='font-weight="700"'))
+            + text(CX, 199, f"शुभ विवाह · {DATE_HI}", "'Amita', cursive", 9.5, "#5b2c06", extra='font-weight="700"'))
     return svg(body, "#fff8ec")
 
 
@@ -358,7 +351,7 @@ def t8_bubbly():
             + shadowed(CX, 94, "रोहित", "'Modak', cursive", 56, "#ec407a", "#880e4f", 1.3, 1.5)
             + f'<path d="{heart_path(CX, 111, 1.1)}" fill="#ef5350"/>'
             + shadowed(CX, 164, "बुलबुल", "'Modak', cursive", 56, "#00acc1", "#004d61", 1.3, 1.5)
-            + text(CX, 201, DATE_HI_DEV, "'Eczar', serif", 10, "#455a64", extra='font-weight="800" letter-spacing=".4"'))
+            + text(CX, 201, DATE_HI, "'Eczar', serif", 10, "#455a64", extra='font-weight="800" letter-spacing=".4"'))
     return svg(body)
 
 
@@ -382,7 +375,7 @@ def t9_royal():
             + f'<path d="M{CX - 60} 114 H{CX - 18} M{CX + 18} 114 H{CX + 60}" stroke="{gold}" stroke-width=".6"/>'
             + text(CX, 119, "संग", "'Eczar', serif", 15, "#fdf6e3", extra='font-weight="600"')
             + shadowed(CX, 164, "बुलबुल", "'Rozha One', serif", 58, "url(#gold9)", "rgba(0,0,0,.35)", 1.2, 1.4)
-            + text(CX, 196, f"शुभ विवाह  ·  {WEEKDAY_HI}, {DATE_HI_DEV}", "'Eczar', serif", 8.6, "#fdf6e3", extra='font-weight="600"'))
+            + text(CX, 196, f"शुभ विवाह  ·  {WEEKDAY_HI}, {DATE_HI}", "'Eczar', serif", 8.6, "#fdf6e3", extra='font-weight="600"'))
     return svg(body)
 
 
@@ -402,7 +395,7 @@ def t10_lotus():
             + shadowed(119, 104, "रोहित", "'Laila', serif", 46, "#00695c", "#b2dfdb", 1.1, 1.1, anchor="end", extra='font-weight="700"')
             + text(133.5, 99, "संग", "'Laila', serif", 15, "#ec407a", extra='font-weight="700"')
             + shadowed(148, 104, "बुलबुल", "'Laila', serif", 46, "#ad1457", "#f8bbd0", 1.1, 1.1, anchor="start", extra='font-weight="700"')
-            + text(CX, 132, f"{WEEKDAY_HI}, {DATE_HI_DEV}", "'Laila', serif", 11, "#37474f", extra='font-weight="700"'))
+            + text(CX, 132, f"{WEEKDAY_HI}, {DATE_HI}", "'Laila', serif", 11, "#37474f", extra='font-weight="700"'))
     return svg(body)
 
 
@@ -456,7 +449,7 @@ def t11_lanterns():
             + f'<path d="M{CX - 58} 116 H{CX - 18} M{CX + 18} 116 H{CX + 58}" stroke="#fde68a" stroke-width=".6"/>'
             + text(CX, 121, "संग", font, 15, "#f9a8d4", extra='font-weight="700"')
             + shadowed(CX, 166, "बुलबुल", font, 54, "url(#warmwhite)", "rgba(10,5,40,.55)", 1.2, 1.5, extra='font-weight="700"')
-            + text(CX, 197, f"{WEEKDAY_HI}, {DATE_HI_DEV}", "'Eczar', serif", 10, "#fde68a", extra='font-weight="800" letter-spacing=".3"'))
+            + text(CX, 197, f"{WEEKDAY_HI}, {DATE_HI}", "'Eczar', serif", 10, "#fde68a", extra='font-weight="800" letter-spacing=".3"'))
     return svg(body)
 
 
@@ -470,8 +463,8 @@ def t12_typography():
             + text(18, 178, "बुलबुल", "'Khand', sans-serif", 80, "#3949ab", anchor="start", extra='font-weight="700"')
             + f'<rect x="{col - 12}" y="34" width="1" height="142" fill="#e0e0e0"/>'
             + text(col + 32, 60, "शुभ विवाह", "'Khand', sans-serif", 17, "#c2185b", extra='font-weight="700"')
-            + text(col + 32, 122, hi_digits(str(WED.day)), "'Eczar', serif", 60, "#e64a19", extra='font-weight="800"')
-            + text(col + 32, 142, hi_digits(f"फरवरी {WED.year}"), "'Eczar', serif", 13, "#3949ab", extra='font-weight="800"')
+            + text(col + 32, 122, str(WED.day), "'Eczar', serif", 60, "#e64a19", extra='font-weight="800"')
+            + text(col + 32, 142, f"फरवरी {WED.year}", "'Eczar', serif", 11.5, "#3949ab", extra='font-weight="800"')
             + text(col + 32, 158, WEEKDAY_HI, "'Khand', sans-serif", 12, "#757575", extra='font-weight="600"')
             + f'<rect x="0" y="{H - 5}" width="{W / 3}" height="5" fill="#e64a19"/><rect x="{W / 3}" y="{H - 5}" width="{W / 3}" height="5" fill="#c2185b"/>'
               f'<rect x="{2 * W / 3}" y="{H - 5}" width="{W / 3}" height="5" fill="#3949ab"/>')

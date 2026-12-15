@@ -106,7 +106,7 @@ made for an ordinary colour printer (nothing within 9 mm of the edges, print-saf
 **Poster templates:** `python tools/make_poster_templates.py` writes `print/Rohit-Bulbul-Vehicle-Poster-Templates.pdf`,
 twelve A4 landscape styles, one per page, plus a 300 dpi PNG per page in `print/poster-templates/`.
 Pages 1-6 (English names, Hindi lines): marigold & bells, rangoli corners, festive band, royal arch, sunburst badge,
-split panel. Pages 7-12 (all Hindi, Hindi numerals): शुभ-लाभ & kalash, bubbly pop, royal green & gold, lotus pond,
+split panel. Pages 7-12 (all Hindi): शुभ-लाभ & kalash, bubbly pop, royal green & gold, lotus pond,
 lantern night, Hindi typography.
 
 ## Privacy
