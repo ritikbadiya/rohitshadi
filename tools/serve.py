@@ -182,7 +182,47 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 self.end_headers()
                 self.wfile.write(body)
                 return
+        if self.headers.get("Range", "").startswith("bytes="):
+            file = os.path.normpath(os.path.join(ROOT, path.lstrip("/").replace("/", os.sep)))
+            if file.startswith(ROOT) and os.path.isfile(file):
+                self.send_range(file, self.headers["Range"][6:])
+                return
         super().do_GET()
+
+    def send_range(self, file, spec):
+        """Partial content (206): iPhone Safari plays audio only from servers that send byte ranges."""
+        size = os.path.getsize(file)
+        first, _, last = spec.split(",")[0].strip().partition("-")
+        try:
+            if first:
+                start, end = int(first), min(int(last), size - 1) if last else size - 1
+            else:
+                start, end = max(0, size - int(last)), size - 1
+        except ValueError:
+            start, end = 0, size - 1
+        if start > end:
+            self.send_response(416)
+            self.send_header("Content-Range", f"bytes */{size}")
+            self.end_headers()
+            return
+        self.send_response(206)
+        self.send_header("Content-Type", self.guess_type(file))
+        self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+        self.send_header("Content-Length", str(end - start + 1))
+        self.send_header("Accept-Ranges", "bytes")
+        self.end_headers()
+        try:
+            with open(file, "rb") as fh:
+                fh.seek(start)
+                left = end - start + 1
+                while left > 0:
+                    chunk = fh.read(min(1 << 16, left))
+                    if not chunk:
+                        break
+                    self.wfile.write(chunk)
+                    left -= len(chunk)
+        except ConnectionError:      # the phone stopped this request to ask for another range
+            pass
 
 
 def main():
