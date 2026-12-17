@@ -96,7 +96,8 @@ the terminal (or the Claude session that started it) closes. Stop it yourself wi
 `python tools/make_invite_pdf.py` writes `print/Rohit-Bulbul-Wedding-Invitation.pdf`: a 4-page English invitation
 for colleagues (reception details, the 14–18 Feb schedule, venue map and website QR codes, all tappable). It is
 committed, so it is also online at https://rohitwedsbulbul.badiya.in/print/Rohit-Bulbul-Wedding-Invitation.pdf.
-Run the command again after any change and commit the new PDF.
+It also writes `print/Rohit-Bulbul-Website-QR.png`: the card's website QR code as a large PNG for printed
+stickers. Run the command again after any change and commit the new files.
 
 **Vehicle poster:** `python tools/make_vehicle_poster.py` writes `print/Rohit-Bulbul-Vehicle-Poster.pdf` (A4
 landscape, vector) and a 300 dpi `.png`: a white page with bunting, confetti and very large ROHIT / weds / BULBUL,

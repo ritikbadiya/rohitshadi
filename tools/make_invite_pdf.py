@@ -4,6 +4,7 @@ Makes the 4-page English invitation PDF for office colleagues (A5, light warm an
 matching the website).
 
     python tools/make_invite_pdf.py   ->  print/Rohit-Bulbul-Wedding-Invitation.pdf
+                                      ->  print/Rohit-Bulbul-Website-QR.png  (the card's website QR, for stickers)
 
 Needs Google Chrome or Microsoft Edge (prints the designed HTML to PDF) and OpenCV (QR codes).
 Only the essentials are included: names, the wedding date, the reception & dinner, venue,
@@ -24,6 +25,7 @@ import build as B  # noqa: E402  (reuses the site's icons, fonts and venue data)
 
 ROOT = B.ROOT
 OUT = os.path.join(ROOT, "print", "Rohit-Bulbul-Wedding-Invitation.pdf")
+QR_PNG = os.path.join(ROOT, "print", "Rohit-Bulbul-Website-QR.png")
 ASSETS = "file:///" + ROOT.replace("\\", "/").replace(" ", "%20") + "/assets/"
 
 SITE = "rohitwedsbulbul.badiya.in"
@@ -32,9 +34,14 @@ MAP_URL = f"https://www.google.com/maps?q={GARDEN['lat']},{GARDEN['lng']}"   # s
 
 
 # ------------------------------------------------------------------------------------ art
-def qr_svg(text, dark="#1d3b53"):
+def qr_matrix(text):
+    """QR modules as a 2-D array: 0 = dark, 255 = light (OpenCV adds a 2-module light border)."""
     enc = cv2.QRCodeEncoder.create() if hasattr(cv2.QRCodeEncoder, "create") else cv2.QRCodeEncoder_create()
-    m = enc.encode(text)
+    return enc.encode(text)
+
+
+def qr_svg(text, dark="#1d3b53"):
+    m = qr_matrix(text)
     n = m.shape[0]
     path = "".join(f"M{x} {y}h1v1h-1z" for y in range(n) for x in range(n) if m[y, x] == 0)
     return (f'<svg class="qr" viewBox="0 0 {n} {n}" shape-rendering="crispEdges" aria-label="QR code">'
@@ -387,6 +394,28 @@ def page4():
 </section>'''
 
 
+def save_qr_png(text=None, path=QR_PNG, dark="#1d3b53", px=48, quiet=4):
+    """The card's website QR as a large PNG for printed stickers: same code and colour, white rounded
+    square, a 4-module white margin (scans reliably on any surface), 300 dpi."""
+    from PIL import Image, ImageDraw
+    m = qr_matrix(text or "https://" + SITE)
+    ys, xs = (m == 0).nonzero()
+    m = m[ys.min():ys.max() + 1, xs.min():xs.max() + 1]            # drop OpenCV's own border
+    n = m.shape[0] + 2 * quiet
+    size = n * px
+    rgb = tuple(int(dark[i:i + 2], 16) for i in (1, 3, 5))
+    img = Image.new("RGBA", (size, size), (255, 255, 255, 255))
+    d = ImageDraw.Draw(img)
+    for y, x in zip(*(m == 0).nonzero()):
+        d.rectangle([(x + quiet) * px, (y + quiet) * px, (x + quiet + 1) * px - 1, (y + quiet + 1) * px - 1], fill=rgb)
+    mask = Image.new("L", (size, size), 0)                            # rounded corners, as on the card
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, size - 1, size - 1], radius=round(size * 2 / 27), fill=255)
+    img.putalpha(mask)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    img.save(path, dpi=(300, 300), optimize=True)
+    print("wrote", os.path.relpath(path, ROOT), f"({size} x {size} px, {size / 300 * 2.54:.1f} cm at 300 dpi)")
+
+
 def main():
     html_doc = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <title>Rohit &amp; Bulbul · Wedding Invitation</title>
@@ -407,6 +436,7 @@ def main():
                     f"--print-to-pdf={OUT}", "file:///" + src.replace("\\", "/")],
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=180)
     print("wrote", os.path.relpath(OUT, ROOT), f"({os.path.getsize(OUT) / 1e6:.1f} MB)")
+    save_qr_png()
 
 
 if __name__ == "__main__":
