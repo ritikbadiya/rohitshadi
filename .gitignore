@@ -7,3 +7,5 @@ __pycache__/
 
 # original full-size photos; the site uses the web copies in assets/photos/
 images/
+# the hour-long music source (64 MB); the site uses the 10-minute cut, assets/music/wedding-music.m4a
+assets/music/music.opus

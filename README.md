@@ -6,7 +6,7 @@ Address: **https://rohitwedsbulbul.badiya.in**
 
 What a guest sees, top to bottom:
 1. **Opening cover:** tapping "निमंत्रण खोलें" opens the invitation (the two doors slide apart) and starts
-   the shehnai music. It shows once per visit. The 🎵 button at the bottom right turns the music on or
+   the music. It shows once per visit. The 🎵 button at the bottom right turns the music on or
    off, and the site remembers the choice.
 2. **Hero:** names, the two main dates, and a live countdown to the next ceremony. The countdown starts
    with **शुभारंभ** on 8 February (`NEXT_PRELUDE`), then माता पूजन and the rest.
@@ -66,9 +66,11 @@ Common edits in `tools/build.py`:
   card then becomes an "एल्बम देखें" button.
 - **Dress code:** edit `DRESS`. **Baraat timings:** `BARAAT`.
 - **Add a time to a ceremony:** add `time="18:00", time_hi="शाम 06:00 बजे", time_en="6:00 PM"` to it in `EVENTS`.
-- **Music:** `tools/make_music.py` synthesises the current shehnai-style loop (Raga Yaman over a tanpura
-  drone; royalty-free because it's generated). To use a real recording, put an `.mp3` in
-  `assets/music/` and set `MUSIC = "assets/music/<file>.mp3"`.
+- **Music:** the site plays `assets/music/wedding-music.m4a` on a loop: the first two songs (0:00–10:39,
+  about 8 MB) of the hour-long `assets/music/music.opus`, made by `python tools/cut_music.py`. The long
+  file stays on the laptop (it's in `.gitignore`). For a different part, change `START` / `END` in that
+  script and run it again; the clean song breaks are listed at its top. (`tools/make_music.py` makes
+  the earlier synthesised shehnai loop, `shehnai.wav`, which the site no longer uses.)
 
 **Want one page per ceremony again?** Set `MULTI_PAGE = True` and rebuild. That brings back the
 nine themed pages and links to them from each panel. The original multi-page version is also saved as

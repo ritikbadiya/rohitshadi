@@ -204,8 +204,8 @@ GALLERY = [
 # --- After the wedding: paste the Google Photos / Google Drive album link here --------------
 ALBUM_URL = ""
 
-# --- Background music (made by tools/make_music.py; any .mp3 works too) --------------------
-MUSIC = "assets/music/shehnai.wav"
+# --- Background music: a 10-minute cut of assets/music/music.opus (tools/cut_music.py) ----
+MUSIC = "assets/music/wedding-music.m4a"
 
 # --- Helpline: tap-to-call + WhatsApp icons. Placeholder cards show while this is empty. ------
 # These numbers are public on the site. Optional: role="वर के भाई".
