@@ -222,11 +222,11 @@ BARAAT = dict(arrive_time="सुबह 07:00", arrive_time_en="7:00 AM",
 
 # Dress code / colour theme for each ceremony (suggested; edit freely)
 DRESS = {
-    "mata-poojan":      dict(hi="पारंपरिक परिधान — लाल / केसरिया", en="Traditional — red or saffron", colors=["#c1121f", "#f77f00"]),
-    "ganesh-poojan":    dict(hi="पारंपरिक परिधान — केसरिया / पीला", en="Traditional — saffron or yellow", colors=["#f77f00", "#fcbf49"]),
+    "mata-poojan":      dict(hi="पारंपरिक परिधान — लाल", en="Traditional — red", colors=["#c1121f"]),
+    "ganesh-poojan":    dict(hi="पारंपरिक परिधान — केसरिया", en="Traditional — saffron", colors=["#f77f00"]),
     "haldi":            dict(hi="पीला — ऐसे कपड़े पहनें जिन पर हल्दी लगने की चिंता न हो", en="Yellow — wear something you won't mind getting haldi on", colors=["#ffd60a", "#ffc300"]),
     "mehndi":           dict(hi="हरा", en="Green", colors=["#2d6a4f", "#80b918"]),
-    "mandap-chhaya":    dict(hi="पारंपरिक परिधान", en="Traditional wear", colors=["#2a9d8f", "#e9c46a"]),
+    "mandap-chhaya":    dict(hi="पारंपरिक परिधान", en="Traditional wear", colors=[]),
     "ghar-vivah":       dict(hi="गुलाबी", en="Pink", colors=["#e75480", "#ffb3c6"]),
     "shubh-lagna":      dict(hi="अपनी पसंद के अनुसार", en="Wear what you like", colors=[]),
     "sangeet":          dict(hi="रंग-बिरंगा", en="Colourful", colors=["#ff5fae", "#7b2cbf", "#ffd166", "#06d6a0"]),
